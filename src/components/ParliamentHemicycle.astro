@@ -7,9 +7,25 @@ export interface Props {
 }
 
 const { results } = Astro.props;
-const layout = generateHemicycleLayout(results.parties);
+const layout = generateHemicycleLayout(results.parties, {
+  majoritySeats: results.majoritySeats,
+});
 const partiesBySeats = [...results.parties].sort((a, b) => b.seats - a.seats);
+const seatsById = new Map(results.parties.map((p) => [p.id, p.seats]));
 const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).toFixed(2));
+
+const uid = `parliament-${results.chamberName.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24)}-${results.totalSeats}`;
+const svgTitleId = `${uid}-svg-title`;
+const svgDescId = `${uid}-svg-desc`;
+const tableCaptionId = `${uid}-table-caption`;
+
+const comparisonHeader = results.comparisonLabel || 'Variación';
+const tableCaptionText =
+  results.tableCaption || `Reparto de ${results.totalSeats} escaños por fuerza política`;
+
+function formatPct(value: number): string {
+  return `${value.toFixed(1).replace('.', ',')}%`;
+}
 ---
 
 <section
@@ -23,8 +39,8 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
     <div class="space-y-1 max-w-3xl">
       <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-wider font-semibold">
         <span class="text-accent">{results.chamberName}</span>
-        {results.turnoutPct && (
-          <span class="text-ink-muted">· Participación ~{results.turnoutPct.toFixed(1).replace('.', ',')}%</span>
+        {typeof results.turnoutPct === 'number' && (
+          <span class="text-ink-muted tabular-nums">· Participación ~{formatPct(results.turnoutPct)}</span>
         )}
       </div>
       <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink leading-tight">
@@ -59,12 +75,12 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
           role="img"
           viewBox={`0 0 ${layout.width} ${layout.height}`}
           class="w-full h-auto block select-none"
-          aria-labelledby="hemicycle-svg-title hemicycle-svg-desc"
+          aria-labelledby={`${svgTitleId} ${svgDescId}`}
         >
-          <title id="hemicycle-svg-title">
+          <title id={svgTitleId}>
             Hemiciclo de {results.chamberName}: {results.totalSeats} escaños, mayoría absoluta {results.majoritySeats}
           </title>
-          <desc id="hemicycle-svg-desc">
+          <desc id={svgDescId}>
             Distribución semicircular de los {results.totalSeats} escaños ordenados de izquierda a derecha. La tabla de resultados siguiente ofrece el detalle completo por fuerza política.
           </desc>
 
@@ -80,10 +96,10 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
             class="text-ink-muted opacity-70"
           />
           <text
-            x={layout.centerX}
-            y={layout.majorityLine.y2 - 6}
+            x={layout.majorityLine.labelX}
+            y={layout.majorityLine.labelY}
             text-anchor="middle"
-            class="fill-ink-muted font-mono text-[10px] font-semibold uppercase tracking-wider"
+            class="fill-ink-muted font-mono text-[10px] font-semibold uppercase tracking-wider tabular-nums"
           >
             Mayoría {results.majoritySeats}
           </text>
@@ -96,7 +112,7 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
                 cy={seat.y}
                 r={layout.seatRadius}
                 fill={seat.color}
-                data-seat-party={seat.partyId}
+                data-party-id={seat.partyId}
                 class="transition-opacity duration-150"
               >
                 <title>{seat.partyShortName}</title>
@@ -110,7 +126,7 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
             y={layout.centerY - 38}
             text-anchor="middle"
             data-hemicycle-count
-            class="fill-ink font-mono text-4xl font-bold"
+            class="fill-ink font-mono text-4xl font-bold tabular-nums"
           >
             {results.totalSeats}
           </text>
@@ -141,17 +157,22 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
         </span>
         <h3 class="font-editorial text-xl font-bold text-ink">Pactómetro</h3>
         <p class="text-xs font-sans text-ink-secondary">
-          Tocá las fuerzas para sumar bancas y comprobar qué alianzas alcanzan la mayoría absoluta de <strong class="font-mono text-ink">{results.majoritySeats}</strong> escaños.
+          Tocá las fuerzas para sumar bancas y comprobar qué alianzas alcanzan la mayoría absoluta de <strong class="font-mono text-ink tabular-nums">{results.majoritySeats}</strong> escaños.
         </p>
       </div>
 
-      <!-- Progress bar toward majority -->
+      <!-- Progress bar toward majority + full live announcement -->
       <div class="space-y-2 pt-1">
-        <div class="flex items-baseline justify-between gap-2">
-          <div class="font-mono text-sm font-bold text-ink" data-pact-summary role="status" aria-live="polite">
+        <div
+          class="flex items-baseline justify-between gap-2"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          <span class="font-mono text-sm font-bold text-ink tabular-nums" data-pact-summary>
             0 / {results.majoritySeats} escaños seleccionados
-          </div>
-          <span class="text-[11px] font-mono text-ink-muted" data-pact-badge>
+          </span>
+          <span class="text-[11px] font-mono text-ink-muted tabular-nums" data-pact-badge>
             Sin selección
           </span>
         </div>
@@ -168,34 +189,36 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
             style={`left: ${majorityPct}%;`}
           ></div>
         </div>
-        <div class="flex items-center justify-between text-[10px] font-mono text-ink-muted">
+        <div class="flex items-center justify-between text-[10px] font-mono text-ink-muted tabular-nums">
           <span>0</span>
           <span>Mayoría absoluta: {results.majoritySeats}</span>
           <span>{results.totalSeats}</span>
         </div>
       </div>
 
-      <!-- Quick presets -->
-      {results.presets && results.presets.length > 0 && (
-        <div class="flex flex-wrap items-center gap-1.5 pt-1">
-          {results.presets.map((preset) => (
+      <!-- Quick presets + always-available Reset -->
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        {(results.presets || []).map((preset) => {
+          const presetSum = preset.partyIds.reduce((acc, id) => acc + (seatsById.get(id) || 0), 0);
+          return (
             <button
               type="button"
-              data-pact-preset={preset.partyIds.join(',')}
-              class="px-2.5 py-1.5 rounded-md bg-surface-muted hover:bg-ink hover:text-canvas text-ink text-[11px] font-sans font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              data-pact-preset={JSON.stringify(preset.partyIds)}
+              class="min-h-[38px] sm:min-h-[32px] px-3 py-1.5 rounded-md bg-surface-muted hover:bg-ink hover:text-canvas text-ink text-xs font-sans font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              {preset.label}
+              <span>{preset.label}</span>
+              <span class="ml-1 font-mono text-[11px] opacity-80 tabular-nums">({presetSum})</span>
             </button>
-          ))}
-          <button
-            type="button"
-            data-pact-clear
-            class="px-2.5 py-1.5 rounded-md text-ink-muted hover:text-ink text-[11px] font-sans font-medium underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            Limpiar
-          </button>
-        </div>
-      )}
+          );
+        })}
+        <button
+          type="button"
+          data-pact-clear
+          class="min-h-[38px] sm:min-h-[32px] px-2.5 py-1.5 rounded-md text-ink-muted hover:text-ink text-xs font-sans font-medium underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          Limpiar
+        </button>
+      </div>
 
       <!-- Party toggle buttons -->
       <div class="flex flex-wrap gap-2 pt-1" role="group" aria-label="Seleccionar fuerzas políticas para el pactómetro">
@@ -206,7 +229,7 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
             data-party-seats={party.seats}
             data-party-color={party.color}
             aria-pressed="false"
-            class="pact-party-btn inline-flex items-center gap-2 px-2.5 py-1.5 min-h-[32px] rounded-md bg-canvas text-ink text-xs font-sans font-medium hover:bg-surface-muted transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            class="pact-party-btn inline-flex items-center gap-2 px-3 py-2 min-h-[40px] sm:min-h-[34px] rounded-md bg-canvas text-ink text-xs font-sans font-medium hover:bg-surface-muted transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <span
               aria-hidden="true"
@@ -214,7 +237,7 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
               style={`background-color: ${party.color};`}
             ></span>
             <span class="font-semibold">{party.shortName}</span>
-            <span class="font-mono text-[11px] text-ink-muted">{party.seats}</span>
+            <span data-party-seat-count class="font-mono text-[11px] text-ink-muted tabular-nums">{party.seats}</span>
           </button>
         ))}
       </div>
@@ -226,28 +249,26 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
     <div
       tabindex="0"
       role="region"
-      aria-labelledby="parliament-table-caption"
+      aria-labelledby={tableCaptionId}
       class="overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm"
     >
       <table class="w-full text-left border-collapse text-xs font-sans">
         <caption
-          id="parliament-table-caption"
+          id={tableCaptionId}
           class="text-left font-mono text-[11px] uppercase tracking-wider font-semibold text-ink-muted pb-2.5"
         >
-          Reparto provisional de {results.totalSeats} escaños por fuerza política
+          {tableCaptionText}
         </caption>
         <thead>
           <tr class="border-b border-rule-strong text-[11px] font-mono uppercase tracking-wider text-ink-muted">
             <th scope="col" class="py-2 pr-4 font-semibold">Fuerza</th>
             <th scope="col" class="py-2 px-3 text-right font-semibold">Escaños</th>
             <th scope="col" class="py-2 px-3 text-right font-semibold">% Votos</th>
-            <th scope="col" class="py-2 px-3 text-right font-semibold">vs. 2023</th>
-            <th scope="col" class="py-2 pl-4 hidden sm:table-cell font-semibold w-36">Peso en cámara</th>
+            <th scope="col" class="py-2 pl-3 text-right font-semibold">{comparisonHeader}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-rule">
           {partiesBySeats.map((party) => {
-            const seatSharePct = Number(((party.seats / results.totalSeats) * 100).toFixed(1));
             const deltaText =
               typeof party.deltaSeats === 'number'
                 ? party.deltaSeats > 0
@@ -284,18 +305,10 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
                   {party.seats}
                 </td>
                 <td class="py-2.5 px-3 text-right font-mono text-ink-secondary tabular-nums">
-                  {typeof party.votePct === 'number' ? `${party.votePct.toFixed(1).replace('.', ',')}%` : '—'}
+                  {typeof party.votePct === 'number' ? formatPct(party.votePct) : '—'}
                 </td>
-                <td class={`py-2.5 px-3 text-right font-mono tabular-nums ${deltaClass}`}>
+                <td class={`py-2.5 pl-3 text-right font-mono tabular-nums ${deltaClass}`}>
                   {deltaText}
-                </td>
-                <td class="py-2.5 pl-4 hidden sm:table-cell">
-                  <div class="h-2 w-full rounded-sm bg-surface-muted overflow-hidden">
-                    <div
-                      class="h-full rounded-sm"
-                      style={`width: ${seatSharePct}%; background-color: ${party.color};`}
-                    ></div>
-                  </div>
                 </td>
               </tr>
             );
@@ -314,13 +327,14 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-parliament-widget]').forEach((root) => {
-    const totalSeats = Number(root.dataset.totalSeats || '350');
-    const majoritySeats = Number(root.dataset.majoritySeats || '176');
+    const totalSeats = Number(root.dataset.totalSeats);
+    const majoritySeats = Number(root.dataset.majoritySeats);
+    if (!Number.isFinite(totalSeats) || totalSeats <= 0 || !Number.isFinite(majoritySeats)) return;
 
     const partyBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pact-party]'));
     const presetBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pact-preset]'));
     const clearBtn = root.querySelector<HTMLButtonElement>('[data-pact-clear]');
-    const seatDots = Array.from(root.querySelectorAll<SVGCircleElement>('[data-seat-party]'));
+    const seatDots = Array.from(root.querySelectorAll<SVGCircleElement>('[data-party-id]'));
     const countText = root.querySelector<SVGTextElement>('[data-hemicycle-count]');
     const sublabelText = root.querySelector<SVGTextElement>('[data-hemicycle-sublabel]');
     const summaryEl = root.querySelector<HTMLElement>('[data-pact-summary]');
@@ -328,6 +342,14 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
     const barEl = root.querySelector<HTMLElement>('[data-pact-bar]');
 
     const selected = new Set<string>();
+
+    function getVerdict(sum: number, hasSelection: boolean): { text: string; reached: boolean } {
+      if (!hasSelection) return { text: 'Sin selección', reached: false };
+      if (sum >= majoritySeats) {
+        return { text: `Mayoría absoluta (+${sum - majoritySeats})`, reached: true };
+      }
+      return { text: `Faltan ${majoritySeats - sum} para mayoría`, reached: false };
+    }
 
     function render() {
       let sum = 0;
@@ -345,7 +367,7 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
         btn.classList.toggle('bg-canvas', !isActive);
         btn.classList.toggle('text-ink', !isActive);
 
-        const seatSpan = btn.querySelector('span:last-child');
+        const seatSpan = btn.querySelector<HTMLElement>('[data-party-seat-count]');
         if (seatSpan) {
           seatSpan.classList.toggle('text-canvas/80', isActive);
           seatSpan.classList.toggle('text-ink-muted', !isActive);
@@ -357,10 +379,11 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
         }
       });
 
-      // Highlight selected parties in hemicycle (or restore full opacity when none selected)
       const hasSelection = selected.size > 0;
+      const verdict = getVerdict(sum, hasSelection);
+
       seatDots.forEach((dot) => {
-        const id = dot.dataset.seatParty || '';
+        const id = dot.dataset.partyId || '';
         dot.style.opacity = !hasSelection || selected.has(id) ? '1' : '0.18';
       });
 
@@ -368,30 +391,18 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
         countText.textContent = hasSelection ? String(sum) : String(totalSeats);
       }
       if (sublabelText) {
-        sublabelText.textContent = hasSelection
-          ? sum >= majoritySeats
-            ? `mayoría absoluta (+${sum - majoritySeats})`
-            : `faltan ${majoritySeats - sum} para mayoría`
-          : 'escaños en total';
+        sublabelText.textContent = hasSelection ? verdict.text.toLowerCase() : 'escaños en total';
       }
-
       if (summaryEl) {
-        summaryEl.textContent = hasSelection
-          ? `${sum} / ${majoritySeats} escaños seleccionados`
-          : `0 / ${majoritySeats} escaños seleccionados`;
+        summaryEl.textContent = `${hasSelection ? sum : 0} / ${majoritySeats} escaños seleccionados`;
       }
-
       if (badgeEl) {
-        if (!hasSelection) {
-          badgeEl.textContent = 'Sin selección';
-          badgeEl.className = 'text-[11px] font-mono text-ink-muted';
-        } else if (sum >= majoritySeats) {
-          badgeEl.textContent = `Mayoría absoluta (+${sum - majoritySeats})`;
-          badgeEl.className = 'text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-400';
-        } else {
-          badgeEl.textContent = `Faltan ${majoritySeats - sum}`;
-          badgeEl.className = 'text-[11px] font-mono font-semibold text-ink-secondary';
-        }
+        badgeEl.textContent = verdict.text;
+        badgeEl.className = !hasSelection
+          ? 'text-[11px] font-mono text-ink-muted tabular-nums'
+          : verdict.reached
+            ? 'text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums'
+            : 'text-[11px] font-mono font-semibold text-ink-secondary tabular-nums';
       }
 
       if (barEl) {
@@ -426,8 +437,14 @@ const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).
     presetBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         selected.clear();
-        const ids = (btn.dataset.pactPreset || '').split(',').filter(Boolean);
-        ids.forEach((id) => selected.add(id));
+        try {
+          const ids = JSON.parse(btn.dataset.pactPreset || '[]');
+          if (Array.isArray(ids)) {
+            ids.forEach((id) => {
+              if (typeof id === 'string' && id) selected.add(id);
+            });
+          }
+        } catch {}
         render();
       });
     });

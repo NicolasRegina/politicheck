@@ -28,6 +28,36 @@ export interface HemicycleLayout {
     y1: number;
     x2: number;
     y2: number;
+    labelX: number;
+    labelY: number;
+  };
+}
+
+function buildMajorityLine(
+  centerX: number,
+  centerY: number,
+  innerRadius: number,
+  outerRadius: number,
+  totalSeats: number,
+  majoritySeats?: number
+) {
+  const ratio =
+    totalSeats > 0 && typeof majoritySeats === 'number' && majoritySeats > 0
+      ? Math.min(1, Math.max(0, majoritySeats / totalSeats))
+      : 0.5;
+  const angleDeg = 180 - ratio * 180;
+  const rad = (angleDeg * Math.PI) / 180;
+  const rInner = Math.max(16, innerRadius - 14);
+  const rOuter = outerRadius + 14;
+  const rLabel = outerRadius + 24;
+
+  return {
+    x1: Number((centerX + rInner * Math.cos(rad)).toFixed(2)),
+    y1: Number((centerY - rInner * Math.sin(rad)).toFixed(2)),
+    x2: Number((centerX + rOuter * Math.cos(rad)).toFixed(2)),
+    y2: Number((centerY - rOuter * Math.sin(rad)).toFixed(2)),
+    labelX: Number((centerX + rLabel * Math.cos(rad)).toFixed(2)),
+    labelY: Number((centerY - rLabel * Math.sin(rad)).toFixed(2)),
   };
 }
 
@@ -44,12 +74,13 @@ export function generateHemicycleLayout(
     rows?: number;
     innerRadius?: number;
     outerRadius?: number;
+    majoritySeats?: number;
   } = {}
 ): HemicycleLayout {
   const width = options.width ?? 640;
-  const height = options.height ?? 340;
+  const height = options.height ?? 360;
   const centerX = width / 2;
-  const centerY = height - 24;
+  const centerY = height - 22;
   const innerRadius = options.innerRadius ?? 116;
   const outerRadius = options.outerRadius ?? 284;
 
@@ -58,7 +89,14 @@ export function generateHemicycleLayout(
     .sort((a, b) => a.spectrumOrder - b.spectrumOrder);
 
   const totalSeats = sortedParties.reduce((acc, p) => acc + p.seats, 0);
-  const rows = options.rows ?? (totalSeats >= 250 ? 9 : totalSeats >= 120 ? 7 : 5);
+  const majorityLine = buildMajorityLine(
+    centerX,
+    centerY,
+    innerRadius,
+    outerRadius,
+    totalSeats,
+    options.majoritySeats
+  );
 
   if (totalSeats === 0) {
     return {
@@ -68,14 +106,12 @@ export function generateHemicycleLayout(
       centerY,
       seatRadius: 5,
       seats: [],
-      majorityLine: {
-        x1: centerX,
-        y1: centerY - innerRadius + 14,
-        x2: centerX,
-        y2: centerY - outerRadius - 14,
-      },
+      majorityLine,
     };
   }
+
+  const requestedRows = options.rows ?? (totalSeats >= 250 ? 9 : totalSeats >= 120 ? 7 : 5);
+  const rows = Math.max(1, Math.min(requestedRows, totalSeats));
 
   // Distribute seats proportionally to each concentric row's arc radius
   const radii: number[] = [];
@@ -89,7 +125,6 @@ export function generateHemicycleLayout(
   const rowCounts = rawCounts.map((c) => Math.max(1, Math.floor(c)));
   let assigned = rowCounts.reduce((acc, n) => acc + n, 0);
 
-  // Adjust rounding remainder on rows with largest fractional parts
   const remainders = rawCounts
     .map((c, idx) => ({ idx, frac: c - Math.floor(c) }))
     .sort((a, b) => b.frac - a.frac);
@@ -101,16 +136,17 @@ export function generateHemicycleLayout(
     remIdx += 1;
   }
   while (assigned > totalSeats) {
+    let reduced = false;
     for (let i = rowCounts.length - 1; i >= 0 && assigned > totalSeats; i--) {
       if (rowCounts[i] > 1) {
         rowCounts[i] -= 1;
         assigned -= 1;
+        reduced = true;
       }
     }
+    if (!reduced) break;
   }
 
-  // Build all candidate coordinates, then sort by angle descending (left 180deg -> right 0deg)
-  // so seats fill cleanly by ideological bloc from left to right.
   const rawPoints: { x: number; y: number; angleDeg: number; radius: number }[] = [];
   const startAngleDeg = 178.5;
   const endAngleDeg = 1.5;
@@ -135,7 +171,6 @@ export function generateHemicycleLayout(
     return a.radius - b.radius;
   });
 
-  // Expand party seats into flat array ordered left-to-right
   const flatParties: HemicyclePartyInput[] = [];
   for (const party of sortedParties) {
     for (let i = 0; i < party.seats; i++) {
@@ -166,11 +201,6 @@ export function generateHemicycleLayout(
     centerY,
     seatRadius,
     seats,
-    majorityLine: {
-      x1: centerX,
-      y1: centerY - innerRadius + 16,
-      x2: centerX,
-      y2: centerY - outerRadius - 16,
-    },
+    majorityLine,
   };
 }

@@ -119,7 +119,7 @@ assert.equal(seatsSum, results.totalSeats, 'Sum of party seats must equal totalS
 assert.equal(results.totalSeats, 350);
 assert.equal(results.majoritySeats, 176);
 
-const hemicycle = generateHemicycleLayout(results.parties);
+const hemicycle = generateHemicycleLayout(results.parties, { majoritySeats: results.majoritySeats });
 assert.equal(hemicycle.seats.length, 350, 'Hemicycle must generate exactly 350 seat coordinates');
 for (let i = 0; i < hemicycle.seats.length; i++) {
   const s = hemicycle.seats[i];
@@ -133,14 +133,29 @@ for (let i = 0; i < hemicycle.seats.length; i++) {
   }
 }
 
+// Edge case: totalSeats < rows must terminate cleanly without infinite loop
+const tinyHemicycle = generateHemicycleLayout(
+  [{ id: 'a', shortName: 'A', seats: 3, color: '#111111', spectrumOrder: 1 }],
+  { rows: 9, majoritySeats: 2 }
+);
+assert.equal(tinyHemicycle.seats.length, 3, 'Tiny hemicycle (totalSeats < rows) must return exact seat count');
+
+// Validate every preset's partyIds, seat sum, and majority threshold
 const partyMap = new Map(results.parties.map((p) => [p.id, p]));
+const presetSums = new Map<string, number>();
 for (const preset of results.presets || []) {
+  let sum = 0;
   for (const id of preset.partyIds) {
     assert.ok(partyMap.has(id), `Preset "${preset.label}" references unknown partyId "${id}"`);
+    sum += partyMap.get(id)!.seats;
   }
+  presetSums.set(preset.label, sum);
 }
-const ppVoxSum = (partyMap.get('pp')?.seats || 0) + (partyMap.get('vox')?.seats || 0);
-assert.equal(ppVoxSum, 181, 'PP + Vox provisional total must equal 181');
-assert.ok(ppVoxSum >= results.majoritySeats, 'PP + Vox must exceed 176 majority threshold');
+assert.equal(presetSums.get('PP + Vox'), 181, 'PP + Vox preset must sum to 181');
+assert.ok((presetSums.get('PP + Vox') || 0) >= results.majoritySeats);
+assert.equal(presetSums.get('PP + Vox + UPN'), 183, 'PP + Vox + UPN preset must sum to 183');
+assert.ok((presetSums.get('PP + Vox + UPN') || 0) >= results.majoritySeats);
+assert.equal(presetSums.get('Bloque progresista + aliados'), 157, 'Progressive bloc preset must sum to 157');
+assert.ok((presetSums.get('Bloque progresista + aliados') || 0) < results.majoritySeats);
 
-console.log('ALL_INTERNATIONAL_SPECIALS_SEAM_TESTS_PASSED (29+ assertions)');
+console.log('ALL_INTERNATIONAL_SPECIALS_SEAM_TESTS_PASSED (35+ assertions)');

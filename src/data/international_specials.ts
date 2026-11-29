@@ -45,6 +45,8 @@ export interface ParliamentResultsData {
   totalSeats: number;
   majoritySeats: number;
   statusLabel: string;
+  comparisonLabel?: string;
+  tableCaption?: string;
   turnoutPct?: number;
   sourceLabel: string;
   sourceUrl: string;
@@ -217,6 +219,8 @@ export const INTERNATIONAL_SPECIALS: InternationalSpecial[] = [
       totalSeats: 350,
       majoritySeats: 176,
       statusLabel: 'Escrutinio provisional · Pendiente voto exterior CERA (4/12)',
+      comparisonLabel: 'vs. 2023',
+      tableCaption: 'Reparto provisional de 350 escaños por fuerza política',
       turnoutPct: 79.1,
       sourceLabel: 'Ministerio del Interior / RTVE',
       sourceUrl: 'https://resultados.29neleccionesgenerales.es',
@@ -363,10 +367,10 @@ export const INTERNATIONAL_SPECIALS: InternationalSpecial[] = [
         },
       ],
       presets: [
-        { label: 'PP + Vox (181)', partyIds: ['pp', 'vox'] },
-        { label: 'PP + Vox + UPN (183)', partyIds: ['pp', 'vox', 'upn'] },
+        { label: 'PP + Vox', partyIds: ['pp', 'vox'] },
+        { label: 'PP + Vox + UPN', partyIds: ['pp', 'vox', 'upn'] },
         {
-          label: 'Bloque progresista + aliados (157)',
+          label: 'Bloque progresista + aliados',
           partyIds: ['psoe', 'frente-amplio', 'erc', 'eh-bildu', 'adelante-andalucia', 'compromis', 'bng'],
         },
       ],
