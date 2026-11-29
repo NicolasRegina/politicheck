@@ -1,0 +1,18 @@
+{
+  "prefetch": [
+    {
+      "tag": "politicheck-editorial-prefetch",
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "href_matches": "/api/*" } },
+          { "not": { "href_matches": "/admin" } },
+          { "not": { "href_matches": "/admin/*" } },
+          { "not": { "selector_matches": ".do-not-prefetch" } },
+          { "not": { "selector_matches": "[rel~=nofollow]" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}
