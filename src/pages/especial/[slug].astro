@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import StoryCard from '../../components/StoryCard.astro';
+import SpecialFlagRibbon from '../../components/SpecialFlagRibbon.astro';
 import {
   INTERNATIONAL_SPECIALS,
   getInternationalSpecialBySlug,
@@ -30,29 +31,34 @@ if (!special) {
 
 Astro.response.headers.set('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=600');
 
-const [specialState, cloudClusters, liveArticles, foreignArticles, specialFeedArticles, lastSyncIso] =
+const specialState = await getActiveInternationalSpecialState();
+const isCurrentlyActive = specialState.activeSpecial?.slug === special.slug;
+
+const [cloudClusters, liveArticles, foreignArticles, specialFeedArticles, lastSyncIso] =
   await Promise.all([
-    getActiveInternationalSpecialState(),
-    getNewsClustersFromSupabase({ maxAgeDays: 7, limit: 60 }),
-    getCachedArticlesAsync(),
-    getCachedForeignArticlesAsync(),
-    getSpecialFeedArticlesAsync(special.slug),
+    isCurrentlyActive ? getNewsClustersFromSupabase({ maxAgeDays: 7, limit: 60 }) : Promise.resolve([]),
+    isCurrentlyActive ? getCachedArticlesAsync() : Promise.resolve([]),
+    isCurrentlyActive ? getCachedForeignArticlesAsync() : Promise.resolve([]),
+    isCurrentlyActive ? getSpecialFeedArticlesAsync(special.slug) : Promise.resolve([]),
     getLastSyncTimestampAsync(),
   ]);
 
-const isCurrentlyActive = specialState.activeSpecial?.slug === special.slug;
 const otherSpecials = INTERNATIONAL_SPECIALS.filter((s) => s.slug !== special.slug);
 
 const dedupedCloudClusters = deduplicateStoryClusters(cloudClusters || [], 48);
-const specialClusters = getSpecialClusters(special, dedupedCloudClusters);
-const specialDispatches = getSpecialDispatches(special, {
-  specialFeedArticles,
-  liveArticles,
-  foreignArticles,
-}).slice(0, 18);
+const specialClusters = getSpecialClusters(special, dedupedCloudClusters, { isActive: isCurrentlyActive });
+const specialDispatches = getSpecialDispatches(
+  special,
+  {
+    specialFeedArticles,
+    liveArticles,
+    foreignArticles,
+  },
+  { isActive: isCurrentlyActive }
+).slice(0, 18);
 
-const stateForces = (special.keyForces || []).filter((f) => f.scope === 'estatal');
-const regionalForces = (special.keyForces || []).filter((f) => f.scope === 'autonomica');
+const stateForces = (special.keyForces || []).filter((f) => f.scope === 'national');
+const regionalForces = (special.keyForces || []).filter((f) => f.scope === 'regional');
 const canonicalUrl = `https://www.politicheck.com.ar/especial/${special.slug}`;
 ---
 
@@ -103,14 +109,7 @@ const canonicalUrl = `https://www.politicheck.com.ar/especial/${special.slug}`;
 
       <div class="relative z-10 space-y-5 max-w-4xl">
         <div class="flex flex-wrap items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            class="inline-flex flex-col w-5 h-3.5 rounded-[2px] overflow-hidden border border-rule shrink-0"
-          >
-            <span class="h-1/3 w-full" style={`background-color: ${special.ribbonColors[0]};`}></span>
-            <span class="h-1/3 w-full" style={`background-color: ${special.ribbonColors[1]};`}></span>
-            <span class="h-1/3 w-full" style={`background-color: ${special.ribbonColors[2]};`}></span>
-          </span>
+          <SpecialFlagRibbon colors={special.ribbonColors} size="md" />
           <span class="text-[11px] font-mono uppercase tracking-wider font-semibold text-accent">
             {special.heroKicker}
           </span>
@@ -125,14 +124,14 @@ const canonicalUrl = `https://www.politicheck.com.ar/especial/${special.slug}`;
           {special.heroLead}
         </p>
 
-        <!-- Institutional Quick Facts Grid -->
-        <dl class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+        <!-- Institutional Quick Facts Strip (flat dividers, no nested bordered boxes per ADR-0008 §1) -->
+        <dl class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-rule">
           {special.quickFacts.map((fact) => (
-            <div class="p-3.5 rounded-md bg-canvas border border-rule">
+            <div class="space-y-0.5">
               <dt class="text-[11px] font-sans text-ink-muted">{fact.label}</dt>
-              <dd class="mt-1 font-mono font-bold text-ink text-sm sm:text-base">{fact.value}</dd>
+              <dd class="font-mono font-bold text-ink text-sm sm:text-base">{fact.value}</dd>
               {fact.detail && (
-                <p class="mt-0.5 text-[11px] font-sans text-ink-secondary leading-snug">{fact.detail}</p>
+                <p class="text-[11px] font-sans text-ink-secondary leading-snug">{fact.detail}</p>
               )}
             </div>
           ))}
@@ -144,9 +143,9 @@ const canonicalUrl = `https://www.politicheck.com.ar/especial/${special.slug}`;
       </div>
     </header>
 
-    <!-- Bilateral Axis Argentina - Country -->
+    <!-- Bilateral Axis Argentina - Country (flat surface section, no nested bordered boxes per ADR-0008 §1) -->
     {special.bilateralAxis && (
-      <section class="rounded-md border border-rule bg-surface-muted p-5 sm:p-6 space-y-4">
+      <section class="rounded-md bg-surface-muted p-5 sm:p-6 space-y-5">
         <div class="space-y-1 max-w-3xl">
           <span class="text-[11px] font-mono uppercase tracking-wider font-semibold text-accent">
             Lectura bilateral · Argentina–{special.country}
@@ -159,9 +158,9 @@ const canonicalUrl = `https://www.politicheck.com.ar/especial/${special.slug}`;
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-4 border-t border-rule">
           {special.bilateralAxis.highlights.map((item) => (
-            <div class="p-4 rounded-md bg-surface border border-rule space-y-1.5">
+            <div class="space-y-1.5">
               <div class="text-[11px] font-sans font-semibold text-ink-muted uppercase tracking-wide">
                 {item.label}
               </div>
@@ -214,7 +213,9 @@ const canonicalUrl = `https://www.politicheck.com.ar/especial/${special.slug}`;
               Síntesis fáctica y neutral de los espacios en competencia
             </p>
           </div>
-          <span class="font-mono text-xs text-ink-muted">BOE · JEC</span>
+          {special.forcesSourceLabel && (
+            <span class="font-mono text-xs text-ink-muted">{special.forcesSourceLabel}</span>
+          )}
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -260,10 +261,12 @@ const canonicalUrl = `https://www.politicheck.com.ar/especial/${special.slug}`;
             {isCurrentlyActive && (
               <span class="w-2 h-2 rounded-full bg-accent motion-safe:animate-pulse" aria-hidden="true"></span>
             )}
-            <span>Cable de Noticias en directo</span>
+            <span>{isCurrentlyActive ? 'Cable de Noticias en directo' : 'Archivo de despachos registrados'}</span>
           </div>
           <h2 class="font-editorial text-2xl font-bold text-ink mt-0.5">
-            Últimos despachos: prensa argentina e internacional
+            {isCurrentlyActive
+              ? 'Últimos despachos: prensa argentina e internacional'
+              : 'Despachos históricos registrados'}
           </h2>
         </div>
         <span class="font-mono text-xs text-ink-muted">

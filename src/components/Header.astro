@@ -3,6 +3,7 @@ import { fetchLiveFinancialData, fetchLiveWeather } from '../services/finance';
 import BreakingBanner from './BreakingBanner.astro';
 import BrandLogo from './BrandLogo.astro';
 import ArgFlagRibbon from './ArgFlagRibbon.astro';
+import SpecialFlagRibbon from './SpecialFlagRibbon.astro';
 import { detectBreakingNews } from '../services/breaking';
 import { getCachedClusteredStories } from '../services/ai/clustering';
 import { getLastSyncTimestampAsync } from '../services/rss/sync';
@@ -308,14 +309,7 @@ const serverSyncIso = propSyncIso || (await getLastSyncTimestampAsync()) || new 
             href={`/especial/${headerSpecial.slug}`}
             class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-surface border border-rule-strong text-xs font-semibold text-ink hover:border-accent hover:text-accent transition-colors whitespace-nowrap shrink-0 ml-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <span
-              aria-hidden="true"
-              class="inline-flex flex-col w-3.5 h-2.5 rounded-[1px] overflow-hidden border border-rule shrink-0"
-            >
-              <span class="h-1/3 w-full" style={`background-color: ${headerSpecial.ribbonColors[0]};`}></span>
-              <span class="h-1/3 w-full" style={`background-color: ${headerSpecial.ribbonColors[1]};`}></span>
-              <span class="h-1/3 w-full" style={`background-color: ${headerSpecial.ribbonColors[2]};`}></span>
-            </span>
+            <SpecialFlagRibbon colors={headerSpecial.ribbonColors} size="xs" />
             <span class="tracking-tight">{headerSpecial.shortLabel}</span>
           </a>
         )}
@@ -357,14 +351,7 @@ const serverSyncIso = propSyncIso || (await getLastSyncTimestampAsync()) || new 
       class="w-full text-left px-2.5 py-2 rounded-md text-xs font-semibold text-ink bg-surface-muted border border-rule hover:border-accent flex items-center justify-between"
     >
       <span class="inline-flex items-center gap-2">
-        <span
-          aria-hidden="true"
-          class="inline-flex flex-col w-3.5 h-2.5 rounded-[1px] overflow-hidden border border-rule shrink-0"
-        >
-          <span class="h-1/3 w-full" style={`background-color: ${headerSpecial.ribbonColors[0]};`}></span>
-          <span class="h-1/3 w-full" style={`background-color: ${headerSpecial.ribbonColors[1]};`}></span>
-          <span class="h-1/3 w-full" style={`background-color: ${headerSpecial.ribbonColors[2]};`}></span>
-        </span>
+        <SpecialFlagRibbon colors={headerSpecial.ribbonColors} size="xs" />
         <span>Especial {headerSpecial.shortLabel}</span>
       </span>
       <span class="text-[10px] font-mono text-accent">En vivo</span>

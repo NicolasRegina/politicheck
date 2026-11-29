@@ -1,5 +1,6 @@
 ---
 import type { InternationalSpecial } from '../data/international_specials';
+import SpecialFlagRibbon from './SpecialFlagRibbon.astro';
 
 export interface Props {
   activeSpecial: InternationalSpecial | null;
@@ -24,14 +25,7 @@ const { activeSpecial, archivedSpecials } = Astro.props;
 
         <div class="relative z-10 space-y-1.5 max-w-2xl">
           <div class="inline-flex items-center gap-2">
-            <span
-              aria-hidden="true"
-              class="inline-flex flex-col w-4 h-3 rounded-[2px] overflow-hidden border border-rule shrink-0"
-            >
-              <span class="h-1/3 w-full" style={`background-color: ${activeSpecial.ribbonColors[0]};`}></span>
-              <span class="h-1/3 w-full" style={`background-color: ${activeSpecial.ribbonColors[1]};`}></span>
-              <span class="h-1/3 w-full" style={`background-color: ${activeSpecial.ribbonColors[2]};`}></span>
-            </span>
+            <SpecialFlagRibbon colors={activeSpecial.ribbonColors} size="sm" />
             <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-accent">
               {activeSpecial.bannerKicker}
             </span>
@@ -68,14 +62,7 @@ const { activeSpecial, archivedSpecials } = Astro.props;
             href={`/especial/${special.slug}`}
             class="inline-flex items-center gap-1.5 text-ink-secondary hover:text-accent underline underline-offset-4 decoration-rule hover:decoration-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm"
           >
-            <span
-              aria-hidden="true"
-              class="inline-flex flex-col w-3.5 h-2.5 rounded-[1px] overflow-hidden border border-rule shrink-0"
-            >
-              <span class="h-1/3 w-full" style={`background-color: ${special.ribbonColors[0]};`}></span>
-              <span class="h-1/3 w-full" style={`background-color: ${special.ribbonColors[1]};`}></span>
-              <span class="h-1/3 w-full" style={`background-color: ${special.ribbonColors[2]};`}></span>
-            </span>
+            <SpecialFlagRibbon colors={special.ribbonColors} size="xs" />
             <span>{special.shortLabel} ({special.electionDate})</span>
           </a>
         ))}

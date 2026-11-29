@@ -316,7 +316,7 @@ const telemetrySourceLabel =
               </select>
             </div>
 
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-md bg-surface-muted border border-rule">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3 rounded-md bg-surface-muted">
               <div class="flex items-center gap-3">
                 <input
                   id="special-featured-header"
@@ -1822,8 +1822,8 @@ const telemetrySourceLabel =
           syncUi();
           if (statusEl) {
             statusEl.textContent = activeSlug
-              ? `Guardado: especial "${activeSlug}" activo (${featuredInHeader ? 'con pill en Header' : 'solo banner en Mirada Exterior'}).`
-              : 'Guardado: banner de especial internacional oculto (solo archivo visible).';
+              ? `Guardado: especial "${activeSlug}" activo (${featuredInHeader ? 'con pill en Header' : 'solo banner en Mirada Exterior'}). Propagación en Edge: hasta ~2 min.`
+              : 'Guardado: banner de especial internacional oculto (solo archivo visible). Propagación en Edge: hasta ~2 min.';
           }
         } catch (err: any) {
           if (statusEl) {

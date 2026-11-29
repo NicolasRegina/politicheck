@@ -21,8 +21,8 @@ const initialComments = story ? await getForumComments(story.id, 'top') : [];
 const totalContributions = initialComments.reduce((acc, c) => acc + 1 + (c.replies?.length || 0), 0);
 
 const isBrazilStory = Boolean(story?.id?.startsWith('brasil-'));
-const backHref = isBrazilStory ? '/elecciones-brasil' : '/';
-const backLabel = isBrazilStory ? 'Volver al Especial Brasil 2026' : 'Volver a la Portada';
+const backHref = isBrazilStory ? '/especial/elecciones-brasil-2026' : '/';
+const backLabel = isBrazilStory ? 'Volver al Archivo Brasil 2026' : 'Volver a la Portada';
 const resolvedHeroImage = story
   ? isValidNewsImageUrl(story.imageUrl)
     ? story.imageUrl!

@@ -5,6 +5,8 @@ import {
   brazilElectionMetadata,
 } from './brasil_election';
 
+export type InternationalSpecialSlug = 'elecciones-espana-2026' | 'elecciones-brasil-2026';
+
 export interface SpecialQuickFact {
   label: string;
   value: string;
@@ -16,7 +18,7 @@ export interface SpecialPoliticalForce {
   candidate: string;
   role: string;
   axisSummary: string;
-  scope: 'estatal' | 'autonomica';
+  scope: 'national' | 'regional';
   territory?: string;
 }
 
@@ -27,7 +29,7 @@ export interface SpecialBilateralHighlight {
 }
 
 export interface InternationalSpecial {
-  slug: string;
+  slug: InternationalSpecialSlug;
   country: string;
   countryCode: string;
   flagSvg: string;
@@ -52,11 +54,11 @@ export interface InternationalSpecial {
     intro: string;
     highlights: SpecialBilateralHighlight[];
   };
+  forcesSourceLabel?: string;
   keyForces?: SpecialPoliticalForce[];
   archivedClusters?: StoryCluster[];
   archivedDispatches?: Article[];
   isRelevantArticle: (article: Pick<Article, 'title' | 'snippet' | 'url'>) => boolean;
-  isRelevantCluster: (cluster: Pick<StoryCluster, 'neutralHeadline' | 'summary' | 'kicker' | 'articles'>) => boolean;
 }
 
 function normalizeText(value: string): string {
@@ -85,7 +87,7 @@ export const SPAIN_GEO_REGEX =
   /\b(espana|espanol|espanola|espanoles|madrid|barcelona|cataluna|pais vasco|euskadi|galicia|andalucia|valencia|navarra|canarias)\b/i;
 
 export const SPAIN_ELECTION_CONTEXT_REGEX =
-  /\b(elecciones|comicios|urnas|escrutinio|boca de urna|sondeo|encuesta|escanos|diputados|senado|senadores|investidura|mayoria absoluta|176 escanos|coalicion|pactos|partido|candidato|candidata|campana electoral|mesa electoral|participacion|consulado|ley de nietos|memoria democratica|decreto de vivienda|presupuestos generales|vox|podemos|sumar|erc|junts|pp)\b/i;
+  /\b(elecciones|comicios|urnas|escrutinio|boca de urna|sondeo|encuesta|escanos|diputados|senado|senadores|investidura|mayoria absoluta|176 escanos|coalicion|pactos|partidos? politic[oa]s?|candidato|candidata|campana electoral|mesa electoral|participacion electoral|consulado|ley de nietos|memoria democratica|decreto de vivienda|presupuestos generales|vox|podemos|erc|junts|pp)\b/i;
 
 export function isRelevantToSpainElections2026(article: {
   title: string;
@@ -205,70 +207,60 @@ export const INTERNATIONAL_SPECIALS: InternationalSpecial[] = [
         },
       ],
     },
+    forcesSourceLabel: 'BOE · JEC',
     keyForces: [
       {
         name: 'PSOE',
         candidate: 'Pedro Sánchez',
         role: 'Presidente del Gobierno (legislatura disuelta)',
         axisSummary: 'Continuidad de agenda social y laboral, intervención pública en vivienda, transición ecológica y alianzas parlamentarias progresistas.',
-        scope: 'estatal',
+        scope: 'national',
       },
       {
         name: 'Partido Popular (PP)',
         candidate: 'Alberto Núñez Feijóo',
         role: 'Presidente del PP y líder de la oposición',
         axisSummary: 'Rebaja impositiva, disciplina fiscal, estímulo a la oferta de vivienda y defensa de la unidad constitucional sin pactos independentistas.',
-        scope: 'estatal',
+        scope: 'national',
       },
       {
         name: 'Vox',
         candidate: 'Santiago Abascal',
         role: 'Presidente de Vox y diputado nacional',
         axisSummary: 'Soberanía nacional, recentralización competencial, endurecimiento migratorio, recortes fiscales y oposición frontal al Ejecutivo.',
-        scope: 'estatal',
+        scope: 'national',
       },
       {
         name: 'Frente Amplio (Sumar · IU · Más Madrid · Comuns)',
         candidate: 'Ada Colau',
         role: 'Cabeza de lista por Barcelona (respaldo de Yolanda Díaz)',
         axisSummary: 'Regulación estricta de alquileres, ampliación de sanidad y educación pública, reforma fiscal progresiva y agenda ecosocial.',
-        scope: 'estatal',
+        scope: 'national',
       },
       {
         name: 'Podemos',
         candidate: 'Irene Montero',
         role: 'Eurodiputada y exministra (con Ione Belarra)',
         axisSummary: 'Izquierda transformadora autónoma: intervención de precios en vivienda y energía, ampliación de derechos sociales y perfil crítico ante la OTAN.',
-        scope: 'estatal',
+        scope: 'national',
       },
       {
         name: 'Se Acabó La Fiesta (SALF)',
         candidate: 'Alvise Pérez',
         role: 'Eurodiputado (cabeza de lista por Madrid)',
         axisSummary: 'Plataforma antipolítica tradicional centrada en denuncia de corrupción institucional, recorte del gasto político y desregulación.',
-        scope: 'estatal',
+        scope: 'national',
       },
       {
         name: 'ERC · Junts · EH Bildu · PNV · BNG · CCa · UPN',
         candidate: 'Rufián, Nogueras, Matute, Sagastizabal, Rego, Valido',
         role: 'Fuerzas autonómicas y nacionalistas',
         axisSummary: 'Bloques territoriales decisivos para alcanzar los 176 escaños de investidura y la estabilidad parlamentaria de la XVI Legislatura.',
-        scope: 'autonomica',
+        scope: 'regional',
         territory: 'Cataluña, País Vasco, Galicia, Canarias y Navarra',
       },
     ],
     isRelevantArticle: isRelevantToSpainElections2026,
-    isRelevantCluster(cluster) {
-      if (
-        isRelevantToSpainElections2026({
-          title: cluster.neutralHeadline,
-          snippet: `${cluster.kicker || ''} ${cluster.summary || ''}`,
-        })
-      ) {
-        return true;
-      }
-      return (cluster.articles || []).some((art) => isRelevantToSpainElections2026(art));
-    },
   },
   {
     slug: 'elecciones-brasil-2026',
@@ -316,17 +308,6 @@ export const INTERNATIONAL_SPECIALS: InternationalSpecial[] = [
     archivedClusters: brazilElectionClusters,
     archivedDispatches: brazilElectionDispatches,
     isRelevantArticle: isRelevantToBrazilElections2026,
-    isRelevantCluster(cluster) {
-      if (
-        isRelevantToBrazilElections2026({
-          title: cluster.neutralHeadline,
-          snippet: `${cluster.kicker || ''} ${cluster.summary || ''}`,
-        })
-      ) {
-        return true;
-      }
-      return (cluster.articles || []).some((art) => isRelevantToBrazilElections2026(art));
-    },
   },
 ];
 
@@ -336,7 +317,7 @@ export function getInternationalSpecialBySlug(slug: string | null | undefined): 
 }
 
 export function getDefaultInternationalSpecialConfig(): {
-  activeSlug: string | null;
+  activeSlug: InternationalSpecialSlug | null;
   featuredInHeader: boolean;
 } {
   const defaultActive = INTERNATIONAL_SPECIALS.find((s) => s.defaultStatus === 'active');

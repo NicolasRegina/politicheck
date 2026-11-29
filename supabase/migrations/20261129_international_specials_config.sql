@@ -22,9 +22,30 @@ CREATE POLICY "Public Read International Specials Config"
   TO public
   USING (true);
 
-CREATE POLICY "Admin Manage International Specials Config"
+CREATE POLICY "Admin Insert International Specials Config"
   ON public.international_specials_config
-  FOR ALL
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (get_my_role() = ANY (ARRAY['superadmin'::text, 'admin'::text]));
+
+CREATE POLICY "Admin Update International Specials Config"
+  ON public.international_specials_config
+  FOR UPDATE
   TO authenticated
   USING (get_my_role() = ANY (ARRAY['superadmin'::text, 'admin'::text]))
   WITH CHECK (get_my_role() = ANY (ARRAY['superadmin'::text, 'admin'::text]));
+
+CREATE OR REPLACE FUNCTION public.prevent_international_specials_config_delete()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = public
+AS $$
+BEGIN
+  RAISE EXCEPTION 'Deleting the singleton international_specials_config row is not permitted';
+END;
+$$;
+
+CREATE TRIGGER trg_prevent_international_specials_config_delete
+  BEFORE DELETE ON public.international_specials_config
+  FOR EACH ROW
+  EXECUTE FUNCTION public.prevent_international_specials_config_delete();

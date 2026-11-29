@@ -79,7 +79,17 @@ export const PATCH: APIRoute = async ({ request }) => {
       );
     }
 
-    const featuredInHeader = activeSlug !== null && Boolean(body?.featured_in_header);
+    if (
+      body?.featured_in_header !== undefined &&
+      typeof body.featured_in_header !== 'boolean'
+    ) {
+      return jsonResponse(
+        { success: false, error: 'El campo "featured_in_header" debe ser booleano (true o false).' },
+        400
+      );
+    }
+
+    const featuredInHeader = activeSlug !== null && body?.featured_in_header === true;
     const nowIso = new Date().toISOString();
     const updatedBy = gate.auth.user?.email || gate.auth.user?.id || 'admin';
 
