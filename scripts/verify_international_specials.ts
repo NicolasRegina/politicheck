@@ -8,6 +8,7 @@ import {
   getSpecialDispatches,
 } from '../src/services/internationalSpecials';
 import { getStandardRssFeeds, getSpecialRssFeeds } from '../src/services/rss/sources';
+import { generateHemicycleLayout } from '../src/utils/hemicycle';
 
 // 1. Positive Spain 2026 cases
 assert.equal(
@@ -108,4 +109,38 @@ assert.equal(
 assert.equal(spainSpecial.length, 3, 'Expected 3 isolated Spanish domestic feeds');
 assert.deepEqual(spainSpecial.map((f) => f.outletId).sort(), ['elmundo', 'elpais', 'lavanguardia']);
 
-console.log('ALL_INTERNATIONAL_SPECIALS_SEAM_TESTS_PASSED (19 assertions)');
+// 5. Parliament Results & Hemicycle SVG Geometry (Spec 002)
+assert.ok(spain?.parliamentResults, 'Spain 2026 must include parliamentResults');
+assert.equal(brazil?.parliamentResults, undefined, 'Brazil 2026 (presidential runoff) must not define parliamentResults');
+
+const results = spain!.parliamentResults!;
+const seatsSum = results.parties.reduce((acc, p) => acc + p.seats, 0);
+assert.equal(seatsSum, results.totalSeats, 'Sum of party seats must equal totalSeats (350)');
+assert.equal(results.totalSeats, 350);
+assert.equal(results.majoritySeats, 176);
+
+const hemicycle = generateHemicycleLayout(results.parties);
+assert.equal(hemicycle.seats.length, 350, 'Hemicycle must generate exactly 350 seat coordinates');
+for (let i = 0; i < hemicycle.seats.length; i++) {
+  const s = hemicycle.seats[i];
+  assert.ok(Number.isFinite(s.x) && s.x >= 0 && s.x <= hemicycle.width, `Seat ${i} x out of bounds`);
+  assert.ok(Number.isFinite(s.y) && s.y >= 0 && s.y <= hemicycle.height, `Seat ${i} y out of bounds`);
+  if (i > 0) {
+    assert.ok(
+      s.angleDeg <= hemicycle.seats[i - 1].angleDeg + 0.01,
+      `Seats must be ordered left-to-right (descending angle) at index ${i}`
+    );
+  }
+}
+
+const partyMap = new Map(results.parties.map((p) => [p.id, p]));
+for (const preset of results.presets || []) {
+  for (const id of preset.partyIds) {
+    assert.ok(partyMap.has(id), `Preset "${preset.label}" references unknown partyId "${id}"`);
+  }
+}
+const ppVoxSum = (partyMap.get('pp')?.seats || 0) + (partyMap.get('vox')?.seats || 0);
+assert.equal(ppVoxSum, 181, 'PP + Vox provisional total must equal 181');
+assert.ok(ppVoxSum >= results.majoritySeats, 'PP + Vox must exceed 176 majority threshold');
+
+console.log('ALL_INTERNATIONAL_SPECIALS_SEAM_TESTS_PASSED (29+ assertions)');

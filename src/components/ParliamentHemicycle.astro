@@ -1,0 +1,442 @@
+---
+import type { ParliamentResultsData } from '../data/international_specials';
+import { generateHemicycleLayout } from '../utils/hemicycle';
+
+export interface Props {
+  results: ParliamentResultsData;
+}
+
+const { results } = Astro.props;
+const layout = generateHemicycleLayout(results.parties);
+const partiesBySeats = [...results.parties].sort((a, b) => b.seats - a.seats);
+const majorityPct = Number(((results.majoritySeats / results.totalSeats) * 100).toFixed(2));
+---
+
+<section
+  class="rounded-md border border-rule bg-surface p-5 sm:p-7 space-y-6"
+  data-parliament-widget
+  data-total-seats={results.totalSeats}
+  data-majority-seats={results.majoritySeats}
+>
+  <!-- Section Header -->
+  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-rule">
+    <div class="space-y-1 max-w-3xl">
+      <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono uppercase tracking-wider font-semibold">
+        <span class="text-accent">{results.chamberName}</span>
+        {results.turnoutPct && (
+          <span class="text-ink-muted">· Participación ~{results.turnoutPct.toFixed(1).replace('.', ',')}%</span>
+        )}
+      </div>
+      <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-ink leading-tight">
+        Resultados y Hemiciclo Parlamentario
+      </h2>
+      <p class="text-xs sm:text-sm font-sans text-ink-secondary leading-relaxed">
+        {results.headlineSummary}
+      </p>
+    </div>
+
+    <div class="flex flex-col sm:items-end gap-1 shrink-0 text-xs font-mono">
+      <span class="px-2.5 py-1 rounded-sm bg-surface-muted text-ink-secondary font-sans font-semibold text-[11px]">
+        {results.statusLabel}
+      </span>
+      <a
+        href={results.sourceUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-[11px] text-accent hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm"
+      >
+        Fuente: {results.sourceLabel} ↗
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Grid: SVG Hemicycle + Interactive Pactómetro -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- Left: Semicircular SVG Hemicycle -->
+    <div class="lg:col-span-7 space-y-2">
+      <div class="relative w-full">
+        <svg
+          role="img"
+          viewBox={`0 0 ${layout.width} ${layout.height}`}
+          class="w-full h-auto block select-none"
+          aria-labelledby="hemicycle-svg-title hemicycle-svg-desc"
+        >
+          <title id="hemicycle-svg-title">
+            Hemiciclo de {results.chamberName}: {results.totalSeats} escaños, mayoría absoluta {results.majoritySeats}
+          </title>
+          <desc id="hemicycle-svg-desc">
+            Distribución semicircular de los {results.totalSeats} escaños ordenados de izquierda a derecha. La tabla de resultados siguiente ofrece el detalle completo por fuerza política.
+          </desc>
+
+          <!-- Majority threshold dashed reference line -->
+          <line
+            x1={layout.majorityLine.x1}
+            y1={layout.majorityLine.y1}
+            x2={layout.majorityLine.x2}
+            y2={layout.majorityLine.y2}
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-dasharray="4 4"
+            class="text-ink-muted opacity-70"
+          />
+          <text
+            x={layout.centerX}
+            y={layout.majorityLine.y2 - 6}
+            text-anchor="middle"
+            class="fill-ink-muted font-mono text-[10px] font-semibold uppercase tracking-wider"
+          >
+            Mayoría {results.majoritySeats}
+          </text>
+
+          <!-- Seat dots -->
+          <g data-hemicycle-seats>
+            {layout.seats.map((seat) => (
+              <circle
+                cx={seat.x}
+                cy={seat.y}
+                r={layout.seatRadius}
+                fill={seat.color}
+                data-seat-party={seat.partyId}
+                class="transition-opacity duration-150"
+              >
+                <title>{seat.partyShortName}</title>
+              </circle>
+            ))}
+          </g>
+
+          <!-- Center live readout -->
+          <text
+            x={layout.centerX}
+            y={layout.centerY - 38}
+            text-anchor="middle"
+            data-hemicycle-count
+            class="fill-ink font-mono text-4xl font-bold"
+          >
+            {results.totalSeats}
+          </text>
+          <text
+            x={layout.centerX}
+            y={layout.centerY - 16}
+            text-anchor="middle"
+            data-hemicycle-sublabel
+            class="fill-ink-muted font-sans text-xs font-medium"
+          >
+            escaños en total
+          </text>
+        </svg>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] font-mono text-ink-muted px-2">
+        <span>← Izquierda</span>
+        <span>Ordenamiento parlamentario</span>
+        <span>Derecha →</span>
+      </div>
+    </div>
+
+    <!-- Right: Interactive Pactómetro -->
+    <div class="lg:col-span-5 space-y-4 lg:border-l lg:border-rule lg:pl-6">
+      <div class="space-y-1">
+        <span class="text-[11px] font-mono uppercase tracking-wider font-semibold text-accent">
+          Simulador de investidura
+        </span>
+        <h3 class="font-editorial text-xl font-bold text-ink">Pactómetro</h3>
+        <p class="text-xs font-sans text-ink-secondary">
+          Tocá las fuerzas para sumar bancas y comprobar qué alianzas alcanzan la mayoría absoluta de <strong class="font-mono text-ink">{results.majoritySeats}</strong> escaños.
+        </p>
+      </div>
+
+      <!-- Progress bar toward majority -->
+      <div class="space-y-2 pt-1">
+        <div class="flex items-baseline justify-between gap-2">
+          <div class="font-mono text-sm font-bold text-ink" data-pact-summary role="status" aria-live="polite">
+            0 / {results.majoritySeats} escaños seleccionados
+          </div>
+          <span class="text-[11px] font-mono text-ink-muted" data-pact-badge>
+            Sin selección
+          </span>
+        </div>
+
+        <div class="relative h-3 w-full rounded-sm bg-surface-muted overflow-hidden">
+          <div
+            data-pact-bar
+            class="h-full flex transition-all duration-200"
+            style="width: 0%;"
+          ></div>
+          <div
+            aria-hidden="true"
+            class="absolute top-0 bottom-0 w-0.5 bg-ink"
+            style={`left: ${majorityPct}%;`}
+          ></div>
+        </div>
+        <div class="flex items-center justify-between text-[10px] font-mono text-ink-muted">
+          <span>0</span>
+          <span>Mayoría absoluta: {results.majoritySeats}</span>
+          <span>{results.totalSeats}</span>
+        </div>
+      </div>
+
+      <!-- Quick presets -->
+      {results.presets && results.presets.length > 0 && (
+        <div class="flex flex-wrap items-center gap-1.5 pt-1">
+          {results.presets.map((preset) => (
+            <button
+              type="button"
+              data-pact-preset={preset.partyIds.join(',')}
+              class="px-2.5 py-1.5 rounded-md bg-surface-muted hover:bg-ink hover:text-canvas text-ink text-[11px] font-sans font-semibold transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {preset.label}
+            </button>
+          ))}
+          <button
+            type="button"
+            data-pact-clear
+            class="px-2.5 py-1.5 rounded-md text-ink-muted hover:text-ink text-[11px] font-sans font-medium underline underline-offset-4 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Limpiar
+          </button>
+        </div>
+      )}
+
+      <!-- Party toggle buttons -->
+      <div class="flex flex-wrap gap-2 pt-1" role="group" aria-label="Seleccionar fuerzas políticas para el pactómetro">
+        {partiesBySeats.map((party) => (
+          <button
+            type="button"
+            data-pact-party={party.id}
+            data-party-seats={party.seats}
+            data-party-color={party.color}
+            aria-pressed="false"
+            class="pact-party-btn inline-flex items-center gap-2 px-2.5 py-1.5 min-h-[32px] rounded-md bg-canvas text-ink text-xs font-sans font-medium hover:bg-surface-muted transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <span
+              aria-hidden="true"
+              class="w-2.5 h-2.5 rounded-full shrink-0"
+              style={`background-color: ${party.color};`}
+            ></span>
+            <span class="font-semibold">{party.shortName}</span>
+            <span class="font-mono text-[11px] text-ink-muted">{party.seats}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Accessible Semantic Results Table (alternative data view per accessibility & responsive-table guides) -->
+  <div class="pt-5 border-t border-rule space-y-3">
+    <div
+      tabindex="0"
+      role="region"
+      aria-labelledby="parliament-table-caption"
+      class="overflow-x-auto focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-sm"
+    >
+      <table class="w-full text-left border-collapse text-xs font-sans">
+        <caption
+          id="parliament-table-caption"
+          class="text-left font-mono text-[11px] uppercase tracking-wider font-semibold text-ink-muted pb-2.5"
+        >
+          Reparto provisional de {results.totalSeats} escaños por fuerza política
+        </caption>
+        <thead>
+          <tr class="border-b border-rule-strong text-[11px] font-mono uppercase tracking-wider text-ink-muted">
+            <th scope="col" class="py-2 pr-4 font-semibold">Fuerza</th>
+            <th scope="col" class="py-2 px-3 text-right font-semibold">Escaños</th>
+            <th scope="col" class="py-2 px-3 text-right font-semibold">% Votos</th>
+            <th scope="col" class="py-2 px-3 text-right font-semibold">vs. 2023</th>
+            <th scope="col" class="py-2 pl-4 hidden sm:table-cell font-semibold w-36">Peso en cámara</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-rule">
+          {partiesBySeats.map((party) => {
+            const seatSharePct = Number(((party.seats / results.totalSeats) * 100).toFixed(1));
+            const deltaText =
+              typeof party.deltaSeats === 'number'
+                ? party.deltaSeats > 0
+                  ? `+${party.deltaSeats}`
+                  : `${party.deltaSeats}`
+                : '—';
+            const deltaClass =
+              typeof party.deltaSeats === 'number'
+                ? party.deltaSeats > 0
+                  ? 'text-emerald-700 dark:text-emerald-400 font-semibold'
+                  : party.deltaSeats < 0
+                    ? 'text-rose-700 dark:text-rose-400 font-semibold'
+                    : 'text-ink-muted'
+                : 'text-ink-muted';
+
+            return (
+              <tr class="hover:bg-surface-muted/60 transition-colors">
+                <th scope="row" class="py-2.5 pr-4 font-semibold text-ink whitespace-nowrap">
+                  <span class="inline-flex items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      class="w-2.5 h-2.5 rounded-full shrink-0"
+                      style={`background-color: ${party.color};`}
+                    ></span>
+                    <span>{party.name}</span>
+                    {party.leader && (
+                      <span class="hidden md:inline font-normal text-ink-muted text-[11px]">
+                        · {party.leader}
+                      </span>
+                    )}
+                  </span>
+                </th>
+                <td class="py-2.5 px-3 text-right font-mono font-bold text-ink tabular-nums">
+                  {party.seats}
+                </td>
+                <td class="py-2.5 px-3 text-right font-mono text-ink-secondary tabular-nums">
+                  {typeof party.votePct === 'number' ? `${party.votePct.toFixed(1).replace('.', ',')}%` : '—'}
+                </td>
+                <td class={`py-2.5 px-3 text-right font-mono tabular-nums ${deltaClass}`}>
+                  {deltaText}
+                </td>
+                <td class="py-2.5 pl-4 hidden sm:table-cell">
+                  <div class="h-2 w-full rounded-sm bg-surface-muted overflow-hidden">
+                    <div
+                      class="h-full rounded-sm"
+                      style={`width: ${seatSharePct}%; background-color: ${party.color};`}
+                    ></div>
+                  </div>
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+
+    {results.footnote && (
+      <p class="text-[11px] font-sans text-ink-muted leading-relaxed">
+        {results.footnote}
+      </p>
+    )}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-parliament-widget]').forEach((root) => {
+    const totalSeats = Number(root.dataset.totalSeats || '350');
+    const majoritySeats = Number(root.dataset.majoritySeats || '176');
+
+    const partyBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pact-party]'));
+    const presetBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-pact-preset]'));
+    const clearBtn = root.querySelector<HTMLButtonElement>('[data-pact-clear]');
+    const seatDots = Array.from(root.querySelectorAll<SVGCircleElement>('[data-seat-party]'));
+    const countText = root.querySelector<SVGTextElement>('[data-hemicycle-count]');
+    const sublabelText = root.querySelector<SVGTextElement>('[data-hemicycle-sublabel]');
+    const summaryEl = root.querySelector<HTMLElement>('[data-pact-summary]');
+    const badgeEl = root.querySelector<HTMLElement>('[data-pact-badge]');
+    const barEl = root.querySelector<HTMLElement>('[data-pact-bar]');
+
+    const selected = new Set<string>();
+
+    function render() {
+      let sum = 0;
+      const segments: { seats: number; color: string }[] = [];
+
+      partyBtns.forEach((btn) => {
+        const id = btn.dataset.pactParty || '';
+        const seats = Number(btn.dataset.partySeats || '0');
+        const color = btn.dataset.partyColor || '#1E3A5F';
+        const isActive = selected.has(id);
+
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        btn.classList.toggle('bg-ink', isActive);
+        btn.classList.toggle('text-canvas', isActive);
+        btn.classList.toggle('bg-canvas', !isActive);
+        btn.classList.toggle('text-ink', !isActive);
+
+        const seatSpan = btn.querySelector('span:last-child');
+        if (seatSpan) {
+          seatSpan.classList.toggle('text-canvas/80', isActive);
+          seatSpan.classList.toggle('text-ink-muted', !isActive);
+        }
+
+        if (isActive) {
+          sum += seats;
+          segments.push({ seats, color });
+        }
+      });
+
+      // Highlight selected parties in hemicycle (or restore full opacity when none selected)
+      const hasSelection = selected.size > 0;
+      seatDots.forEach((dot) => {
+        const id = dot.dataset.seatParty || '';
+        dot.style.opacity = !hasSelection || selected.has(id) ? '1' : '0.18';
+      });
+
+      if (countText) {
+        countText.textContent = hasSelection ? String(sum) : String(totalSeats);
+      }
+      if (sublabelText) {
+        sublabelText.textContent = hasSelection
+          ? sum >= majoritySeats
+            ? `mayoría absoluta (+${sum - majoritySeats})`
+            : `faltan ${majoritySeats - sum} para mayoría`
+          : 'escaños en total';
+      }
+
+      if (summaryEl) {
+        summaryEl.textContent = hasSelection
+          ? `${sum} / ${majoritySeats} escaños seleccionados`
+          : `0 / ${majoritySeats} escaños seleccionados`;
+      }
+
+      if (badgeEl) {
+        if (!hasSelection) {
+          badgeEl.textContent = 'Sin selección';
+          badgeEl.className = 'text-[11px] font-mono text-ink-muted';
+        } else if (sum >= majoritySeats) {
+          badgeEl.textContent = `Mayoría absoluta (+${sum - majoritySeats})`;
+          badgeEl.className = 'text-[11px] font-mono font-bold text-emerald-700 dark:text-emerald-400';
+        } else {
+          badgeEl.textContent = `Faltan ${majoritySeats - sum}`;
+          badgeEl.className = 'text-[11px] font-mono font-semibold text-ink-secondary';
+        }
+      }
+
+      if (barEl) {
+        barEl.replaceChildren();
+        const totalPct = Math.min(100, (sum / totalSeats) * 100);
+        barEl.style.width = `${totalPct}%`;
+        if (sum > 0) {
+          segments.forEach((seg) => {
+            const part = document.createElement('span');
+            part.style.width = `${(seg.seats / sum) * 100}%`;
+            part.style.backgroundColor = seg.color;
+            part.className = 'h-full block';
+            barEl.appendChild(part);
+          });
+        }
+      }
+    }
+
+    partyBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.pactParty || '';
+        if (!id) return;
+        if (selected.has(id)) {
+          selected.delete(id);
+        } else {
+          selected.add(id);
+        }
+        render();
+      });
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selected.clear();
+        const ids = (btn.dataset.pactPreset || '').split(',').filter(Boolean);
+        ids.forEach((id) => selected.add(id));
+        render();
+      });
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      selected.clear();
+      render();
+    });
+
+    render();
+  });
+</script>

@@ -28,6 +28,32 @@ export interface SpecialBilateralHighlight {
   detail: string;
 }
 
+export interface ParliamentPartyResult {
+  id: string;
+  name: string;
+  shortName: string;
+  seats: number;
+  votePct?: number;
+  deltaSeats?: number;
+  color: string;
+  spectrumOrder: number;
+  leader?: string;
+}
+
+export interface ParliamentResultsData {
+  chamberName: string;
+  totalSeats: number;
+  majoritySeats: number;
+  statusLabel: string;
+  turnoutPct?: number;
+  sourceLabel: string;
+  sourceUrl: string;
+  headlineSummary: string;
+  footnote?: string;
+  parties: ParliamentPartyResult[];
+  presets?: { label: string; partyIds: string[] }[];
+}
+
 export interface InternationalSpecial {
   slug: InternationalSpecialSlug;
   country: string;
@@ -49,6 +75,7 @@ export interface InternationalSpecial {
   heroLead: string;
   institutionalNote: string;
   quickFacts: SpecialQuickFact[];
+  parliamentResults?: ParliamentResultsData;
   bilateralAxis?: {
     title: string;
     intro: string;
@@ -149,20 +176,20 @@ export const INTERNATIONAL_SPECIALS: InternationalSpecial[] = [
     shortLabel: 'España 29-N',
     electionDate: '29 de Noviembre 2026',
     defaultStatus: 'active',
-    bannerKicker: 'Especial internacional · En vivo',
-    bannerHeadline: 'Elecciones Generales de España 2026: Congreso, pactos de investidura y eje bilateral con Argentina',
+    bannerKicker: 'Especial internacional · Resultados 29-N',
+    bannerHeadline: 'Elecciones en España 2026: el PP gana los comicios y el bloque PP + Vox supera la mayoría absoluta',
     bannerSummary:
-      'Cobertura comparada del 29-N en tiempo real: 350 escaños en juego, voto exterior CERA récord en Argentina y encuadres de redacciones argentinas y españolas.',
-    bannerCta: 'Abrir especial España 29-N',
-    pageTitle: 'Especial Elecciones España 2026 (29-N) • Cobertura Comparada y Eje Argentina | Politicheck',
+      'Hemiciclo de 350 escaños, pactómetro interactivo, escrutinio provisional (participación ~79,1%) y análisis del impacto bilateral en Argentina.',
+    bannerCta: 'Ver hemiciclo y pactómetro',
+    pageTitle: 'Resultados Elecciones España 2026 (29-N) • Hemiciclo, Pactómetro y Cobertura | Politicheck',
     pageDescription:
-      'Seguimiento en vivo de las Elecciones Generales de España del 29 de noviembre de 2026: 350 escaños del Congreso, fuerzas y candidatos, voto CERA en Argentina y cobertura cruzada de medios argentinos y españoles.',
-    heroKicker: 'Especial Internacional · Comicios Generales 29-N',
-    heroTitle: 'Elecciones Generales de España 2026: Encuadres Comparados y Lectura Argentina',
+      'Resultados provisionales de las Elecciones Generales de España del 29 de noviembre de 2026: hemiciclo de 350 escaños, pactómetro interactivo (mayoría 176), eje bilateral Argentina–España y cobertura comparada.',
+    heroKicker: 'Especial Internacional · Resultados Provisionales 29-N',
+    heroTitle: 'Elecciones Generales de España 2026: Victoria del PP, Hemiciclo y Lectura Argentina',
     heroLead:
-      'Comicios anticipados convocados mediante el Real Decreto 806/2026 que renuevan las Cortes Generales (XVI Legislatura). Politicheck cruza en vivo la cobertura de medios argentinos con redacciones españolas de todo el espectro.',
+      'Con el escrutinio provisional avanzado y una participación récord cercana al 79,1%, el Partido Popular (132 escaños) se consolida como primera fuerza y suma junto a Vox (49) mayoría absoluta en el Congreso (181 frente a 176), a la espera del recuento exterior CERA desde el 4 de diciembre.',
     institutionalNote:
-      'Fuentes institucionales verificadas: Boletín Oficial del Estado (RD 806/2026 y BOE núm. 273), Oficina del Censo Electoral (INE), Junta Electoral Central (JEC) y Congreso de los Diputados.',
+      'Fuentes institucionales verificadas: Ministerio del Interior (resultados.29neleccionesgenerales.es), Boletín Oficial del Estado (RD 806/2026 y BOE núm. 273), Oficina del Censo Electoral (INE) y Junta Electoral Central (JEC).',
     quickFacts: [
       {
         label: 'Congreso (mayoría)',
@@ -170,9 +197,9 @@ export const INTERNATIONAL_SPECIALS: InternationalSpecial[] = [
         detail: '176 para mayoría absoluta',
       },
       {
-        label: 'Senado electo',
-        value: '208 bancas',
-        detail: 'Listas abiertas territoriales',
+        label: 'Participación 29-N',
+        value: '~79,1%',
+        detail: 'Suba histórica (+12 pts vs. 2023)',
       },
       {
         label: 'Censo total (INE)',
@@ -180,11 +207,170 @@ export const INTERNATIONAL_SPECIALS: InternationalSpecial[] = [
         detail: '2,66 M en el exterior (CERA)',
       },
       {
-        label: 'Sistema electoral',
-        value: "Ley D'Hondt",
-        detail: '52 circunscripciones · barrera 3%',
+        label: 'Escrutinio CERA',
+        value: 'Desde el 4/12',
+        detail: 'Constitución Cortes: 23/12/2026',
       },
     ],
+    parliamentResults: {
+      chamberName: 'Congreso de los Diputados (XVI Legislatura)',
+      totalSeats: 350,
+      majoritySeats: 176,
+      statusLabel: 'Escrutinio provisional · Pendiente voto exterior CERA (4/12)',
+      turnoutPct: 79.1,
+      sourceLabel: 'Ministerio del Interior / RTVE',
+      sourceUrl: 'https://resultados.29neleccionesgenerales.es',
+      headlineSummary:
+        'El PP (132) gana las elecciones por delante del PSOE (120). El fuerte ascenso de Vox (49) permite al bloque conservador superar la mayoría absoluta de 176 escaños sin depender de pactos independentistas.',
+      footnote:
+        'Datos provisionales del escrutinio general del 29-N (350 escaños). Podemos y SALF quedaron sin representación parlamentaria. Los deltas (+/-) comparan con 2023 únicamente en siglas equivalentes; el voto CERA (con ~485.000–520.000 electores en Argentina) se escruta desde el 4 de diciembre.',
+      parties: [
+        {
+          id: 'eh-bildu',
+          name: 'EH Bildu',
+          shortName: 'Bildu',
+          seats: 7,
+          votePct: 3.9,
+          deltaSeats: 1,
+          color: '#4C8B4B',
+          spectrumOrder: 1,
+          leader: 'Oskar Matute',
+        },
+        {
+          id: 'erc',
+          name: 'Esquerra Republicana (ERC)',
+          shortName: 'ERC',
+          seats: 11,
+          votePct: 2.9,
+          deltaSeats: 4,
+          color: '#D99B26',
+          spectrumOrder: 2,
+          leader: 'Gabriel Rufián',
+        },
+        {
+          id: 'frente-amplio',
+          name: 'Frente Amplio',
+          shortName: 'F. Amplio',
+          seats: 10,
+          votePct: 4.1,
+          color: '#C23B6B',
+          spectrumOrder: 3,
+          leader: 'Ada Colau',
+        },
+        {
+          id: 'adelante-andalucia',
+          name: 'Adelante Andalucía',
+          shortName: 'Adelante',
+          seats: 4,
+          votePct: 1.7,
+          color: '#2F855A',
+          spectrumOrder: 4,
+        },
+        {
+          id: 'compromis',
+          name: 'Compromís-FV',
+          shortName: 'Compromís',
+          seats: 3,
+          votePct: 1.5,
+          color: '#D97736',
+          spectrumOrder: 5,
+        },
+        {
+          id: 'bng',
+          name: 'Bloque Nacionalista Galego',
+          shortName: 'BNG',
+          seats: 2,
+          votePct: 1.1,
+          deltaSeats: 1,
+          color: '#4B9CD3',
+          spectrumOrder: 6,
+          leader: 'Néstor Rego',
+        },
+        {
+          id: 'psoe',
+          name: 'Partido Socialista (PSOE)',
+          shortName: 'PSOE',
+          seats: 120,
+          votePct: 30.0,
+          deltaSeats: -1,
+          color: '#C82829',
+          spectrumOrder: 7,
+          leader: 'Pedro Sánchez',
+        },
+        {
+          id: 'pnv',
+          name: 'Partido Nacionalista Vasco',
+          shortName: 'PNV',
+          seats: 3,
+          votePct: 2.2,
+          deltaSeats: -2,
+          color: '#2B7A4B',
+          spectrumOrder: 8,
+          leader: 'Idoia Sagastizabal',
+        },
+        {
+          id: 'cca',
+          name: 'Coalición Canaria',
+          shortName: 'CCa',
+          seats: 2,
+          deltaSeats: 1,
+          color: '#C9A227',
+          spectrumOrder: 9,
+          leader: 'Cristina Valido',
+        },
+        {
+          id: 'junts',
+          name: 'Junts per Catalunya',
+          shortName: 'Junts',
+          seats: 5,
+          votePct: 1.5,
+          deltaSeats: -2,
+          color: '#008B8B',
+          spectrumOrder: 10,
+          leader: 'Míriam Nogueras',
+        },
+        {
+          id: 'upn',
+          name: 'Unión del Pueblo Navarro',
+          shortName: 'UPN',
+          seats: 2,
+          votePct: 0.4,
+          deltaSeats: 1,
+          color: '#2C5282',
+          spectrumOrder: 11,
+        },
+        {
+          id: 'pp',
+          name: 'Partido Popular (PP)',
+          shortName: 'PP',
+          seats: 132,
+          votePct: 31.1,
+          deltaSeats: -5,
+          color: '#1D63B8',
+          spectrumOrder: 12,
+          leader: 'Alberto Núñez Feijóo',
+        },
+        {
+          id: 'vox',
+          name: 'Vox',
+          shortName: 'Vox',
+          seats: 49,
+          votePct: 15.1,
+          deltaSeats: 16,
+          color: '#5B8A3C',
+          spectrumOrder: 13,
+          leader: 'Santiago Abascal',
+        },
+      ],
+      presets: [
+        { label: 'PP + Vox (181)', partyIds: ['pp', 'vox'] },
+        { label: 'PP + Vox + UPN (183)', partyIds: ['pp', 'vox', 'upn'] },
+        {
+          label: 'Bloque progresista + aliados (157)',
+          partyIds: ['psoe', 'frente-amplio', 'erc', 'eh-bildu', 'adelante-andalucia', 'compromis', 'bng'],
+        },
+      ],
+    },
     bilateralAxis: {
       title: 'Por qué importa en Argentina: Eje bilateral Casa Rosada–Moncloa',
       intro:

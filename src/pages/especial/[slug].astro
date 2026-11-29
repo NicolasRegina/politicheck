@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import StoryCard from '../../components/StoryCard.astro';
 import SpecialFlagRibbon from '../../components/SpecialFlagRibbon.astro';
+import ParliamentHemicycle from '../../components/ParliamentHemicycle.astro';
 import {
   INTERNATIONAL_SPECIALS,
   getInternationalSpecialBySlug,
@@ -142,6 +143,11 @@ const canonicalUrl = `https://www.politicheck.com.ar/especial/${special.slug}`;
         </p>
       </div>
     </header>
+
+    <!-- Parliament Results Hemicycle + Interactive Pactómetro (when configured) -->
+    {special.parliamentResults && (
+      <ParliamentHemicycle results={special.parliamentResults} />
+    )}
 
     <!-- Bilateral Axis Argentina - Country (flat surface section, no nested bordered boxes per ADR-0008 §1) -->
     {special.bilateralAxis && (
