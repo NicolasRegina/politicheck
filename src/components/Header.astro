@@ -6,7 +6,7 @@ import ArgFlagRibbon from './ArgFlagRibbon.astro';
 import { detectBreakingNews } from '../services/breaking';
 import { getCachedClusteredStories } from '../services/ai/clustering';
 import { getLastSyncTimestampAsync } from '../services/rss/sync';
-import { isBrazilElectionActive } from '../data/brasil_election';
+import { getActiveInternationalSpecialState } from '../services/internationalSpecials';
 
 interface Props {
   stories?: any[];
@@ -16,8 +16,12 @@ interface Props {
 const { stories: propStories, serverSyncIso: propSyncIso } = Astro.props;
 
 // Fetch initial data at build/render time (Memory-cached with 15m TTL)
-const finance = await fetchLiveFinancialData();
-const weather = await fetchLiveWeather();
+const [finance, weather, specialState] = await Promise.all([
+  fetchLiveFinancialData(),
+  fetchLiveWeather(),
+  getActiveInternationalSpecialState(),
+]);
+const headerSpecial = specialState.config.featuredInHeader ? specialState.activeSpecial : null;
 
 const initialBlue = finance ? finance.blue : 1555;
 const initialOficial = finance ? finance.oficial : 1545;
@@ -239,7 +243,7 @@ const serverSyncIso = propSyncIso || (await getLastSyncTimestampAsync()) || new 
     <!-- Right: Search + Desktop View Switcher + Mobile Theme Toggle -->
     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
       <!-- Quick Search Input -->
-      <div class={`relative shrink-0 ${isBrazilElectionActive ? 'w-32 sm:w-36 lg:w-40' : 'w-36 sm:w-40 lg:w-48'}`}>
+      <div class={`relative shrink-0 ${headerSpecial ? 'w-32 sm:w-36 lg:w-40' : 'w-36 sm:w-40 lg:w-48'}`}>
         <input
           type="text"
           id="search-input"
@@ -270,7 +274,7 @@ const serverSyncIso = propSyncIso || (await getLastSyncTimestampAsync()) || new 
         <button
           type="button"
           data-tab="temas-del-dia"
-          class={`tab-btn py-1 rounded-md transition-colors duration-150 flex items-center gap-1.5 text-canvas bg-ink whitespace-nowrap font-semibold cursor-pointer ${isBrazilElectionActive ? 'px-2' : 'px-2.5'}`}
+          class={`tab-btn py-1 rounded-md transition-colors duration-150 flex items-center gap-1.5 text-canvas bg-ink whitespace-nowrap font-semibold cursor-pointer ${headerSpecial ? 'px-2' : 'px-2.5'}`}
         >
           <span>Temas del Día</span>
         </button>
@@ -278,7 +282,7 @@ const serverSyncIso = propSyncIso || (await getLastSyncTimestampAsync()) || new 
         <button
           type="button"
           data-tab="ultimo-momento"
-          class={`tab-btn py-1 rounded-md transition-colors duration-150 flex items-center gap-1.5 text-ink-muted hover:text-ink whitespace-nowrap cursor-pointer ${isBrazilElectionActive ? 'px-2' : 'px-2.5'}`}
+          class={`tab-btn py-1 rounded-md transition-colors duration-150 flex items-center gap-1.5 text-ink-muted hover:text-ink whitespace-nowrap cursor-pointer ${headerSpecial ? 'px-2' : 'px-2.5'}`}
         >
           <span>Último Momento</span>
         </button>
@@ -286,7 +290,7 @@ const serverSyncIso = propSyncIso || (await getLastSyncTimestampAsync()) || new 
         <button
           type="button"
           data-tab="mirada-exterior"
-          class={`tab-btn py-1 rounded-md transition-colors duration-150 flex items-center gap-1.5 text-ink-muted hover:text-ink whitespace-nowrap cursor-pointer ${isBrazilElectionActive ? 'px-2' : 'px-2.5'}`}
+          class={`tab-btn py-1 rounded-md transition-colors duration-150 flex items-center gap-1.5 text-ink-muted hover:text-ink whitespace-nowrap cursor-pointer ${headerSpecial ? 'px-2' : 'px-2.5'}`}
         >
           <span>Mirada Exterior</span>
         </button>
@@ -294,20 +298,26 @@ const serverSyncIso = propSyncIso || (await getLastSyncTimestampAsync()) || new 
         <button
           type="button"
           data-tab="promesas"
-          class={`tab-btn py-1 rounded-md transition-colors duration-150 flex items-center gap-1.5 text-ink-muted hover:text-ink whitespace-nowrap cursor-pointer ${isBrazilElectionActive ? 'px-2' : 'px-2.5'}`}
+          class={`tab-btn py-1 rounded-md transition-colors duration-150 flex items-center gap-1.5 text-ink-muted hover:text-ink whitespace-nowrap cursor-pointer ${headerSpecial ? 'px-2' : 'px-2.5'}`}
         >
           <span>Promesas 2027</span>
         </button>
 
-        {isBrazilElectionActive && (
-          <button
-            type="button"
-            data-tab="elecciones-brasil"
-            class="tab-btn brazil-pill-bg relative overflow-hidden pl-2.5 pr-8 py-1 rounded-md border border-rule text-xs font-semibold text-white transition-opacity hover:opacity-90 flex items-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0 ml-0.5"
-            title="Cobertura Especial: Elecciones Presidenciales Brasil 2026"
+        {headerSpecial && (
+          <a
+            href={`/especial/${headerSpecial.slug}`}
+            class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md bg-surface border border-rule-strong text-xs font-semibold text-ink hover:border-accent hover:text-accent transition-colors whitespace-nowrap shrink-0 ml-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <span class="tracking-tight drop-shadow-xs">Brasil 2026</span>
-          </button>
+            <span
+              aria-hidden="true"
+              class="inline-flex flex-col w-3.5 h-2.5 rounded-[1px] overflow-hidden border border-rule shrink-0"
+            >
+              <span class="h-1/3 w-full" style={`background-color: ${headerSpecial.ribbonColors[0]};`}></span>
+              <span class="h-1/3 w-full" style={`background-color: ${headerSpecial.ribbonColors[1]};`}></span>
+              <span class="h-1/3 w-full" style={`background-color: ${headerSpecial.ribbonColors[2]};`}></span>
+            </span>
+            <span class="tracking-tight">{headerSpecial.shortLabel}</span>
+          </a>
         )}
       </nav>
 
@@ -341,11 +351,24 @@ const serverSyncIso = propSyncIso || (await getLastSyncTimestampAsync()) || new 
     <span>Mirada Exterior</span>
     <span class="text-[10px] font-mono text-ink-muted">Prensa internacional</span>
   </button>
-  {isBrazilElectionActive && (
-    <button type="button" data-mobile-tab="elecciones-brasil" class="mobile-nav-tab w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-ink hover:bg-surface-muted flex items-center justify-between">
-      <span>Elecciones Brasil 2026</span>
-      <span class="text-[10px] font-mono text-ink-muted">Especial</span>
-    </button>
+  {headerSpecial && (
+    <a
+      href={`/especial/${headerSpecial.slug}`}
+      class="w-full text-left px-2.5 py-2 rounded-md text-xs font-semibold text-ink bg-surface-muted border border-rule hover:border-accent flex items-center justify-between"
+    >
+      <span class="inline-flex items-center gap-2">
+        <span
+          aria-hidden="true"
+          class="inline-flex flex-col w-3.5 h-2.5 rounded-[1px] overflow-hidden border border-rule shrink-0"
+        >
+          <span class="h-1/3 w-full" style={`background-color: ${headerSpecial.ribbonColors[0]};`}></span>
+          <span class="h-1/3 w-full" style={`background-color: ${headerSpecial.ribbonColors[1]};`}></span>
+          <span class="h-1/3 w-full" style={`background-color: ${headerSpecial.ribbonColors[2]};`}></span>
+        </span>
+        <span>Especial {headerSpecial.shortLabel}</span>
+      </span>
+      <span class="text-[10px] font-mono text-accent">En vivo</span>
+    </a>
   )}
   <a href="/metodologia" class="block w-full text-left px-2.5 py-2 rounded-md text-xs font-medium text-ink hover:bg-surface-muted">
     Metodología y 31 Medios

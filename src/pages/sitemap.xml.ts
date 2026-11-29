@@ -3,6 +3,7 @@ import { GUIAS_ARTICLES } from '../data/guias';
 import { POLITICIANS_LIST } from '../data/politicians';
 import rawPromises from '../data/promises.json';
 import rawStories from '../data/clustered_stories.json';
+import { INTERNATIONAL_SPECIALS } from '../data/international_specials';
 import { brazilElectionClusters } from '../data/brasil_election';
 
 export const prerender = true;
@@ -62,12 +63,12 @@ export const GET: APIRoute = async () => {
       changefreq: 'monthly',
       priority: '0.4'
     },
-    {
-      loc: `${baseUrl}/elecciones-brasil`,
+    ...INTERNATIONAL_SPECIALS.map((special) => ({
+      loc: `${baseUrl}/especial/${special.slug}`,
       lastmod: today,
-      changefreq: 'hourly',
-      priority: '0.9'
-    }
+      changefreq: (special.defaultStatus === 'active' ? 'hourly' : 'monthly') as 'hourly' | 'monthly',
+      priority: special.defaultStatus === 'active' ? '0.95' : '0.7'
+    }))
   ];
 
   // Civic Research Guides (Cluster de Medios)

@@ -2,18 +2,21 @@
 import Layout from '../layouts/Layout.astro';
 import StoryCard from '../components/StoryCard.astro';
 import LiveFeedItem from '../components/LiveFeedItem.astro';
+import InternationalSpecialBanner from '../components/InternationalSpecialBanner.astro';
 import { getCachedForeignArticlesAsync, getLastSyncTimestampAsync } from '../services/rss/sync';
 import { getCachedForeignClustersAsync } from '../services/ai/clustering';
 import { getNewsClustersFromSupabase } from '../services/supabase';
+import { getActiveInternationalSpecialState } from '../services/internationalSpecials';
 
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=900');
 
-const [foreignArticles, cachedForeignClusters, cloudClusters, lastSyncIso] = await Promise.all([
+const [foreignArticles, cachedForeignClusters, cloudClusters, lastSyncIso, specialState] = await Promise.all([
   getCachedForeignArticlesAsync(),
   getCachedForeignClustersAsync(),
   getNewsClustersFromSupabase({ maxAgeDays: 7, limit: 45 }),
   getLastSyncTimestampAsync(),
+  getActiveInternationalSpecialState(),
 ]);
 
 const foreignCloudClusters = cloudClusters
@@ -51,6 +54,12 @@ const dispatches = (foreignArticles || []).slice(0, 30);
         Cobertura exclusiva de redacciones internacionales sobre economía, política exterior, reformas y mercados argentinos, agregada directamente desde sus canales RSS públicos.
       </p>
     </header>
+
+    <!-- Active International Special Banner + Archive (ADR-0010) -->
+    <InternationalSpecialBanner
+      activeSpecial={specialState.activeSpecial}
+      archivedSpecials={specialState.archivedSpecials}
+    />
 
     <!-- Clustered Foreign Stories -->
     {foreignStories.length > 0 && (

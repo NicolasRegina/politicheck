@@ -13,8 +13,12 @@ Flujo cronológico lineal de Noticias entrantes de todos los Medios a medida que
 _Evitar_: En vivo, minuto a minuto.
 
 **Mirada Exterior (Foreign View)**:
-Noticias y análisis publicados exclusivamente por Medios internacionales sobre la política y economía de Argentina.
-_Evitar_: Internacionales genéricas, noticias del mundo.
+Sección internacional de Politicheck estructurada en dos bloques diferenciados: (1) el **Especial Internacional** activo (cuando exista una coyuntura o elección extranjera de alto impacto bilateral) y (2) la cobertura de prensa internacional y encuadres cruzados sobre la política y economía de Argentina y acontecimientos globales de alto impacto regional.
+_Evitar_: Internacionales genéricas sin filtro, noticias del mundo sueltas.
+
+**Especial Internacional (International Special)**:
+Cobertura monográfica y configurable (`/especial/:slug`) dedicada a una elección extranjera o hito geopolítico de alto impacto para Argentina (ej. Elecciones Generales de España 2026, Elecciones Presidenciales Brasil 2026). Combina ficha institucional verificada, eje bilateral con Argentina, Historias clusterizadas en vivo y cable de despachos; posee ciclo de vida (`activo` o `archivado`) gobernable desde el panel editorial sin hardcodear rutas nuevas por evento.
+_Evitar_: Banner hardcodeado, micrositio descartable.
 
 ---
 

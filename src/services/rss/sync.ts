@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Article } from '../../types';
-import { RSS_FEEDS } from './sources';
+import { getStandardRssFeeds, getSpecialRssFeeds } from './sources';
 import { parseFeed } from './parser';
 import { isRelevantToArgentina } from './filters';
 
@@ -20,11 +20,12 @@ const CACHE_FILE_PATH = path.resolve(process.cwd(), 'src/data/live_articles.json
 const FOREIGN_CACHE_FILE_PATH = path.resolve(process.cwd(), 'src/data/foreign_articles.json');
 
 export async function syncAllRssFeeds(): Promise<SyncResult> {
-  console.log(`[RSS Sync] Starting parallel fetch of ${RSS_FEEDS.length} official feeds (national and international)...`);
+  const standardFeeds = getStandardRssFeeds();
+  console.log(`[RSS Sync] Starting parallel fetch of ${standardFeeds.length} official feeds (national and international)...`);
   const startTime = Date.now();
 
   const results = await Promise.allSettled(
-    RSS_FEEDS.map(feed => parseFeed(feed))
+    standardFeeds.map(feed => parseFeed(feed))
   );
 
   const nationalArticles: Article[] = [];
@@ -32,7 +33,7 @@ export async function syncAllRssFeeds(): Promise<SyncResult> {
   const outletsCoverage: Record<string, number> = {};
 
   results.forEach((res, idx) => {
-    const feed = RSS_FEEDS[idx];
+    const feed = standardFeeds[idx];
     if (res.status === 'fulfilled') {
       const articles = res.value;
       outletsCoverage[feed.outletId] = (outletsCoverage[feed.outletId] || 0) + articles.length;
@@ -196,4 +197,45 @@ export async function getLastSyncTimestampAsync(): Promise<string | null> {
     }
   } catch {}
   return getLastSyncTimestamp();
+}
+
+const SPECIAL_FEED_CACHE_TTL_MS = 3 * 60 * 1000;
+const specialFeedCache = new Map<string, { articles: Article[]; expiresAt: number }>();
+
+/**
+ * Fetches isolated RSS feeds scoped strictly to a specific International Special (ADR-0010).
+ * Never mixes into national live_articles or general foreign_articles caches.
+ */
+export async function getSpecialFeedArticlesAsync(specialSlug: string): Promise<Article[]> {
+  if (!specialSlug) return [];
+
+  const cached = specialFeedCache.get(specialSlug);
+  if (cached && Date.now() < cached.expiresAt) {
+    return cached.articles;
+  }
+
+  const specialFeeds = getSpecialRssFeeds(specialSlug);
+  if (specialFeeds.length === 0) {
+    return [];
+  }
+
+  const results = await Promise.allSettled(specialFeeds.map((feed) => parseFeed(feed)));
+  const collected: Article[] = [];
+
+  results.forEach((res, idx) => {
+    if (res.status === 'fulfilled') {
+      collected.push(...res.value);
+    } else {
+      console.warn(`[RSS Special Sync] Failed feed ${specialFeeds[idx].id}:`, res.reason);
+    }
+  });
+
+  collected.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+
+  specialFeedCache.set(specialSlug, {
+    articles: collected,
+    expiresAt: Date.now() + SPECIAL_FEED_CACHE_TTL_MS,
+  });
+
+  return collected;
 }

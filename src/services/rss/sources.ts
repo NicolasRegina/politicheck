@@ -5,6 +5,8 @@ export interface RssFeedConfig {
   category: 'nacional' | 'internacional';
   defaultTopic: string;
   url: string;
+  /** When set, this feed is isolated strictly to that International Special and excluded from standard feeds */
+  specialSlug?: string;
 }
 
 export const RSS_FEEDS: RssFeedConfig[] = [
@@ -336,5 +338,43 @@ export const RSS_FEEDS: RssFeedConfig[] = [
     category: 'nacional',
     defaultTopic: 'Economía',
     url: 'https://derechadiario.com.ar/rss/cat/economia'
+  },
+
+  // --- Isolated Special Feeds (ADR-0010): Excluded from standard national/foreign feeds ---
+  // Balanced domestic Spanish feeds from already-audited outlets (El País, La Vanguardia, El Mundo)
+  {
+    id: 'elpais-espana-special',
+    outletId: 'elpais',
+    outletName: 'El País',
+    category: 'internacional',
+    defaultTopic: 'Internacional',
+    url: 'https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada',
+    specialSlug: 'elecciones-espana-2026'
+  },
+  {
+    id: 'lavanguardia-politica-special',
+    outletId: 'lavanguardia',
+    outletName: 'La Vanguardia',
+    category: 'internacional',
+    defaultTopic: 'Internacional',
+    url: 'https://www.lavanguardia.com/rss/politica.xml',
+    specialSlug: 'elecciones-espana-2026'
+  },
+  {
+    id: 'elmundo-espana-special',
+    outletId: 'elmundo',
+    outletName: 'El Mundo',
+    category: 'internacional',
+    defaultTopic: 'Internacional',
+    url: 'https://e00-elmundo.uecdn.es/elmundo/rss/espana.xml',
+    specialSlug: 'elecciones-espana-2026'
   }
 ];
+
+export function getStandardRssFeeds(): RssFeedConfig[] {
+  return RSS_FEEDS.filter((feed) => !feed.specialSlug);
+}
+
+export function getSpecialRssFeeds(specialSlug: string): RssFeedConfig[] {
+  return RSS_FEEDS.filter((feed) => feed.specialSlug === specialSlug);
+}

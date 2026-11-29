@@ -1,0 +1,342 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import {
+  INTERNATIONAL_SPECIALS,
+  getInternationalSpecialBySlug,
+} from '../../data/international_specials';
+import {
+  getActiveInternationalSpecialState,
+  getSpecialClusters,
+  getSpecialDispatches,
+} from '../../services/internationalSpecials';
+import {
+  getCachedArticlesAsync,
+  getCachedForeignArticlesAsync,
+  getLastSyncTimestampAsync,
+  getSpecialFeedArticlesAsync,
+} from '../../services/rss/sync';
+import { getNewsClustersFromSupabase } from '../../services/supabase';
+import { deduplicateStoryClusters } from '../../utils/clusterDedup';
+
+export const prerender = false;
+
+const { slug } = Astro.params;
+const special = getInternationalSpecialBySlug(slug);
+
+if (!special) {
+  return new Response('Especial internacional no encontrado', { status: 404 });
+}
+
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=600');
+
+const [specialState, cloudClusters, liveArticles, foreignArticles, specialFeedArticles, lastSyncIso] =
+  await Promise.all([
+    getActiveInternationalSpecialState(),
+    getNewsClustersFromSupabase({ maxAgeDays: 7, limit: 60 }),
+    getCachedArticlesAsync(),
+    getCachedForeignArticlesAsync(),
+    getSpecialFeedArticlesAsync(special.slug),
+    getLastSyncTimestampAsync(),
+  ]);
+
+const isCurrentlyActive = specialState.activeSpecial?.slug === special.slug;
+const otherSpecials = INTERNATIONAL_SPECIALS.filter((s) => s.slug !== special.slug);
+
+const dedupedCloudClusters = deduplicateStoryClusters(cloudClusters || [], 48);
+const specialClusters = getSpecialClusters(special, dedupedCloudClusters);
+const specialDispatches = getSpecialDispatches(special, {
+  specialFeedArticles,
+  liveArticles,
+  foreignArticles,
+}).slice(0, 18);
+
+const stateForces = (special.keyForces || []).filter((f) => f.scope === 'estatal');
+const regionalForces = (special.keyForces || []).filter((f) => f.scope === 'autonomica');
+const canonicalUrl = `https://www.politicheck.com.ar/especial/${special.slug}`;
+---
+
+<Layout
+  title={special.pageTitle}
+  description={special.pageDescription}
+  canonicalUrl={canonicalUrl}
+  ogType="article"
+  serverSyncIso={lastSyncIso}
+>
+  <div class="space-y-10 pb-12">
+    <!-- Breadcrumb & Status -->
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-ink-muted border-b border-rule pb-3">
+      <nav aria-label="Ruta de navegación" class="flex items-center gap-2">
+        <a href="/" class="hover:text-ink transition-colors underline underline-offset-4">
+          ← Portada Argentina
+        </a>
+        <span aria-hidden="true">/</span>
+        <a href="/mirada-exterior" class="hover:text-ink transition-colors underline underline-offset-4">
+          Mirada Exterior
+        </a>
+        <span aria-hidden="true">/</span>
+        <span class="text-ink font-semibold" aria-current="page">{special.shortLabel}</span>
+      </nav>
+
+      <div class="inline-flex items-center gap-1.5 font-sans font-semibold">
+        {isCurrentlyActive ? (
+          <>
+            <span class="w-2 h-2 rounded-full bg-accent motion-safe:animate-pulse" aria-hidden="true"></span>
+            <span class="text-accent">Especial activo · Cobertura en vivo</span>
+          </>
+        ) : (
+          <>
+            <span class="w-2 h-2 rounded-full bg-ink-muted" aria-hidden="true"></span>
+            <span class="text-ink-secondary">Archivo editorial · {special.electionDate}</span>
+          </>
+        )}
+      </div>
+    </div>
+
+    <!-- Editorial Hero -->
+    <header class="relative overflow-hidden rounded-md border border-rule-strong bg-surface p-6 sm:p-8">
+      <div
+        aria-hidden="true"
+        class="absolute right-0 top-0 bottom-0 w-2/5 sm:w-1/3 opacity-10 dark:opacity-15 pointer-events-none bg-right bg-no-repeat bg-cover"
+        style={`background-image: url('${special.flagSvg}'); mask-image: linear-gradient(to left, black, transparent); -webkit-mask-image: linear-gradient(to left, black, transparent);`}
+      ></div>
+
+      <div class="relative z-10 space-y-5 max-w-4xl">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            class="inline-flex flex-col w-5 h-3.5 rounded-[2px] overflow-hidden border border-rule shrink-0"
+          >
+            <span class="h-1/3 w-full" style={`background-color: ${special.ribbonColors[0]};`}></span>
+            <span class="h-1/3 w-full" style={`background-color: ${special.ribbonColors[1]};`}></span>
+            <span class="h-1/3 w-full" style={`background-color: ${special.ribbonColors[2]};`}></span>
+          </span>
+          <span class="text-[11px] font-mono uppercase tracking-wider font-semibold text-accent">
+            {special.heroKicker}
+          </span>
+          <span class="text-[11px] font-mono text-ink-muted">· {special.electionDate}</span>
+        </div>
+
+        <h1 class="font-editorial text-3xl sm:text-4xl md:text-5xl font-bold text-ink tracking-tight leading-[1.12]">
+          {special.heroTitle}
+        </h1>
+
+        <p class="text-sm sm:text-base text-ink-secondary font-sans leading-relaxed max-w-3xl">
+          {special.heroLead}
+        </p>
+
+        <!-- Institutional Quick Facts Grid -->
+        <dl class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+          {special.quickFacts.map((fact) => (
+            <div class="p-3.5 rounded-md bg-canvas border border-rule">
+              <dt class="text-[11px] font-sans text-ink-muted">{fact.label}</dt>
+              <dd class="mt-1 font-mono font-bold text-ink text-sm sm:text-base">{fact.value}</dd>
+              {fact.detail && (
+                <p class="mt-0.5 text-[11px] font-sans text-ink-secondary leading-snug">{fact.detail}</p>
+              )}
+            </div>
+          ))}
+        </dl>
+
+        <p class="text-[11px] font-sans text-ink-muted border-t border-rule pt-3">
+          {special.institutionalNote}
+        </p>
+      </div>
+    </header>
+
+    <!-- Bilateral Axis Argentina - Country -->
+    {special.bilateralAxis && (
+      <section class="rounded-md border border-rule bg-surface-muted p-5 sm:p-6 space-y-4">
+        <div class="space-y-1 max-w-3xl">
+          <span class="text-[11px] font-mono uppercase tracking-wider font-semibold text-accent">
+            Lectura bilateral · Argentina–{special.country}
+          </span>
+          <h2 class="font-editorial text-xl sm:text-2xl font-bold text-ink">
+            {special.bilateralAxis.title}
+          </h2>
+          <p class="text-xs sm:text-sm font-sans text-ink-secondary leading-relaxed">
+            {special.bilateralAxis.intro}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {special.bilateralAxis.highlights.map((item) => (
+            <div class="p-4 rounded-md bg-surface border border-rule space-y-1.5">
+              <div class="text-[11px] font-sans font-semibold text-ink-muted uppercase tracking-wide">
+                {item.label}
+              </div>
+              <div class="font-mono text-lg font-bold text-ink">{item.metric}</div>
+              <p class="text-xs font-sans text-ink-secondary leading-relaxed">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- Clustered Stories & Framing Comparison -->
+    <section class="space-y-5">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule-strong pb-2.5">
+        <div>
+          <h2 class="font-editorial text-2xl font-bold text-ink">
+            Historias y encuadres comparados
+          </h2>
+          <p class="text-xs font-sans text-ink-muted">
+            Cobertura agrupada con espectro editorial mineral y contraste entre redacciones
+          </p>
+        </div>
+        <span class="font-mono text-xs text-ink-muted">
+          {specialClusters.length} {specialClusters.length === 1 ? 'Historia' : 'Historias'}
+        </span>
+      </div>
+
+      {specialClusters.length > 0 ? (
+        <div class="space-y-6" id="special-clusters-list">
+          {specialClusters.map((cluster) => (
+            <StoryCard story={cluster} />
+          ))}
+        </div>
+      ) : (
+        <div class="p-6 rounded-md border border-dashed border-rule bg-surface text-sm font-sans text-ink-secondary">
+          Aún no hay Historias clusterizadas recientes para este especial en la ventana actual. Consultá el cable de despachos en directo a continuación.
+        </div>
+      )}
+    </section>
+
+    <!-- Key Political Forces & Candidates -->
+    {stateForces.length > 0 && (
+      <section class="space-y-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule-strong pb-2.5">
+          <div>
+            <h2 class="font-editorial text-2xl font-bold text-ink">
+              Principales fuerzas y candidaturas proclamadas
+            </h2>
+            <p class="text-xs font-sans text-ink-muted">
+              Síntesis fáctica y neutral de los espacios en competencia
+            </p>
+          </div>
+          <span class="font-mono text-xs text-ink-muted">BOE · JEC</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {stateForces.map((force) => (
+            <article class="p-4 rounded-md bg-surface border border-rule flex flex-col justify-between gap-2.5">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-editorial text-base font-bold text-ink">{force.name}</h3>
+                </div>
+                <p class="text-xs font-sans font-semibold text-accent">{force.candidate}</p>
+                <p class="text-[11px] font-sans text-ink-muted">{force.role}</p>
+              </div>
+              <p class="text-xs font-sans text-ink-secondary leading-relaxed border-t border-rule pt-2.5">
+                {force.axisSummary}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        {regionalForces.map((regional) => (
+          <div class="p-4 rounded-md bg-surface-muted border border-rule space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-sans text-xs font-bold uppercase tracking-wider text-ink">
+                {regional.name}
+              </h3>
+              {regional.territory && (
+                <span class="text-[11px] font-mono text-ink-muted">{regional.territory}</span>
+              )}
+            </div>
+            <p class="text-xs font-sans text-ink-secondary leading-relaxed">
+              <strong class="text-ink font-semibold">Referentes:</strong> {regional.candidate}. {regional.axisSummary}
+            </p>
+          </div>
+        ))}
+      </section>
+    )}
+
+    <!-- Live Dispatches Wire -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule-strong pb-2.5">
+        <div>
+          <div class="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">
+            {isCurrentlyActive && (
+              <span class="w-2 h-2 rounded-full bg-accent motion-safe:animate-pulse" aria-hidden="true"></span>
+            )}
+            <span>Cable de Noticias en directo</span>
+          </div>
+          <h2 class="font-editorial text-2xl font-bold text-ink mt-0.5">
+            Últimos despachos: prensa argentina e internacional
+          </h2>
+        </div>
+        <span class="font-mono text-xs text-ink-muted">
+          {specialDispatches.length} {specialDispatches.length === 1 ? 'Noticia' : 'Noticias'}
+        </span>
+      </div>
+
+      {specialDispatches.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="special-dispatches-grid">
+          {specialDispatches.map((dispatch) => (
+            <a
+              href={dispatch.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group flex flex-col justify-between p-4 rounded-md border border-rule bg-surface hover:border-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+                  <span class="font-sans font-semibold px-2 py-0.5 rounded-sm bg-surface-muted text-ink border border-rule">
+                    {dispatch.outletName}
+                  </span>
+                  <span class="text-ink-muted">{dispatch.publishedAt || 'Reciente'}</span>
+                </div>
+                <h3 class="font-editorial text-base font-bold text-ink group-hover:text-accent transition-colors line-clamp-3 leading-snug">
+                  {dispatch.title}
+                </h3>
+                {dispatch.snippet && (
+                  <p class="text-xs font-sans text-ink-secondary line-clamp-3 leading-relaxed">
+                    {dispatch.snippet}
+                  </p>
+                )}
+              </div>
+              <div class="mt-4 pt-2 border-t border-rule flex items-center justify-between text-[11px] font-sans text-ink-muted group-hover:text-ink transition-colors">
+                <span>Leer en {dispatch.outletName}</span>
+                <svg aria-hidden="true" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="p-6 rounded-md border border-dashed border-rule bg-surface text-sm font-sans text-ink-muted text-center">
+          Sin despachos recientes en caché para este especial.
+        </div>
+      )}
+    </section>
+
+    <!-- Other Specials & Return -->
+    <div class="pt-6 border-t border-rule flex flex-col sm:flex-row items-center justify-between gap-4">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-ink text-canvas hover:opacity-90 font-sans text-xs font-semibold transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <svg aria-hidden="true" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        <span>Volver al Observatorio de Argentina</span>
+      </a>
+
+      {otherSpecials.length > 0 && (
+        <nav aria-label="Otros especiales internacionales" class="flex flex-wrap items-center gap-3 text-xs font-sans text-ink-muted">
+          <span class="font-mono text-[11px] uppercase tracking-wider">Otros especiales:</span>
+          {otherSpecials.map((other) => (
+            <a
+              href={`/especial/${other.slug}`}
+              class="text-ink-secondary hover:text-accent underline underline-offset-4 transition-colors"
+            >
+              {other.shortLabel} ({other.electionDate})
+            </a>
+          ))}
+        </nav>
+      )}
+    </div>
+  </div>
+</Layout>
