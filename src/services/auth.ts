@@ -1,4 +1,4 @@
-import { supabase, getUserProfile, SUPERADMIN_EMAILS, type UserProfile, type UserRole } from './supabase';
+import { supabase, createScopedClient, getUserProfile, SUPERADMIN_EMAILS, type UserProfile, type UserRole } from './supabase';
 
 export interface AuthContext {
   isAuthenticated: boolean;
@@ -74,13 +74,14 @@ export async function authenticateRequest(request: Request): Promise<AuthContext
 
     const user = userData.user;
     const isOwnerEmail = SUPERADMIN_EMAILS.includes(user.email?.toLowerCase() || '');
+    const scopedClient = createScopedClient(token) || supabase;
 
-    // Get or create profile
-    let profile = await getUserProfile(user.id);
+    // Get or create profile using the user's scoped JWT so RLS ("Users Can Read Own Profile") succeeds
+    let profile = await getUserProfile(user.id, scopedClient);
     if (!profile) {
       // First time profile creation fallback
       const initialRole: UserRole = isOwnerEmail ? 'superadmin' : 'user';
-      const { data: newProfile } = await supabase
+      const { data: newProfile } = await scopedClient
         .from('profiles')
         .upsert({
           id: user.id,

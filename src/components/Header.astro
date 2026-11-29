@@ -526,8 +526,8 @@ const serverSyncIso = propSyncIso || (await getLastSyncTimestampAsync()) || new 
     });
   });
 
-  // 5b. Tab buttons redirect to home tab when clicked from a subpage
-  const headerTabButtons = document.querySelectorAll<HTMLButtonElement>('.tab-btn');
+  // 5b. Tab buttons redirect to home tab when clicked from a subpage (scoped strictly to #view-tabs)
+  const headerTabButtons = document.querySelectorAll<HTMLButtonElement>('#view-tabs .tab-btn');
   headerTabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       if (window.location.pathname !== '/' && window.location.pathname !== '') {
@@ -582,7 +582,7 @@ const serverSyncIso = propSyncIso || (await getLastSyncTimestampAsync()) || new 
       btn.classList.remove('text-ink-muted', 'font-medium');
 
       // Delegate to existing desktop tab handler so index.astro switches views seamlessly
-      const desktopTab = document.querySelector<HTMLButtonElement>(`.tab-btn[data-tab="${targetTab}"]`);
+      const desktopTab = document.querySelector<HTMLButtonElement>(`#view-tabs .tab-btn[data-tab="${targetTab}"]`);
       if (desktopTab) desktopTab.click();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });

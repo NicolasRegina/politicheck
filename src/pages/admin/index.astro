@@ -93,7 +93,7 @@ const telemetrySourceLabel =
       </header>
 
       <!-- Navigation Tabs -->
-      <nav class="flex border-b border-rule mb-8 overflow-x-auto no-scrollbar gap-2">
+      <nav id="admin-tabs" aria-label="Secciones del panel editorial" class="flex border-b border-rule mb-8 overflow-x-auto no-scrollbar gap-2">
         <button 
           type="button" 
           class="tab-btn active px-4 py-2.5 text-xs font-sans font-bold border-b-2 border-ink text-ink transition-colors cursor-pointer whitespace-nowrap flex items-center gap-2"
@@ -865,8 +865,8 @@ const telemetrySourceLabel =
     window.location.href = '/admin/login';
   });
 
-  // Tab Switching Logic
-  const tabButtons = document.querySelectorAll('.tab-btn');
+  // Tab Switching Logic (scoped strictly to #admin-tabs so Header #view-tabs never collides)
+  const tabButtons = document.querySelectorAll('#admin-tabs .tab-btn');
   const tabPanes = document.querySelectorAll('.tab-pane');
 
   tabButtons.forEach(btn => {

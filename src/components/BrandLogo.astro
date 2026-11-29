@@ -5,7 +5,19 @@ interface Props {
   withText?: boolean;
 }
 
+const SIZE_MAP: Record<string, number> = {
+  xs: 20,
+  sm: 24,
+  md: 32,
+  lg: 48,
+  xl: 64,
+};
+
 const { size = 32, class: className = '', withText = false } = Astro.props;
+const resolvedSize =
+  typeof size === 'number'
+    ? size
+    : SIZE_MAP[size] ?? (Number.isFinite(Number(size)) ? Number(size) : 32);
 ---
 
 <div class={`inline-flex items-center gap-2.5 ${className}`}>
@@ -14,8 +26,8 @@ const { size = 32, class: className = '', withText = false } = Astro.props;
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 100 100"
     fill="none"
-    width={size}
-    height={size}
+    width={resolvedSize}
+    height={resolvedSize}
     class="shrink-0"
     aria-label="Logo Politicheck"
   >

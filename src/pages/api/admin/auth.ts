@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { supabase, SUPERADMIN_EMAILS, getUserProfile } from '../../../services/supabase';
+import { supabase, createScopedClient, SUPERADMIN_EMAILS, getUserProfile } from '../../../services/supabase';
 import { authenticateRequest } from '../../../services/auth';
 
 export const prerender = false;
@@ -63,12 +63,13 @@ export const POST: APIRoute = async ({ request }) => {
 
     const user = authData.user;
     const isOwner = SUPERADMIN_EMAILS.includes(user.email?.toLowerCase() || '');
+    const scopedClient = createScopedClient(authData.session.access_token) || supabase;
 
-    // Check & elevate profile if needed
-    let profile = await getUserProfile(user.id);
+    // Check & elevate profile using the authenticated JWT client so RLS passes
+    let profile = await getUserProfile(user.id, scopedClient);
     if (!profile) {
       const role = isOwner ? 'superadmin' : 'user';
-      const { data: created } = await supabase
+      const { data: created } = await scopedClient
         .from('profiles')
         .upsert({
           id: user.id,
@@ -82,7 +83,7 @@ export const POST: APIRoute = async ({ request }) => {
         .single();
       profile = created;
     } else if (isOwner && profile.role !== 'superadmin') {
-      await supabase.from('profiles').update({ role: 'superadmin' }).eq('id', user.id);
+      await scopedClient.from('profiles').update({ role: 'superadmin' }).eq('id', user.id);
       profile.role = 'superadmin';
     }
 
