@@ -33,7 +33,12 @@
         {
           "key": "X-XSS-Protection",
           "value": "1; mode=block"
-        },
+        }
+      ]
+    },
+    {
+      "source": "/((?!api(?:/|$)|admin(?:/|$)|_astro/|images/|speculation-rules\\.json$|.*\\.(?:js|css|json|xml|txt|ico|svg|png|jpe?g|webp|avif|woff2?)$).*)",
+      "headers": [
         {
           "key": "Speculation-Rules",
           "value": "\"/speculation-rules.json\""
@@ -45,7 +50,7 @@
       "headers": [
         {
           "key": "Content-Type",
-          "value": "application/speculationrules+json; charset=utf-8"
+          "value": "application/speculationrules+json"
         },
         {
           "key": "X-Robots-Tag",

@@ -128,7 +128,7 @@ const absoluteImageUrl = image.startsWith('http') ? image : `https://www.politic
     <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)" />
 
-    <!-- Speculation Rules API is delivered via HTTP header (Speculation-Rules: "/speculation-rules.json") in vercel.json so Googlebot does not crawl literal "/*" / "/api/*" patterns from inline HTML -->
+    {/* Speculation Rules API is delivered via HTTP header (Speculation-Rules) in vercel.json */}
 
     <!-- Structured Data (JSON-LD) for Google Rich Snippets -->
     <script type="application/ld+json" is:inline>
