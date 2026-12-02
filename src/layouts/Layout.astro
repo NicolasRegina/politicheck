@@ -16,6 +16,7 @@ interface Props {
   preloadImageMobile?: string;
   stories?: any[];
   serverSyncIso?: string | null;
+  noindex?: boolean;
 }
 
 const defaultCanonicalPath = Astro.url.pathname === '/' ? '' : Astro.url.pathname.replace(/\/+$/, '');
@@ -28,7 +29,8 @@ const {
   preloadImage,
   preloadImageMobile,
   stories,
-  serverSyncIso
+  serverSyncIso,
+  noindex = false
 } = Astro.props;
 
 // Ensure absolute image url for Social Media previews
@@ -104,11 +106,20 @@ const absoluteImageUrl = image.startsWith('http') ? image : `https://www.politic
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteImageUrl} />
     
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
     <!-- Search Engine Indexing & Bot Directives -->
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow" />
+    {noindex ? (
+      <>
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="googlebot" content="noindex, nofollow" />
+      </>
+    ) : (
+      <>
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <meta name="googlebot" content="index, follow" />
+      </>
+    )}
     <meta name="author" content="Politicheck Argentina" />
     <meta name="keywords" content="politica argentina, elecciones 2027, elecciones brasil 2026, lula da silva, elecciones presidenciales brasil, candidatos argentina, sesgo mediatico, encuadre de medios, noticias politica argentina, promesas de campaña, clarin, la nacion, infobae, pagina 12, ambito, editorial perfil, verificacion periodistica, espectro politico" />
 

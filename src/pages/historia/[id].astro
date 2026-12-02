@@ -6,15 +6,18 @@ import StoryCivicForum from '../../components/StoryCivicForum.astro';
 import { getStoryClusterByIdAsync } from '../../services/ai/clustering';
 import { getForumComments } from '../../services/supabase';
 import { getOptimizedImageUrl, isValidNewsImageUrl } from '../../utils/image';
+import { resolveNotFoundPolicy } from '../../utils/seo';
 
 export const prerender = false;
 
 const { id } = Astro.params;
 const story = id ? await getStoryClusterByIdAsync(id) : undefined;
-Astro.response.headers.set(
-  'Cache-Control',
-  story ? 'public, s-maxage=3600, stale-while-revalidate=86400' : 'public, s-maxage=60'
+const responsePolicy = resolveNotFoundPolicy(
+  Boolean(story),
+  'public, s-maxage=3600, stale-while-revalidate=86400'
 );
+Astro.response.status = responsePolicy.status;
+Astro.response.headers.set('Cache-Control', responsePolicy.cacheControl);
 
 // Fetch initial comments once and reuse for both counter (ADR-0007 / Fix #9) and StoryCivicForum
 const initialComments = story ? await getForumComments(story.id, 'top') : [];
@@ -77,6 +80,7 @@ const matchedGuides = story
   canonicalUrl={pageUrl}
   ogType="article"
   preloadImage={optimizedHeroImage}
+  noindex={responsePolicy.noindex}
 >
   {story ? (
     <article class="max-w-4xl mx-auto space-y-7 pb-16">

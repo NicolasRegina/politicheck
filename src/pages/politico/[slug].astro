@@ -7,9 +7,9 @@ import { getPoliticianBySlugAsync, computePoliticianMediaStats, getRecentStoryCl
 import { calculateAge, getPoliticianInitials, slugifyPolitician, getPolitician } from '../../data/politicians';
 import { getPromisesWithLiveVotes, getPromisesStats } from '../../services/promises';
 import { getLastSyncTimestampAsync } from '../../services/rss/sync';
+import { resolveNotFoundPolicy } from '../../utils/seo';
 
 export const prerender = false;
-Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=900');
 
 const rawSlug = Astro.params.slug || '';
 const normalizedSlug = slugifyPolitician(rawSlug);
@@ -31,9 +31,12 @@ if (!politician) {
 }
 
 const isFound = Boolean(politician);
-if (!isFound) {
-  Astro.response.status = 404;
-}
+const responsePolicy = resolveNotFoundPolicy(
+  isFound,
+  'public, s-maxage=300, stale-while-revalidate=900'
+);
+Astro.response.status = responsePolicy.status;
+Astro.response.headers.set('Cache-Control', responsePolicy.cacheControl);
 
 const candidatePromises = politician
   ? allPromises.filter((p) => slugifyPolitician(p.candidate) === politician.slug)
@@ -84,6 +87,7 @@ const personJsonLd = politician
   canonicalUrl={canonicalUrl}
   image={politician?.avatar || '/images/social/twitter_banner.jpg'}
   serverSyncIso={lastSyncIso}
+  noindex={responsePolicy.noindex}
 >
   {personJsonLd && (
     <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />

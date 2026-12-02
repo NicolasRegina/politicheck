@@ -4,9 +4,9 @@ import Promesometro from '../../components/Promesometro.astro';
 import PromiseCard from '../../components/PromiseCard.astro';
 import { getPromisesWithLiveVotes } from '../../services/promises';
 import { getPolitician } from '../../data/politicians';
+import { resolveNotFoundPolicy } from '../../utils/seo';
 
 export const prerender = false;
-Astro.response.headers.set('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=3600');
 
 const { id } = Astro.params;
 const allPromises = await getPromisesWithLiveVotes();
@@ -64,6 +64,12 @@ const getStatusTheme = (status: string) => {
 };
 
 const theme = promise ? getStatusTheme(promise.status) : null;
+const responsePolicy = resolveNotFoundPolicy(
+  Boolean(promise && politician && theme),
+  'public, s-maxage=600, stale-while-revalidate=3600'
+);
+Astro.response.status = responsePolicy.status;
+Astro.response.headers.set('Cache-Control', responsePolicy.cacheControl);
 const votes = promise?.votes || { fulfilled: 0, inProgress: 0, broken: 0 };
 
 const getInitials = (name: string) => {
@@ -92,6 +98,7 @@ const pageUrl = `https://www.politicheck.com.ar/promesa/${id}`;
   image={politician?.avatar}
   canonicalUrl={pageUrl}
   ogType="article"
+  noindex={responsePolicy.noindex}
 >
   {promise && politician && theme ? (
     <article class="max-w-4xl mx-auto space-y-8 pb-16">
