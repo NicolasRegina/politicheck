@@ -349,6 +349,40 @@
   - Incorporados **Diego Santilli**, **Martín Menem**, **Federico Sturzenegger** y **Facundo Manes** (total **26 políticos** verificados en código y Supabase con retratos locales en `public/images/politicians/`).
   - Ampliado `src/data/promises.json` a **20 promesas auditadas** sumando compromisos documentados de Federico Sturzenegger, Luis Caputo, Maximiliano Pullaro y Martín Llaryora.
 
+---
+
+### ✅ Tarea 21: Especiales Internacionales (ADR-0010), España 29-N + Hemiciclo & SEO Técnico — [COMPLETADA]
+- [x] **Arquitectura de Especiales Internacionales (`/especial/[slug]`, ADR-0010):**
+  - Tabla singleton `public.international_specials_config` en Supabase gobernada desde `/admin`, aislamiento de 3 feeds RSS españoles domésticos, redirección `301` de `/elecciones-brasil` a `/especial/elecciones-brasil-2026` y migración de Mirada Exterior a ADR-0008.
+- [x] **Hemiciclo Parlamentario SVG + Pactómetro Interactivo (España 29-N):**
+  - Motor determinista `src/utils/hemicycle.ts` + componente `ParliamentHemicycle.astro` con los 350 escaños provisionales del 29-N, tabla accesible y calculadora de mayorías (176 escaños).
+- [x] **SEO Técnico & Estabilidad `/admin`:**
+  - `Speculation-Rules` migrado a header HTTP en `vercel.json` (`/speculation-rules.json`) para eliminar falsos 404/robots en Google Search Console.
+  - `/sitemap.xml` pasado a SSR dinámico leyendo Historias vivas y políticos activos desde Supabase con fallback y percent-encoding RFC 3986.
+  - Fix de Soft 404 (HTTP `404` + `noindex, nofollow` + sin canonical) en `/historia/[id]`, `/promesa/[id]` y `/politico/[slug]`.
+
+---
+
+### ✅ Tarea 22: Expansión Cluster SEO `/guias` & Promesómetro 2027 (Fase 1) — [COMPLETADA]
+- [x] **3 nuevas Guías SEO en `/guias` (total 11 guías publicadas):**
+  - `/guias/quien-es-el-dueno-de-cronica-grupo-olmos` (*Crónica + BAE Negocios*).
+  - `/guias/quien-es-el-dueno-de-la-derecha-diario` (*La Derecha Diario* — control 100% Javier Negre desde ago. 2026).
+  - `/guias/quien-financia-eldiarioar-y-cenital` (*elDiarioAR + Cenital*).
+  - Enlazado bidireccional en Pillar Page (`/guias/mapa-de-medios-argentina`), `OUTLET_GUIDES` en `/historia/[id]` y propiedad actualizada en `src/utils/outlets.ts`.
+- [x] **Ampliación del Promesómetro 2027 a 30 promesas (+10 nuevas multipartidarias):**
+  - Incorporadas 10 promesas verificadas con prueba documental primaria para figuras que estaban en 0 promesas: **Martín Menem**, **Manuel Adorni** (2), **Diego Santilli**, **Cristina Fernández de Kirchner**, **Sergio Massa** (2), **Martín Lousteau**, **Juan Grabois** y **Myriam Bregman**.
+
+---
+
+### 🔜 Roadmap Próximo (Fase 2)
+- [ ] **Guías SEO Fase 2 (100% de los 15 medios nacionales):**
+  - Publicar investigaciones monográficas de **La Izquierda Diario** y **El Economista**.
+- [ ] **Promesómetro 2027 Fase 2 (Presidenciables & Re-auditoría Cierre 2026):**
+  - Profundizar compromisos verificables de las principales figuras ejecutivas y potenciales postulantes presidenciales (Javier Milei, Axel Kicillof, Luis Caputo, Federico Sturzenegger, Maximiliano Pullaro, Martín Llaryora, Jorge Macri).
+  - Re-auditar y actualizar el estado y notas documentales de las 20 promesas originales (`prom-1` a `prom-20`) con datos de cierre 2026 (INDEC / Boletín Oficial).
+- [ ] **Cierre post-CERA Especial España 29-N (después del 4 de diciembre de 2026):**
+  - Actualizar resultados definitivos tras el escrutinio exterior CERA y archivar el especial desde `/admin` cuando corresponda.
+
 
 
 

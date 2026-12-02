@@ -49,9 +49,9 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     category: 'metodologia',
     categoryLabel: 'Ecosistema de Medios',
     publishedAt: '12 de Octubre, 2026',
-    updatedAt: '12 de Octubre, 2026',
+    updatedAt: '2 de Diciembre, 2026',
     isoPublishedAt: '2026-10-12T00:00:00Z',
-    isoUpdatedAt: '2026-10-12T00:00:00Z',
+    isoUpdatedAt: '2026-12-02T00:00:00Z',
     readTimeMinutes: 12,
     author: 'Equipo de Datos de Politicheck',
     outletName: 'Observatorio Politicheck',
@@ -180,8 +180,19 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
                 <a href="/guias/quien-es-el-dueno-de-editorial-perfil" class="text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 hover:underline">Ver investigación monográfica →</a>
               </div>
               <p class="text-slate-600 dark:text-slate-400"><strong>Fundador y Director:</strong> Jorge Fontevecchia.</p>
-              <p class="text-slate-600 dark:text-slate-400"><strong>Activos centrales:</strong> Diario Perfil, Revista Noticias, Caras, señal Net TV y Radio Perfil (FM 101.9).</p>
+              <p class="text-slate-600 dark:text-slate-400"><strong>Activos centrales:</strong> Diario Perfil, Revista Noticias, Caras, señales Net TV y Bravo TV, y Radio Perfil (FM 101.9).</p>
               <p class="text-slate-600 dark:text-slate-400"><strong>Encuadre Politicheck:</strong> Centro analítico y periodismo de autor.</p>
+            </div>
+
+            <!-- Grupo Olmos -->
+            <div class="p-4 rounded-md border border-rule bg-paper space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-sm text-ink">7. Grupo Olmos (Grupo Crónica)</span>
+                <a href="/guias/quien-es-el-dueno-de-cronica-grupo-olmos" class="text-xs font-mono font-semibold text-accent hover:underline">Ver investigación monográfica →</a>
+              </div>
+              <p class="text-ink-muted"><strong>Controlantes:</strong> Hermanos Raúl Darío y Alejandro Olmos (vertical de salud Grupo Basa y medios Grupo Crónica).</p>
+              <p class="text-ink-muted"><strong>Activos centrales:</strong> Diario Crónica (Editorial Sarmiento), Crónica TV (HD) y BAE Negocios.</p>
+              <p class="text-ink-muted"><strong>Encuadre Politicheck:</strong> Crónica en Centro-Datos popular; BAE Negocios en Centro-Izquierda industrial.</p>
             </div>
           </div>`
         },
@@ -197,9 +208,12 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
               </div>
               <p class="text-slate-600 dark:text-slate-400">Es el mayor conglomerado mediático de base sindical en la historia argentina. Opera el diario <em>Página 12</em>, <em>Canal 9</em> (Telearte), la señal informativa <em>IP Noticias</em>, <em>AM 750</em>, <em>Revista Caras y Caretas</em> y centros universitarios (UMET). Su línea editorial se inscribe en la Centro-Izquierda progresista, con fuerte foco en derechos laborales, derechos humanos y defensa del Estado.</p>
             </div>
-            <div class="border-t border-slate-200 dark:border-slate-800 pt-3">
-              <div class="font-bold text-slate-900 dark:text-white mb-0.5">La Prensa Partidaria Digital</div>
-              <p class="text-slate-600 dark:text-slate-400">En los extremos del arco político, plataformas como <em>La Izquierda Diario</em> (Partido de los Trabajadores Socialistas / FIT-U) y <em>La Derecha Diario</em> (plataforma digital identificada con el movimiento libertario de Javier Milei) producen coberturas de fuerte combate ideológico con gran repercusión en redes sociales.</p>
+            <div class="border-t border-rule pt-3">
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <span class="font-bold text-ink">La Prensa Partidaria Digital</span>
+                <a href="/guias/quien-es-el-dueno-de-la-derecha-diario" class="text-xs font-mono font-semibold text-accent hover:underline">Ver guía La Derecha Diario →</a>
+              </div>
+              <p class="text-ink-muted">En los extremos del arco político, plataformas como <em>La Izquierda Diario</em> (Partido de los Trabajadores Socialistas / FIT-U) y <em>La Derecha Diario</em> (fundado por Juan Carreira y Fernando Cerimedo y controlado al 100% por Javier Negre desde agosto de 2026) producen coberturas de fuerte combate ideológico con gran repercusión en redes sociales.</p>
             </div>
           </div>`
         },
@@ -208,10 +222,11 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
           title: '4. Nativos Digitales por Suscripción y Periodismo de Autor',
           bodyHtml: `<p>Para contrarrestar la polarización y la precarización informativa, emergieron redacciones sostenidas directamente por comunidades de lectores:</p>
           <ul class="list-disc pl-5 space-y-2 my-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
-            <li><strong>Cenital (Iván Schargrodsky):</strong> Modelo financiado por membresías voluntarias ("Me Cenital"). Desarrolla newsletters temáticas de alta densidad analítica sobre economía, geopolítica, energía y política doméstica.</li>
-            <li><strong>elDiarioAR:</strong> Filial argentina asociada a <em>elDiario.es</em> de España. Se financia mediante socios que pagan una cuota mensual para mantener la información abierta y sin compromisos empresariales.</li>
+            <li><strong>Cenital (P35SUR S.R.L. / Iván Schargrodsky):</strong> Modelo financiado por membresías voluntarias ("Mejores Amigos") y expansión en streaming con <em>C+</em>. Desarrolla newsletters temáticas de alta densidad analítica sobre economía, geopolítica, energía y política doméstica.</li>
+            <li><strong>elDiarioAR (Prensa Digital S.A.):</strong> Fundado junto a <em>elDiario.es</em> de España y desde enero de 2023 controlado al 100% por sus directivos argentinos, manteniendo alianza editorial y financiamiento abierto por socios.</li>
             <li><strong>El Economista:</strong> Publicación especializada con más de 70 años de trayectoria que analiza coyuntura financiera, inflación, reservas del BCRA y políticas macroeconómicas.</li>
-          </ul>`
+          </ul>
+          <p class="text-xs font-mono mt-2"><a href="/guias/quien-financia-eldiarioar-y-cenital" class="text-accent hover:underline font-semibold">Ver investigación completa: ¿Quién financia a elDiarioAR y Cenital? →</a></p>`
         },
         {
           id: 'medios-publicos-estatales',
@@ -317,20 +332,36 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
                   <td class="p-3"><a href="/guias/quien-es-el-dueno-de-editorial-perfil" class="text-sky-600 dark:text-sky-400 font-mono text-[11px] hover:underline">Ver Guía →</a></td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-bold text-slate-900 dark:text-white">elDiarioAR</td>
-                  <td class="p-3">elDiario.es & Periodistas</td>
-                  <td class="p-3">Suscripción</td>
-                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-600 dark:text-amber-400">Centro-Izquierda</span></td>
-                  <td class="p-3">Muy Alta</td>
-                  <td class="p-3 text-slate-400 font-mono text-[11px]">En curso</td>
+                  <td class="p-3 font-bold text-ink">Crónica / BAE Negocios</td>
+                  <td class="p-3">Grupo Olmos</td>
+                  <td class="p-3">Corporativo</td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-paper-alt text-ink-muted border border-rule">Centro / Centro-Izq.</span></td>
+                  <td class="p-3">Alta</td>
+                  <td class="p-3"><a href="/guias/quien-es-el-dueno-de-cronica-grupo-olmos" class="text-accent font-mono text-[11px] hover:underline">Ver Guía →</a></td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-bold text-slate-900 dark:text-white">Cenital</td>
-                  <td class="p-3">Iván Schargrodsky / Socios</td>
+                  <td class="p-3 font-bold text-ink">La Derecha Diario</td>
+                  <td class="p-3">Right News Media (Javier Negre)</td>
+                  <td class="p-3">Corporativo</td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-paper-alt text-ink-muted border border-rule">Derecha</span></td>
+                  <td class="p-3">Mixta</td>
+                  <td class="p-3"><a href="/guias/quien-es-el-dueno-de-la-derecha-diario" class="text-accent font-mono text-[11px] hover:underline">Ver Guía →</a></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-ink">elDiarioAR</td>
+                  <td class="p-3">Prensa Digital S.A. (alianza elDiario.es)</td>
+                  <td class="p-3">Suscripción</td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-paper-alt text-ink-muted border border-rule">Centro-Izquierda</span></td>
+                  <td class="p-3">Alta</td>
+                  <td class="p-3"><a href="/guias/quien-financia-eldiarioar-y-cenital" class="text-accent font-mono text-[11px] hover:underline">Ver Guía →</a></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-ink">Cenital</td>
+                  <td class="p-3">P35SUR S.R.L. (Iván Schargrodsky)</td>
                   <td class="p-3">Membresía</td>
-                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Centro</span></td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-paper-alt text-ink-muted border border-rule">Centro</span></td>
                   <td class="p-3">Muy Alta</td>
-                  <td class="p-3 text-slate-400 font-mono text-[11px]">En curso</td>
+                  <td class="p-3"><a href="/guias/quien-financia-eldiarioar-y-cenital" class="text-accent font-mono text-[11px] hover:underline">Ver Guía →</a></td>
                 </tr>
                 <tr>
                   <td class="p-3 font-bold text-slate-900 dark:text-white">El Economista</td>
@@ -1227,9 +1258,304 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
         }
       ]
     }
+  },
+  {
+    slug: 'quien-es-el-dueno-de-cronica-grupo-olmos',
+    title: '¿Quién es el Dueño de Crónica y BAE Negocios? Grupo Olmos, Origen Sindical y Línea Editorial',
+    subtitle: 'Radiografía del holding de los hermanos Raúl Darío y Alejandro Olmos: el vínculo histórico con la UOM, Grupo Basa, Crónica TV, BAE Negocios y su financiamiento.',
+    kicker: 'Investigación de Propiedad • Grupo Olmos',
+    category: 'propiedad',
+    categoryLabel: 'Propiedad & Grupos',
+    publishedAt: '2 de Diciembre, 2026',
+    updatedAt: '2 de Diciembre, 2026',
+    isoPublishedAt: '2026-12-02T00:00:00Z',
+    isoUpdatedAt: '2026-12-02T00:00:00Z',
+    readTimeMinutes: 8,
+    author: 'Equipo de Datos de Politicheck',
+    outletName: 'Grupo Olmos (Crónica / BAE)',
+    faqTitle: 'Preguntas Frecuentes sobre Grupo Olmos, Crónica y BAE Negocios',
+    excerpt: 'Quiénes son los dueños de Crónica TV, Diario Crónica y BAE Negocios: la historia del Grupo Olmos, su red de salud Grupo Basa, la venta de Bravo TV y su pauta provincial.',
+    status: 'publicado',
+    sources: [
+      'Media Ownership Monitor (MOM / Reporteros Sin Fronteras)',
+      'Chequeado — Relevamiento de Pauta Oficial de la Provincia de Buenos Aires (Febrero 2026)',
+      'TAVI Latam / Editorial Perfil — Operación Bravo TV (Diciembre 2024)',
+      'Registros institucionales de Grupo Crónica, BAE Negocios y Grupo Basa'
+    ],
+    metaTitle: '¿Quién es el Dueño de Crónica y BAE Negocios? Grupo Olmos y su Estructura',
+    metaDescription: 'Crónica, Crónica TV y BAE Negocios pertenecen al Grupo Olmos, de los hermanos Raúl Darío y Alejandro Olmos. Origen en salud/UOM, venta de Bravo TV y financiamiento.',
+    canonicalUrl: 'https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-cronica-grupo-olmos',
+    targetSnippet: 'Crónica, Crónica TV y BAE Negocios pertenecen al Grupo Olmos, un conglomerado conducido por los hermanos mendocinos Raúl Darío y Alejandro Olmos que combina medios de comunicación (Grupo Crónica) con una extensa red de salud privada y sindical (Grupo Basa).',
+    faq: [
+      {
+        question: '¿Quiénes son los dueños actuales de Crónica TV y el diario Crónica?',
+        answer: 'Son los hermanos mendocinos Raúl Darío Olmos (presidente y CEO) y Alejandro Olmos (vicepresidente), propietarios del Grupo Olmos. Adquirieron el diario Crónica y Editorial Sarmiento en 2005 y completaron el 100% de Crónica TV en 2016.'
+      },
+      {
+        question: '¿Qué relación tiene el Grupo Olmos con la UOM y el sector salud?',
+        answer: 'Raúl Olmos inició su expansión empresarial como administrador financiero y prestador de salud vinculado a la Unión Obrera Metalúrgica (UOM). A través de Forjar Salud y Grupo Basa / Red Basa opera sanatorios, clínicas y redes prestacionales para obras sociales sindicales y PAMI.'
+      },
+      {
+        question: '¿Sigue perteneciendo Bravo TV al Grupo Olmos?',
+        answer: 'No. En diciembre de 2024 el Grupo Olmos vendió el 50% accionario que tenía en la señal abierta Bravo TV a Editorial Perfil, que quedó con el 100% de la licencia.'
+      },
+      {
+        question: '¿Cómo se financian Crónica y BAE Negocios tras el recorte de pauta nacional?',
+        answer: 'Combinan publicidad comercial, abonos de distribución de cable para Crónica HD, respaldo del vertical extraperiodístico de salud (Grupo Basa) y pauta oficial subnacional: según Chequeado (febrero de 2026), en 2025 fue el 2° conglomerado receptor de pauta bonaerense (6,2%, ~$3.617 millones).'
+      }
+    ],
+    content: {
+      leadHtml: `<p><strong>Crónica</strong>, <strong>Crónica TV (HD)</strong> y el diario económico <strong>BAE Negocios</strong> pertenecen al <strong>Grupo Olmos</strong>, un conglomerado empresario fundado y conducido por los hermanos mendocinos <strong>Raúl Darío Olmos</strong> (presidente y CEO) y <strong>Alejandro Olmos</strong> (vicepresidente). El holding articula dos grandes verticales: <strong>Grupo Basa</strong> (salud, seguros y tecnología) y <strong>Grupo Crónica</strong> (medios gráficos, digitales y audiovisuales).</p>`,
+      sections: [
+        {
+          id: 'origen-salud-uom',
+          title: '1. Del Sector Salud y la UOM a los Medios Masivos',
+          bodyHtml: `<p>Contador público egresado de la Universidad Nacional de Cuyo, Raúl Olmos construyó la base patrimonial del grupo a fines de los años noventa y principios de los 2000 mediante servicios financieros y gerenciamiento de obras sociales vinculados a la <strong>Unión Obrera Metalúrgica (UOM)</strong> —primero con Lorenzo Miguel y luego con Antonio Caló.</p>
+          <p>A través de gerenciadoras como <strong>Forjar Salud</strong> y la red <strong>Grupo Basa / Red Basa</strong>, el holding consolidó sanatorios y clínicas (entre ellos el Centro Gallego de Buenos Aires y el Sanatorio San José), centros de diagnóstico y farmacias que atienden a afiliados sindicales y beneficiarios de PAMI. Ese músculo extraperiodístico le permitió luego expandirse en medios sin depender exclusivamente de la venta de ejemplares.</p>`
+        },
+        {
+          id: 'cronologia-grupo-cronica',
+          title: '2. Estructura de Grupo Crónica y Venta de Bravo TV',
+          bodyHtml: `<p>El desembarco mediático del Grupo Olmos se consolidó en cuatro etapas verificables:</p>
+          <ul class="list-disc pl-5 space-y-2 my-3 text-sm text-ink-muted">
+            <li><strong>2005 — Diario Crónica:</strong> Compra del diario y de <em>Editorial Sarmiento S.A.</em> a su fundador histórico, Héctor Ricardo García.</li>
+            <li><strong>2010 — BAE Negocios:</strong> Adquisición en noviembre de 2010 del diario económico <em>Buenos Aires Económico</em>.</li>
+            <li><strong>2016 — 100% de Crónica TV:</strong> Acuerdo judicial con Héctor Ricardo García que consolidó el control total sobre la señal de cable de las "placas rojas".</li>
+            <li><strong>Diciembre 2024 — Salida de Bravo TV:</strong> Venta del 50% accionario de la señal abierta <em>Bravo TV</em> a <a href="/guias/quien-es-el-dueno-de-editorial-perfil" class="text-accent hover:underline font-medium">Editorial Perfil</a>, concentrando el negocio audiovisual en <em>Crónica HD</em> y activos regionales como <em>Canal 10 de Mar del Plata</em>.</li>
+          </ul>`
+        },
+        {
+          id: 'financiamiento-pauta-bonaerense',
+          title: '3. Modelo de Negocio y Pauta Oficial Subnacional (2024–2026)',
+          bodyHtml: `<p>Frente a la suspensión de la pauta publicitaria del Estado Nacional desde 2024, el conglomerado sostuvo sus operaciones mediante pauta privada, ingresos de distribución de cable, su vertical de salud y publicidad oficial provincial.</p>
+          <p>De acuerdo con un relevamiento de <strong>Chequeado</strong> publicado en febrero de 2026 sobre la pauta oficial de la Provincia de Buenos Aires correspondiente a 2025 (sobre un total cercano a $58.300 millones), el <strong>Grupo Olmos fue el segundo conglomerado más beneficiado</strong> —detrás de <a href="/guias/quien-es-el-dueno-de-ambito-financiero" class="text-accent hover:underline font-medium">Grupo Indalo</a>— con el <strong>6,2% del total (~$3.617 millones)</strong>: más de $3.000 millones para <em>Crónica TV</em> y el diario/web <em>Crónica</em>, $309 millones para <em>BAE Negocios</em> y $215 millones para <em>Canal 10 de Mar del Plata</em>.</p>`
+        },
+        {
+          id: 'perfil-editorial-politicheck',
+          title: '4. Perfil Editorial y Factualidad en Politicheck',
+          bodyHtml: `<p>Politicheck monitorea dos redacciones del holding con encuadres diferenciados, ambas con <strong>Factualidad Alta</strong>:</p>
+          <ul class="list-disc pl-5 space-y-2 my-3 text-sm text-ink-muted">
+            <li><strong>Crónica:</strong> Clasificado en <strong>Centro-Datos</strong> (ideología <em>Centro</em>). Agenda popular de alto impacto centrada en precios en la calle, transporte, jubilaciones, seguridad y reclamos barriales.</li>
+            <li><strong>BAE Negocios:</strong> Clasificado en <strong>Oposición</strong> (ideología <em>Centro-Izquierda</em>). Foco económico en industria nacional, PyMEs, paritarias y movimiento obrero organizado.</li>
+          </ul>
+          <p>Según el <em>Media Ownership Monitor</em> (RSF), el principal punto de atención sobre el grupo no es la desinformación sistemática, sino la <strong>concentración intersectorial</strong> entre medios masivos y negocios regulados de salud y contratos públicos. Podés comparar su posición frente al resto de los holdings en el <a href="/guias/mapa-de-medios-argentina" class="text-accent hover:underline font-medium">Mapa de Medios en Argentina</a>.</p>`
+        }
+      ]
+    }
+  },
+  {
+    slug: 'quien-es-el-dueno-de-la-derecha-diario',
+    title: '¿Quién es el Dueño de La Derecha Diario? De Juan Doe y Cerimedo a Javier Negre (EDA TV)',
+    subtitle: 'Evolución societaria de Madero Media Group SRL (2020–2026): el rol de Juan Carreira en el Gobierno, la salida de Fernando Cerimedo en agosto de 2026, pauta subnacional y auditorías de factualidad.',
+    kicker: 'Investigación de Propiedad • Medios Nativos Digitales',
+    category: 'propiedad',
+    categoryLabel: 'Propiedad & Grupos',
+    publishedAt: '2 de Diciembre, 2026',
+    updatedAt: '2 de Diciembre, 2026',
+    isoPublishedAt: '2026-12-02T00:00:00Z',
+    isoUpdatedAt: '2026-12-02T00:00:00Z',
+    readTimeMinutes: 9,
+    author: 'Equipo de Datos de Politicheck',
+    outletName: 'La Derecha Diario',
+    faqTitle: 'Preguntas Frecuentes sobre La Derecha Diario',
+    excerpt: 'Quién es el propietario actual de La Derecha Diario: de su fundación por Juan Carreira y Fernando Cerimedo a la adquisición del 100% por el empresario español Javier Negre en agosto de 2026.',
+    status: 'publicado',
+    sources: [
+      'Media Bias/Fact Check (MBFC) — Ficha de La Derecha Diario (Far-Right / Mixed)',
+      'Chequeado y Factchequeado (2024–2026) — Investigación sobre red regional y pauta subnacional a Madero Media Group SRL',
+      'Cobertura periodística verificada (Clarín, Infobae, Perfil, La Voz — agosto/septiembre 2026)',
+      'Boletín Oficial y registros públicos sobre comunicación digital nacional'
+    ],
+    metaTitle: '¿Quién es el Dueño de La Derecha Diario? Javier Negre, Cerimedo y Financiamiento',
+    metaDescription: 'La Derecha Diario fue fundado por Juan Carreira ("Juan Doe") y Fernando Cerimedo. En agosto de 2026 Javier Negre (EDA TV) compró el 100%. Auditoría de sesgo y pauta.',
+    canonicalUrl: 'https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-la-derecha-diario',
+    targetSnippet: 'La Derecha Diario fue fundado hacia 2020 por Juan Pablo Carreira ("Juan Doe"), Fernando Cerimedo y Ezequiel Acuña bajo Madero Media Group SRL. Tras comprar el 50% en agosto de 2024 y el 50% restante en agosto de 2026, el empresario español Javier Negre (Right News Media / EDA TV) es su propietario único.',
+    faq: [
+      {
+        question: '¿Quién es el dueño actual de La Derecha Diario?',
+        answer: 'Desde agosto de 2026, el propietario único (100%) de Madero Media Group SRL / La Derecha Diario es el periodista y empresario español Javier Negre (titular de Right News Media y EDA TV), tras adquirir la mitad restante que pertenecía a Fernando Cerimedo.'
+      },
+      {
+        question: '¿Qué relación tiene Juan Pablo Carreira ("Juan Doe") con el medio y el Gobierno?',
+        answer: 'Carreira fue cofundador del portal hacia 2020. Tras la llegada de La Libertad Avanza al Poder Ejecutivo, fue designado Director Nacional de Comunicación Digital de la Presidencia y se apartó formalmente de la gestión diaria del sitio.'
+      },
+      {
+        question: '¿Por qué salió Fernando Cerimedo de la sociedad en 2026?',
+        answer: 'Javier Negre ya había comprado el 50% en agosto de 2024. En agosto de 2026, tras la detención de Cerimedo en Bolivia en el marco de una causa judicial, se formalizó la compra del 50% restante por parte de Negre.'
+      },
+      {
+        question: '¿Recibe La Derecha Diario pauta oficial?',
+        answer: 'Aunque sus referentes rechazaron públicamente la pauta estatal, pedidos de acceso a la información pública relevados por Chequeado y Factchequeado documentaron al menos $32 millones en pauta subnacional a Madero Media Group SRL (Córdoba, Tucumán, CABA y Rosario), además de avisos de YPF y Banco Nación.'
+      },
+      {
+        question: '¿Cómo califican Media Bias/Fact Check y Politicheck su calidad factual?',
+        answer: 'Media Bias/Fact Check lo clasifica como Far-Right Biased con precisión factual Mixed (mixta). Politicheck lo ubica en Oficialismo / Derecha con Factualidad Mixta.'
+      }
+    ],
+    content: {
+      leadHtml: `<p><strong>La Derecha Diario</strong> es un portal nativo digital de orientación libertaria y conservadora creado alrededor de 2020 bajo la firma <strong>Madero Media Group SRL</strong>. Su propiedad atravesó tres etapas bien definidas hasta quedar, en <strong>agosto de 2026</strong>, bajo control del <strong>100% del empresario español Javier Negre</strong> (fundador de <em>EDA TV</em> y <em>Right News Media</em>).</p>`,
+      sections: [
+        {
+          id: 'evolucion-societaria-2020-2026',
+          title: '1. De Madero Media Group al Control Total de Javier Negre (2020–2026)',
+          bodyHtml: `<ul class="list-disc pl-5 space-y-2 my-3 text-sm text-ink-muted">
+            <li><strong>Etapa fundacional (2020–2023):</strong> Impulsado por <strong>Juan Pablo Carreira</strong> (conocido en X como <em>"Juan Doe"</em>), el consultor político <strong>Fernando Cerimedo</strong> y <strong>Ezequiel Acuña</strong>, articulando un ecosistema digital de alta viralidad en torno al movimiento libertario.</li>
+            <li><strong>Ingreso al Gobierno y sociedad al 50% (2024):</strong> Con la asunción de Javier Milei, Carreira fue nombrado <strong>Director Nacional de Comunicación Digital</strong> de la Presidencia y dejó la conducción formal del sitio. En <strong>agosto de 2024</strong>, el periodista español <strong>Javier Negre</strong> compró el 50% de las acciones, escalando la marca a una red internacional con presencia en 11 países de América Latina, España y Estados Unidos.</li>
+            <li><strong>Salida de Cerimedo y control 100% (agosto de 2026):</strong> Tras la detención de Fernando Cerimedo en Bolivia por una causa judicial, Javier Negre adquirió el <strong>50% restante de Madero Media Group</strong> a fines de agosto de 2026, asumiendo el control absoluto de la operación regional.</li>
+          </ul>`
+        },
+        {
+          id: 'modelo-negocio-pauta-subnacional',
+          title: '2. Modelo de Financiamiento y Controversia por Pauta Subnacional',
+          bodyHtml: `<p>El portal combina alto volumen de publicación, monetización programática, amplificación masiva en X y YouTube (con ciclos como <em>The Right News Show</em>) y aportes voluntarios de lectores.</p>
+          <p>A pesar de que el medio se presenta como ajeno a los recursos públicos, investigaciones de <strong>Chequeado</strong> (en colaboración con <em>Factchequeado</em> y <em>La Silla Vacía</em>) basadas en pedidos de acceso a la información pública documentaron que <strong>Madero Media Group SRL percibió al menos $32 millones en pauta oficial subnacional</strong> de administraciones de distinto signo político: las provincias de <strong>Córdoba</strong> y <strong>Tucumán</strong>, la <strong>Ciudad de Buenos Aires (CABA)</strong> y el municipio de <strong>Rosario</strong>, además de exhibir anuncios comerciales de empresas públicas como YPF y Banco Nación.</p>`
+        },
+        {
+          id: 'auditoria-mbfc-factualidad',
+          title: '3. Auditoría Internacional (MBFC) y Encuadre en Politicheck',
+          bodyHtml: `<p>A diferencia de otros medios nativos locales, <em>La Derecha Diario</em> cuenta con una evaluación formal en <strong>Media Bias/Fact Check (MBFC)</strong>:</p>
+          <ul class="list-disc pl-5 space-y-2 my-3 text-sm text-ink-muted">
+            <li><strong>Sesgo político (MBFC):</strong> <em>Far-Right Biased</em> (extrema derecha).</li>
+            <li><strong>Precisión factual (MBFC):</strong> <em>Mixed</em> (mixta), señalando uso frecuente de lenguaje emocionalmente cargado, superposición de opinión con información y verificación insuficiente de fuentes.</li>
+            <li><strong>Chequeado / Factchequeado (2024–2026):</strong> Documentaron episodios reiterados de desinformación, videos recortados fuera de contexto y amplificación de afirmaciones no verificadas en ciclos electorales.</li>
+          </ul>
+          <p>En Politicheck figura en <strong>Oficialismo / Derecha</strong> con <strong>Factualidad Mixta</strong> y financiamiento <strong>Privado Corporativo</strong> por su integración en el holding internacional de <em>Right News Media</em>. Explorá su ubicación relativa en el <a href="/guias/mapa-de-medios-argentina" class="text-accent hover:underline font-medium">Mapa de Medios en Argentina</a> o contrastá su modelo digital frente a <a href="/guias/quien-financia-eldiarioar-y-cenital" class="text-accent hover:underline font-medium">elDiarioAR y Cenital</a>.</p>`
+        }
+      ]
+    }
+  },
+  {
+    slug: 'quien-financia-eldiarioar-y-cenital',
+    title: '¿Quién Financia a elDiarioAR y Cenital? El Modelo de Medios Independientes por Suscripción en Argentina',
+    subtitle: 'Estructura societaria de Prensa Digital S.A. y P35SUR S.R.L., membresías abiertas sin paywall, la expansión de Cenital en streaming (C+) y su diferencia con los grandes conglomerados.',
+    kicker: 'Financiamiento y Modelos • Periodismo Independiente',
+    category: 'financiamiento',
+    categoryLabel: 'Financiamiento y Modelos',
+    publishedAt: '2 de Diciembre, 2026',
+    updatedAt: '2 de Diciembre, 2026',
+    isoPublishedAt: '2026-12-02T00:00:00Z',
+    isoUpdatedAt: '2026-12-02T00:00:00Z',
+    readTimeMinutes: 9,
+    author: 'Equipo de Datos de Politicheck',
+    outletName: 'elDiarioAR y Cenital',
+    faqTitle: 'Preguntas Frecuentes sobre elDiarioAR y Cenital',
+    excerpt: 'Cómo se financian elDiarioAR y Cenital en Argentina: quiénes son los accionistas reales de Prensa Digital S.A. y P35SUR S.R.L., membresías abiertas, C+ y transparencia.',
+    status: 'publicado',
+    sources: [
+      'elDiarioAR — Página de Transparencia "Quiénes somos" y comunicados societarios (2020–2026)',
+      'Cenital — "Nuestro periodismo", "Mejores Amigos" y legales de P35SUR S.R.L.',
+      'SembraMedia / FOPEA — Programas de sustentabilidad de medios nativos digitales',
+      'Chequeado (Febrero 2026) — Relevamiento de pauta oficial bonaerense 2025'
+    ],
+    metaTitle: '¿Quién Financia a elDiarioAR y Cenital? Medios Independientes en Argentina',
+    metaDescription: 'elDiarioAR (Prensa Digital S.A.) y Cenital (P35SUR S.R.L.) operan con membresías voluntarias y acceso abierto. Propiedad real a 2026, streaming C+ y comparativa.',
+    canonicalUrl: 'https://www.politicheck.com.ar/guias/quien-financia-eldiarioar-y-cenital',
+    targetSnippet: 'elDiarioAR (editado por Prensa Digital S.A., 100% en manos de sus directivos argentinos desde enero de 2023) y Cenital (P35SUR S.R.L., dirigido por Iván Schargrodsky) se financian mediante membresías voluntarias de lectores con acceso abierto, complementadas con sponsors privados, grants y pauta subnacional.',
+    faq: [
+      {
+        question: '¿Sigue siendo elDiario.es dueño de elDiarioAR?',
+        answer: 'No. Aunque el medio español cofundó el proyecto en diciembre de 2020, en enero de 2023 cedió el 100% de las acciones de Prensa Digital S.A. a los socios argentinos (Guillermo Culell, Marcelo Franco y Eduardo Bianco), manteniendo una alianza editorial y tecnológica.'
+      },
+      {
+        question: '¿Quién es el dueño de Cenital y qué es P35SUR S.R.L.?',
+        answer: 'Cenital fue fundado en junio de 2019 por un equipo de periodistas encabezado por Iván Schargrodsky. Opera bajo la razón social P35SUR S.R.L. (CUIT 33-71631245-9), con Schargrodsky como director y gerente.'
+      },
+      {
+        question: '¿Qué es C+ y cómo cambió el modelo de Cenital entre 2024 y 2026?',
+        answer: 'C+ es el canal de streaming en YouTube lanzado por Cenital en mayo de 2024 con programas como On The Record, 540° y Falla de Mercado. Superó los 100.000 suscriptores y amplió su audiencia sub-35, sumando sponsors audiovisuales a la membresía.'
+      },
+      {
+        question: '¿Cuál es la diferencia entre una membresía abierta y un paywall tradicional?',
+        answer: 'En el paywall tradicional (como Clarín o La Nación) el lector paga para destrabar artículos bloqueados. En la membresía abierta de elDiarioAR y Cenital todas las notas son gratuitas y los socios aportan voluntariamente para sostener el acceso universal.'
+      },
+      {
+        question: '¿Reciben pauta oficial los medios independientes por suscripción?',
+        answer: 'Su base principal son los socios y auspiciantes privados, pero pueden recibir pauta institucional subnacional: el relevamiento de Chequeado (febrero 2026) registró contrataciones de la Provincia de Buenos Aires a P35SUR S.R.L. / Cenital en el rubro de medios digitales y streaming.'
+      }
+    ],
+    content: {
+      leadHtml: `<p>Frente a la concentración de los grandes conglomerados y el retiro de la pauta nacional, <strong>elDiarioAR</strong> y <strong>Cenital</strong> consolidaron el principal experimento de <strong>periodismo nativo digital financiado por membresías voluntarias</strong> en Argentina. Ambos comparten el principio de <strong>acceso abierto sin paywall</strong>, pero presentan trayectorias societarias y formatos distintos.</p>`,
+      sections: [
+        {
+          id: 'eldiarioar-propiedad-2023-2026',
+          title: '1. elDiarioAR: De Filial Española a Propiedad 100% Argentina',
+          bodyHtml: `<p>Lanzado el <strong>10 de diciembre de 2020</strong> como diario hermano de <em>elDiario.es</em> (dirigido por Ignacio Escolar en España), el proyecto atravesó una reestructuración societaria clave en <strong>enero de 2023</strong>:</p>
+          <ul class="list-disc pl-5 space-y-2 my-3 text-sm text-ink-muted">
+            <li><strong>Traspaso accionario total:</strong> La editora española cedió el <strong>100% de sus acciones</strong> de la firma local <strong>Prensa Digital S.A.</strong> a los directivos argentinos, manteniéndose desde entonces como aliada editorial y tecnológica pero sin participación accionaria. En esa reorganización también se desvinculó Martín Sivak.</li>
+            <li><strong>Conducción vigente (2023–2026):</strong> El capital de <em>Prensa Digital S.A.</em> pertenece íntegramente a <strong>Guillermo Culell</strong> (Director General), <strong>Marcelo Franco</strong> (Director Periodístico) y <strong>Eduardo Bianco</strong> (Administración y Finanzas).</li>
+            <li><strong>Ingresos y línea editorial:</strong> Combina cuotas mensuales de socias y socios, publicidad privada y grants internacionales para periodismo de investigación. En Politicheck se ubica en <strong>Oposición / Centro-Izquierda</strong> con <strong>Factualidad Alta</strong>.</li>
+          </ul>`
+        },
+        {
+          id: 'cenital-mejores-amigos-c-mas',
+          title: '2. Cenital (P35SUR S.R.L.): Newsletters, "Mejores Amigos" y Streaming C+',
+          bodyHtml: `<p>Fundado el <strong>7 de junio de 2019</strong> por un equipo encabezado por <strong>Iván Schargrodsky</strong>, Cenital opera bajo la sociedad <strong>P35SUR S.R.L.</strong> (CUIT 33-71631245-9) con un enfoque centrado en newsletters analíticos y periodismo explicativo.</p>
+          <p>Su columna vertebral financiera es la comunidad de aportantes <strong>"Mejores Amigos"</strong>, bajo la premisa de que quienes pueden aportar financian la lectura libre del resto. En <strong>mayo de 2024</strong> dio un salto audiovisual con el lanzamiento de <strong>C+</strong> en YouTube (<em>On The Record</em>, <em>540°</em> con María O'Donnell y Ernesto Tenembaum, <em>Falla de Mercado</em>), superando los 100.000 suscriptores y sumando sponsors comerciales. También participó en programas de sustentabilidad de <strong>SembraMedia</strong> y, según el informe de <strong>Chequeado</strong> (febrero 2026), recibió pauta digital subnacional de la Provincia de Buenos Aires en 2025. En Politicheck registra <strong>Centro-Datos</strong> y <strong>Factualidad Muy Alta</strong>.</p>`
+        },
+        {
+          id: 'comparativa-modelos-ecosistema',
+          title: '3. Membresía Abierta vs. Conglomerados Tradicionales',
+          bodyHtml: `<div class="my-4 overflow-x-auto border border-rule rounded-md">
+            <table class="w-full text-left text-xs font-sans">
+              <thead class="bg-paper-alt font-mono text-[11px] uppercase tracking-wider text-ink-muted border-b border-rule">
+                <tr>
+                  <th class="p-3">Dimensión</th>
+                  <th class="p-3">Independientes (elDiarioAR / Cenital)</th>
+                  <th class="p-3">Conglomerados (Clarín / LN / Indalo / Olmos)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rule text-ink-muted">
+                <tr>
+                  <td class="p-3 font-semibold text-ink">Propiedad</td>
+                  <td class="p-3">Periodistas y directivos locales sin holdings extraperiodísticos.</td>
+                  <td class="p-3">Grupos diversificados (telecomunicaciones, salud, energía, finanzas).</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-ink">Acceso</td>
+                  <td class="p-3">Abierto y gratuito; aporte voluntario de lectores.</td>
+                  <td class="p-3">Muros de pago (paywalls) o publicidad masiva abierta.</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-ink">Vulnerabilidad</td>
+                  <td class="p-3">Menor costo fijo, pero expuestos a la caída del ingreso disponible de sus socios.</td>
+                  <td class="p-3">Mayor espalda financiera, pero altos costos fijos de TV, papel y redacciones masivas.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Para ver cómo se compara este modelo con todos los holdings nacionales e internacionales, consultá el <a href="/guias/mapa-de-medios-argentina" class="text-accent hover:underline font-medium">Mapa del Ecosistema de Medios en Argentina</a> y las investigaciones sobre <a href="/guias/quien-es-el-dueno-de-clarin" class="text-accent hover:underline font-medium">Grupo Clarín</a> y <a href="/guias/quien-es-el-dueno-de-cronica-grupo-olmos" class="text-accent hover:underline font-medium">Grupo Olmos</a>.</p>`
+        }
+      ]
+    }
   }
 ];
 
 export function getGuiaBySlug(slug: string): GuiaArticle | undefined {
   return GUIAS_ARTICLES.find(a => a.slug === slug);
+}
+
+export interface OutletGuideMatcher {
+  match: string[];
+  slug: string;
+  label: string;
+}
+
+export const OUTLET_GUIDE_MATCHERS: OutletGuideMatcher[] = [
+  { match: ['clarin', 'clarín', 'todo noticias', 'tn'], slug: 'quien-es-el-dueno-de-clarin', label: 'Quién es el dueño de Clarín y su grupo económico' },
+  { match: ['la nacion', 'la nación', 'ln+'], slug: 'quien-es-el-dueno-de-la-nacion', label: 'Quién es el dueño de La Nación y LN+' },
+  { match: ['infobae'], slug: 'quien-es-el-dueno-de-infobae', label: 'Quién es el dueño de Infobae y cómo se financia' },
+  { match: ['ambito', 'ámbito', 'c5n'], slug: 'quien-es-el-dueno-de-ambito-financiero', label: 'Quién es el dueño de Ámbito Financiero y C5N' },
+  { match: ['cronista', 'america', 'américa', 'a24'], slug: 'quien-es-el-dueno-de-grupo-america-el-cronista', label: 'Quién es el dueño de Grupo América y El Cronista' },
+  { match: ['pagina', 'página', 'ip noticias'], slug: 'quien-es-el-dueno-de-pagina-12', label: 'Quién es el dueño de Página/12 y Grupo Octubre' },
+  { match: ['perfil'], slug: 'quien-es-el-dueno-de-editorial-perfil', label: 'Quién es el dueño de Editorial Perfil' },
+  { match: ['cronica', 'crónica', 'bae negocios'], slug: 'quien-es-el-dueno-de-cronica-grupo-olmos', label: 'Quién es el dueño de Crónica y BAE Negocios (Grupo Olmos)' },
+  { match: ['derecha diario'], slug: 'quien-es-el-dueno-de-la-derecha-diario', label: 'Quién es el dueño de La Derecha Diario' },
+  { match: ['eldiarioar', 'cenital'], slug: 'quien-financia-eldiarioar-y-cenital', label: 'Quién financia a elDiarioAR y Cenital' },
+];
+
+export function matchGuidesForOutlets(outletNames: string[]): OutletGuideMatcher[] {
+  const normalized = outletNames.map((n) => (n || '').toLowerCase());
+  return OUTLET_GUIDE_MATCHERS.filter((guide) =>
+    normalized.some((name) => guide.match.some((kw) => name.includes(kw)))
+  );
 }

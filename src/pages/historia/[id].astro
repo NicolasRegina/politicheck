@@ -7,6 +7,7 @@ import { getStoryClusterByIdAsync } from '../../services/ai/clustering';
 import { getForumComments } from '../../services/supabase';
 import { getOptimizedImageUrl, isValidNewsImageUrl } from '../../utils/image';
 import { resolveNotFoundPolicy } from '../../utils/seo';
+import { matchGuidesForOutlets } from '../../data/guias';
 
 export const prerender = false;
 
@@ -53,23 +54,8 @@ const viralShareText = story
   ? `"${cleanHeadline}"\n\nMedios: ${outletsText}\n${spectrumText}\n\nComparativa de encuadres en Politicheck:`
   : '';
 
-const OUTLET_GUIDES = [
-  { match: ['clarin', 'clarín', 'todo noticias', 'tn'], slug: 'quien-es-el-dueno-de-clarin', label: 'Quién es el dueño de Clarín y su grupo económico' },
-  { match: ['la nacion', 'la nación', 'ln+'], slug: 'quien-es-el-dueno-de-la-nacion', label: 'Quién es el dueño de La Nación y LN+' },
-  { match: ['infobae'], slug: 'quien-es-el-dueno-de-infobae', label: 'Quién es el dueño de Infobae y cómo se financia' },
-  { match: ['ambito', 'ámbito', 'c5n'], slug: 'quien-es-el-dueno-de-ambito-financiero', label: 'Quién es el dueño de Ámbito Financiero y C5N' },
-  { match: ['cronista', 'america', 'américa', 'a24'], slug: 'quien-es-el-dueno-de-grupo-america-el-cronista', label: 'Quién es el dueño de Grupo América y El Cronista' },
-  { match: ['pagina', 'página', 'ip noticias'], slug: 'quien-es-el-dueno-de-pagina-12', label: 'Quién es el dueño de Página/12 y Grupo Octubre' },
-  { match: ['perfil'], slug: 'quien-es-el-dueno-de-editorial-perfil', label: 'Quién es el dueño de Editorial Perfil' },
-];
-
 const matchedGuides = story
-  ? OUTLET_GUIDES.filter((g) =>
-      story.articles.some((a) => {
-        const name = (a.outletName || '').toLowerCase();
-        return g.match.some((kw) => name.includes(kw));
-      })
-    )
+  ? matchGuidesForOutlets(story.articles.map((a) => a.outletName || ''))
   : [];
 ---
 

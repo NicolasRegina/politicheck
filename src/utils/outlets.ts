@@ -202,7 +202,7 @@ export const OUTLETS_REGISTRY: Record<string, OutletMeta> = {
     ideology: 'centro_izquierda',
     factuality: 'alta',
     ownership: {
-      group: 'elDiario.es / Prensa Digital',
+      group: 'Prensa Digital S.A. (alianza elDiario.es)',
       fundingType: 'independiente_suscripcion',
       countryOrigin: 'Argentina'
     },
@@ -294,7 +294,7 @@ export const OUTLETS_REGISTRY: Record<string, OutletMeta> = {
     ideology: 'centro',
     factuality: 'muy_alta',
     ownership: {
-      group: 'Cenital Media (Iván Schargrodsky)',
+      group: 'P35SUR S.R.L. (Iván Schargrodsky)',
       fundingType: 'independiente_suscripcion',
       countryOrigin: 'Argentina'
     },
@@ -340,11 +340,11 @@ export const OUTLETS_REGISTRY: Record<string, OutletMeta> = {
     ideology: 'derecha',
     factuality: 'mixta',
     ownership: {
-      group: 'Madero Group / Colectivo Digital',
-      fundingType: 'independiente_suscripcion',
+      group: 'Right News Media / Madero Media Group (Javier Negre)',
+      fundingType: 'privado_corporativo',
       countryOrigin: 'Argentina'
     },
-    sourceAuditRef: 'Registro Editorial Digital',
+    sourceAuditRef: 'MBFC (Far-Right / Mixed) / Chequeado',
     editorialProfile: 'Portal digital de ideario libertario afín al gobierno nacional. Promueve activamente el achicamiento estatal, las reformas de libre mercado y la desregulación total.',
     rssFeedUrl: 'https://derechadiario.com.ar/rss/cat/politica',
     websiteUrl: 'https://derechadiario.com.ar',
