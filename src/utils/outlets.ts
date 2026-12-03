@@ -271,11 +271,11 @@ export const OUTLETS_REGISTRY: Record<string, OutletMeta> = {
     ideology: 'izquierda',
     factuality: 'alta',
     ownership: {
-      group: 'Partido de los Trabajadores Socialistas (PTS)',
+      group: 'PTS / Nuevas Noticias Coop. de Trab. Ltda.',
       fundingType: 'sindical_partidario',
       countryOrigin: 'Argentina'
     },
-    sourceAuditRef: 'Registro Editorial Público',
+    sourceAuditRef: 'Registro INAES / Red Internacional CRP-CI',
     editorialProfile: 'Medio de difusión de la izquierda socialista y de los trabajadores. Crítica frontal al pago de la deuda al FMI, a la flexibilización laboral y al orden capitalista.',
     rssFeedUrl: 'https://www.laizquierdadiario.com/spip.php?page=backend',
     websiteUrl: 'https://www.laizquierdadiario.com',
@@ -317,11 +317,11 @@ export const OUTLETS_REGISTRY: Record<string, OutletMeta> = {
     ideology: 'centro',
     factuality: 'muy_alta',
     ownership: {
-      group: 'Editorial El Economista',
+      group: 'Esecom S.A. (Familia Radonjic)',
       fundingType: 'privado_corporativo',
       countryOrigin: 'Argentina'
     },
-    sourceAuditRef: 'Registro Editorial Especializado',
+    sourceAuditRef: 'ADEPA / Registro Editorial Especializado',
     editorialProfile: 'Periódico técnico que releva balances de coyuntura macroeconómica, comercio exterior, metas con organismos y expectativas del sector privado.',
     rssFeedUrl: 'https://eleconomista.com.ar/feed/',
     websiteUrl: 'https://eleconomista.com.ar',

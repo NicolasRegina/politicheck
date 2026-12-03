@@ -49,9 +49,9 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     category: 'metodologia',
     categoryLabel: 'Ecosistema de Medios',
     publishedAt: '12 de Octubre, 2026',
-    updatedAt: '2 de Diciembre, 2026',
+    updatedAt: '3 de Diciembre, 2026',
     isoPublishedAt: '2026-10-12T00:00:00Z',
-    isoUpdatedAt: '2026-12-02T00:00:00Z',
+    isoUpdatedAt: '2026-12-03T00:00:00Z',
     readTimeMinutes: 12,
     author: 'Equipo de Datos de Politicheck',
     outletName: 'Observatorio Politicheck',
@@ -209,11 +209,14 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
               <p class="text-slate-600 dark:text-slate-400">Es el mayor conglomerado mediático de base sindical en la historia argentina. Opera el diario <em>Página 12</em>, <em>Canal 9</em> (Telearte), la señal informativa <em>IP Noticias</em>, <em>AM 750</em>, <em>Revista Caras y Caretas</em> y centros universitarios (UMET). Su línea editorial se inscribe en la Centro-Izquierda progresista, con fuerte foco en derechos laborales, derechos humanos y defensa del Estado.</p>
             </div>
             <div class="border-t border-rule pt-3">
-              <div class="flex items-center justify-between gap-2 mb-0.5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-0.5">
                 <span class="font-bold text-ink">La Prensa Partidaria Digital</span>
-                <a href="/guias/quien-es-el-dueno-de-la-derecha-diario" class="text-xs font-mono font-semibold text-accent hover:underline">Ver guía La Derecha Diario →</a>
+                <div class="flex flex-wrap items-center gap-3 text-xs font-mono font-semibold">
+                  <a href="/guias/quien-es-el-dueno-de-la-izquierda-diario" class="text-accent hover:underline">Guía La Izquierda Diario →</a>
+                  <a href="/guias/quien-es-el-dueno-de-la-derecha-diario" class="text-accent hover:underline">Guía La Derecha Diario →</a>
+                </div>
               </div>
-              <p class="text-ink-muted">En los extremos del arco político, plataformas como <em>La Izquierda Diario</em> (Partido de los Trabajadores Socialistas / FIT-U) y <em>La Derecha Diario</em> (fundado por Juan Carreira y Fernando Cerimedo y controlado al 100% por Javier Negre desde agosto de 2026) producen coberturas de fuerte combate ideológico con gran repercusión en redes sociales.</p>
+              <p class="text-ink-muted">En los extremos del arco político, plataformas como <em>La Izquierda Diario</em> (editado por <strong>Nuevas Noticias Coop. de Trab. Ltda.</strong> e impulsado por el PTS / FIT-U) y <em>La Derecha Diario</em> (fundado por Juan Carreira y Fernando Cerimedo y controlado al 100% por Javier Negre desde agosto de 2026) producen coberturas de fuerte combate ideológico con gran repercusión en redes sociales.</p>
             </div>
           </div>`
         },
@@ -224,7 +227,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
           <ul class="list-disc pl-5 space-y-2 my-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
             <li><strong>Cenital (P35SUR S.R.L. / Iván Schargrodsky):</strong> Modelo financiado por membresías voluntarias ("Mejores Amigos") y expansión en streaming con <em>C+</em>. Desarrolla newsletters temáticas de alta densidad analítica sobre economía, geopolítica, energía y política doméstica.</li>
             <li><strong>elDiarioAR (Prensa Digital S.A.):</strong> Fundado junto a <em>elDiario.es</em> de España y desde enero de 2023 controlado al 100% por sus directivos argentinos, manteniendo alianza editorial y financiamiento abierto por socios.</li>
-            <li><strong>El Economista:</strong> Publicación especializada con más de 70 años de trayectoria que analiza coyuntura financiera, inflación, reservas del BCRA y políticas macroeconómicas.</li>
+            <li><strong>El Economista (Esecom S.A. / Familia Radonjic):</strong> Diario económico familiar independiente con 75 años de trayectoria (fundado en 1951) que analiza coyuntura financiera, inflación, reservas del BCRA y políticas macroeconómicas. <a href="/guias/quien-es-el-dueno-de-el-economista" class="text-accent hover:underline font-medium">Ver monografía →</a></li>
           </ul>
           <p class="text-xs font-mono mt-2"><a href="/guias/quien-financia-eldiarioar-y-cenital" class="text-accent hover:underline font-semibold">Ver investigación completa: ¿Quién financia a elDiarioAR y Cenital? →</a></p>`
         },
@@ -335,7 +338,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
                   <td class="p-3 font-bold text-ink">Crónica / BAE Negocios</td>
                   <td class="p-3">Grupo Olmos</td>
                   <td class="p-3">Corporativo</td>
-                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-paper-alt text-ink-muted border border-rule">Centro / Centro-Izq.</span></td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-muted text-ink-muted border border-rule">Centro / Centro-Izq.</span></td>
                   <td class="p-3">Alta</td>
                   <td class="p-3"><a href="/guias/quien-es-el-dueno-de-cronica-grupo-olmos" class="text-accent font-mono text-[11px] hover:underline">Ver Guía →</a></td>
                 </tr>
@@ -343,7 +346,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
                   <td class="p-3 font-bold text-ink">La Derecha Diario</td>
                   <td class="p-3">Right News Media (Javier Negre)</td>
                   <td class="p-3">Corporativo</td>
-                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-paper-alt text-ink-muted border border-rule">Derecha</span></td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-muted text-ink-muted border border-rule">Derecha</span></td>
                   <td class="p-3">Mixta</td>
                   <td class="p-3"><a href="/guias/quien-es-el-dueno-de-la-derecha-diario" class="text-accent font-mono text-[11px] hover:underline">Ver Guía →</a></td>
                 </tr>
@@ -351,7 +354,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
                   <td class="p-3 font-bold text-ink">elDiarioAR</td>
                   <td class="p-3">Prensa Digital S.A. (alianza elDiario.es)</td>
                   <td class="p-3">Suscripción</td>
-                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-paper-alt text-ink-muted border border-rule">Centro-Izquierda</span></td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-muted text-ink-muted border border-rule">Centro-Izquierda</span></td>
                   <td class="p-3">Alta</td>
                   <td class="p-3"><a href="/guias/quien-financia-eldiarioar-y-cenital" class="text-accent font-mono text-[11px] hover:underline">Ver Guía →</a></td>
                 </tr>
@@ -359,17 +362,25 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
                   <td class="p-3 font-bold text-ink">Cenital</td>
                   <td class="p-3">P35SUR S.R.L. (Iván Schargrodsky)</td>
                   <td class="p-3">Membresía</td>
-                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-paper-alt text-ink-muted border border-rule">Centro</span></td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-muted text-ink-muted border border-rule">Centro</span></td>
                   <td class="p-3">Muy Alta</td>
                   <td class="p-3"><a href="/guias/quien-financia-eldiarioar-y-cenital" class="text-accent font-mono text-[11px] hover:underline">Ver Guía →</a></td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-bold text-slate-900 dark:text-white">El Economista</td>
-                  <td class="p-3">Medios Económicos S.A.</td>
-                  <td class="p-3">Corporativo</td>
-                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">Centro</span></td>
+                  <td class="p-3 font-bold text-ink">La Izquierda Diario</td>
+                  <td class="p-3">PTS / Nuevas Noticias Coop. de Trab. Ltda.</td>
+                  <td class="p-3">Partidario / Cooperativo</td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-muted text-ink-muted border border-rule">Izquierda</span></td>
+                  <td class="p-3">Alta</td>
+                  <td class="p-3"><a href="/guias/quien-es-el-dueno-de-la-izquierda-diario" class="text-accent font-mono text-[11px] hover:underline">Ver Guía →</a></td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-bold text-ink">El Economista</td>
+                  <td class="p-3">Esecom S.A. (Familia Radonjic)</td>
+                  <td class="p-3">Familiar Independiente</td>
+                  <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-surface-muted text-ink-muted border border-rule">Centro</span></td>
                   <td class="p-3">Muy Alta</td>
-                  <td class="p-3 text-slate-400 font-mono text-[11px]">En curso</td>
+                  <td class="p-3"><a href="/guias/quien-es-el-dueno-de-el-economista" class="text-accent font-mono text-[11px] hover:underline">Ver Guía →</a></td>
                 </tr>
                 <tr>
                   <td class="p-3 font-bold text-slate-900 dark:text-white">Financial Times</td>
@@ -1497,7 +1508,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
           title: '3. Membresía Abierta vs. Conglomerados Tradicionales',
           bodyHtml: `<div class="my-4 overflow-x-auto border border-rule rounded-md">
             <table class="w-full text-left text-xs font-sans">
-              <thead class="bg-paper-alt font-mono text-[11px] uppercase tracking-wider text-ink-muted border-b border-rule">
+              <thead class="bg-surface-muted font-mono text-[11px] uppercase tracking-wider text-ink-muted border-b border-rule">
                 <tr>
                   <th class="p-3">Dimensión</th>
                   <th class="p-3">Independientes (elDiarioAR / Cenital)</th>
@@ -1527,6 +1538,199 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
         }
       ]
     }
+  },
+  {
+    slug: 'quien-es-el-dueno-de-la-izquierda-diario',
+    title: '¿Quién es el Dueño de La Izquierda Diario? PTS, Cooperativa Editora y Financiamiento',
+    subtitle: 'Estructura legal de Nuevas Noticias Coop. de Trab. Ltda., impulso político del PTS (FIT-U), Red Internacional de Diarios de la CRP-CI y modelo sin pauta oficial.',
+    kicker: 'Investigación de Propiedad • Prensa Partidaria',
+    category: 'propiedad',
+    categoryLabel: 'Propiedad & Grupos',
+    publishedAt: '3 de Diciembre, 2026',
+    updatedAt: '3 de Diciembre, 2026',
+    isoPublishedAt: '2026-12-03T00:00:00Z',
+    isoUpdatedAt: '2026-12-03T00:00:00Z',
+    readTimeMinutes: 8,
+    author: 'Equipo de Datos de Politicheck',
+    outletName: 'La Izquierda Diario',
+    faqTitle: 'Preguntas Frecuentes sobre La Izquierda Diario',
+    excerpt: 'Quién es el dueño legal y político de La Izquierda Diario: Nuevas Noticias Coop. de Trab. Ltda., el rol del PTS, su red internacional en 7 idiomas y su financiamiento sin pauta oficial.',
+    status: 'publicado',
+    sources: [
+      'La Izquierda Diario — Quiénes somos, Red Internacional y Términos Legales (Nuevas Noticias Coop. de Trab. Ltda.)',
+      'Padrón INAES / Registro de Entidades de la Economía Social (Matrícula 53822, CUIT 30-71465477-9)',
+      'Media Bias/Fact Check (MBFC) — Referencia comparada de la edición hermana estadounidense Left Voice',
+      'Chequeado (Febrero 2026) — Relevamiento de pauta oficial bonaerense 2025'
+    ],
+    metaTitle: '¿Quién es el Dueño de La Izquierda Diario? PTS, Cooperativa y Financiamiento',
+    metaDescription: 'La Izquierda Diario es editado en Argentina por Nuevas Noticias Coop. de Trab. Ltda. e impulsado políticamente por el PTS (FIT-U). Conocé su financiamiento, red internacional y sesgo.',
+    canonicalUrl: 'https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-la-izquierda-diario',
+    targetSnippet: 'La Izquierda Diario es editado legalmente en Argentina por Nuevas Noticias Coop. de Trab. Ltda. (CUIT 30-71465477-9, Matrícula INAES 53822) e impulsado políticamente por el Partido de los Trabajadores Socialistas (PTS), dentro de la Red Internacional de Diarios de la CRP-CI. Dirigido por Fernando Rosso, opera sin paywall y sin pauta oficial.',
+    faq: [
+      {
+        question: '¿Quién es el dueño legal y político de La Izquierda Diario?',
+        answer: 'Legalmente la edición argentina es publicada por Nuevas Noticias Cooperativa de Trabajo Limitada (CUIT 30-71465477-9, Matrícula INAES 53822). Políticamente es impulsado de forma explícita por el Partido de los Trabajadores Socialistas (PTS), integrante del Frente de Izquierda y de Trabajadores - Unidad (FIT-U), bajo la dirección de Fernando Rosso.'
+      },
+      {
+        question: '¿Cómo se financia La Izquierda Diario y recibe pauta oficial?',
+        answer: 'Sostiene una política editorial explícita de no recibir pauta oficial estatal ni aportes de grandes grupos empresarios. Opera con acceso abierto sin muro de pago y se financia mediante aportes militantes y partidarios del PTS (incluyendo contribuciones de dietas de sus legisladores), suscripciones voluntarias de Comunidad La Izquierda Diario, campañas financieras y ediciones del IPS.'
+      },
+      {
+        question: '¿Qué es la Red Internacional de Diarios y en cuántos idiomas publica?',
+        answer: 'Es una red global de portales hermanos impulsada por la Corriente Revolución Permanente - Cuarta Internacional (CRP-CI) con presencia en más de 10 países y 7 idiomas, incluyendo Left Voice (Estados Unidos), Révolution Permanente (Francia), Esquerda Diário (Brasil), Klasse Gegen Klasse (Alemania) y La Voce delle Lotte (Italia).'
+      },
+      {
+        question: '¿Tiene La Izquierda Diario evaluación en Media Bias/Fact Check o MOM Argentina?',
+        answer: 'No integra la muestra principal de grandes conglomerados de MOM Argentina ni cuenta con ficha propia en Media Bias/Fact Check. Su portal hermano en Estados Unidos (Left Voice) sí figura en MBFC como Left / Factual Reporting: Mixed, distinción que Politicheck consigna sin equiparar automáticamente ambas ediciones.'
+      }
+    ],
+    content: {
+      leadHtml: `<p><strong>La Izquierda Diario</strong> es un portal nativo digital fundado el <strong>16 de septiembre de 2014</strong> en la Argentina. Su titular legal en el país es <strong>Nuevas Noticias Cooperativa de Trabajo Limitada</strong> (CUIT 30-71465477-9, Matrícula INAES 53822), mientras que su impulso político e ideológico corresponde explícitamente al <strong>Partido de los Trabajadores Socialistas (PTS)</strong>, integrante del Frente de Izquierda y de Trabajadores - Unidad (FIT-U).</p>`,
+      sections: [
+        {
+          id: 'estructura-legal-y-conduccion',
+          title: '1. Estructura Legal, Cooperativa y Pertenencia Partidaria',
+          bodyHtml: `<p>A diferencia de los conglomerados comerciales o de las cooperativas periodísticas sin adscripción política, <em>La Izquierda Diario</em> declara abiertamente su doble arquitectura institucional:</p>
+          <ul class="list-disc pl-5 space-y-2 my-3 text-sm text-ink-muted">
+            <li><strong>Razón social editora:</strong> <em>Nuevas Noticias Coop. de Trab. Ltda.</em> (domicilio declarado en Coronel Martín Thompson 507, CABA; Matrícula INAES 53822).</li>
+            <li><strong>Impulso político:</strong> Órgano de prensa diario impulsado por el <strong>PTS</strong> en la Argentina, dentro de la <strong>Red Internacional de Diarios</strong> de la <strong>Corriente Revolución Permanente - Cuarta Internacional (CRP-CI)</strong>.</li>
+            <li><strong>Dirección y ecosistema:</strong> Dirigido en Argentina por el periodista <strong>Fernando Rosso</strong>. Articula redacciones provinciales, el canal de streaming y YouTube <strong>LID+</strong> (consolidado desde su 10.° aniversario en 2024), el ciclo radial <em>El Círculo Rojo</em>, la revista teórica <em>Ideas de Izquierda</em> y la editorial <em>Ediciones IPS</em>.</li>
+          </ul>`
+        },
+        {
+          id: 'red-internacional-y-alcance',
+          title: '2. La Red Internacional de Diarios (2014–2026)',
+          bodyHtml: `<p>Tras su lanzamiento en septiembre de 2014, el formato fue replicado por organizaciones hermanas de la CRP-CI en más de una decena de países y <strong>7 idiomas</strong> (español, inglés, portugués, francés, alemán, italiano y catalán), conformando una red coordinada con ediciones autónomas locales:</p>
+          <div class="my-4 overflow-x-auto border border-rule rounded-md">
+            <table class="w-full text-left text-xs font-sans">
+              <thead class="bg-surface-muted font-mono text-[11px] uppercase tracking-wider text-ink-muted border-b border-rule">
+                <tr>
+                  <th class="p-3">Edición</th>
+                  <th class="p-3">País / Idioma</th>
+                  <th class="p-3">Organización impulsora</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-rule text-ink-muted">
+                <tr>
+                  <td class="p-3 font-semibold text-ink">La Izquierda Diario</td>
+                  <td class="p-3">Argentina (y ediciones Latam / España)</td>
+                  <td class="p-3">PTS (FIT-U) / organizaciones hermanas</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-ink">Left Voice</td>
+                  <td class="p-3">Estados Unidos (Inglés)</td>
+                  <td class="p-3">Left Voice / CRP-CI</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-ink">Révolution Permanente</td>
+                  <td class="p-3">Francia (Francés)</td>
+                  <td class="p-3">Révolution Permanente</td>
+                </tr>
+                <tr>
+                  <td class="p-3 font-semibold text-ink">Esquerda Diário</td>
+                  <td class="p-3">Brasil (Portugués)</td>
+                  <td class="p-3">MRT (Movimento Revolucionário de Trabalhadores)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>`
+        },
+        {
+          id: 'financiamiento-sin-pauta',
+          title: '3. Modelo de Financiamiento: Aportes Militantes y Política de Pauta Cero',
+          bodyHtml: `<p>Todo el contenido del portal es de <strong>acceso abierto y sin muro de pago</strong>. Su política institucional rechaza de forma explícita tanto la pauta publicitaria oficial como el financiamiento de grupos empresarios, lo que se corresponde con su ausencia en los relevamientos públicos de pauta nacional y en el ranking bonaerense 2025 relevado por <strong>Chequeado</strong> (febrero de 2026).</p>
+          <p>El sostenimiento operativo descansa en cuatro pilares: aportes militantes y partidarios del PTS (incluyendo el excedente de dietas de sus legisladores que equiparan su ingreso al salario docente/trabajador), suscripciones voluntarias de la <strong>Comunidad La Izquierda Diario</strong>, campañas financieras periódicas y ventas del ecosistema editorial <em>Ediciones IPS</em>.</p>`
+        },
+        {
+          id: 'perfil-editorial-politicheck',
+          title: '4. Perfil Editorial y Posicionamiento en Politicheck',
+          bodyHtml: `<p>En Politicheck figura en <strong>Oposición / Izquierda</strong>, con financiamiento <strong>Sindical / Partidario</strong> y <strong>Factualidad Alta</strong> en sus crónicas documentadas sobre conflictividad laboral, paritarias y sesiones legislativas, aunque con un encuadre abiertamente militante de raíz marxista-trotskista crítico del FMI, las reformas de libre mercado y tanto de gobiernos de derecha como del peronismo.</p>
+          <p>Si bien la edición argentina no posee ficha directa en <em>Media Bias/Fact Check</em> (a diferencia de su edición hermana estadounidense <em>Left Voice</em>, calificada allí como <em>Left / Mixed</em>), su transparencia declarada respecto de su filiación partidaria permite al lector identificar sin ambigüedades su punto de vista. Podés compararlo con el extremo opuesto del arco digital en nuestra guía sobre <a href="/guias/quien-es-el-dueno-de-la-derecha-diario" class="text-accent hover:underline font-medium">La Derecha Diario</a> o en el <a href="/guias/mapa-de-medios-argentina" class="text-accent hover:underline font-medium">Mapa de Medios en Argentina</a>.</p>`
+        }
+      ]
+    }
+  },
+  {
+    slug: 'quien-es-el-dueno-de-el-economista',
+    title: '¿Quién es el Dueño de El Economista? Esecom S.A., Familia Radonjic y 75 Años de Historia',
+    subtitle: 'Propiedad 100% familiar e independiente fuera de los grandes conglomerados, la fundación en 1951 por Milan Stojadinović, la transición directiva de 2026 y su modelo B2B.',
+    kicker: 'Investigación de Propiedad • Prensa Económica',
+    category: 'propiedad',
+    categoryLabel: 'Propiedad & Grupos',
+    publishedAt: '3 de Diciembre, 2026',
+    updatedAt: '3 de Diciembre, 2026',
+    isoPublishedAt: '2026-12-03T00:00:00Z',
+    isoUpdatedAt: '2026-12-03T00:00:00Z',
+    readTimeMinutes: 8,
+    author: 'Equipo de Datos de Politicheck',
+    outletName: 'El Economista',
+    faqTitle: 'Preguntas Frecuentes sobre El Economista (Argentina)',
+    excerpt: 'Quién es el dueño del diario El Economista de Argentina (eleconomista.com.ar): Esecom S.A., la familia Radonjic, sus 75 años de historia y su diferencia con los homónimos de España y México.',
+    status: 'publicado',
+    sources: [
+      'El Economista — Institucional, Quiénes somos y legales de Esecom S.A. (RNPI 66640933)',
+      'Boletín Oficial de la República Argentina — Registros societarios de Esecom S.A. (CUIT 30-70774909-8)',
+      'ADEPA y cobertura periodística (Febrero 2026) — Trayectoria y fallecimiento de Juan "Boni" Radonjic',
+      'Media Ownership Monitor (MOM / RSF) y Chequeado (Febrero 2026) — Contexto de concentración y pauta provincial'
+    ],
+    metaTitle: '¿Quién es el Dueño de El Economista (Argentina)? Esecom S.A. y Familia Radonjic',
+    metaDescription: 'El Economista (eleconomista.com.ar) pertenece al 100% a la familia Radonjic a través de Esecom S.A. Historia desde 1951, dirección de Alejandro Radonjic y modelo de negocio.',
+    canonicalUrl: 'https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-el-economista',
+    targetSnippet: 'El Economista de Argentina (eleconomista.com.ar) es propiedad de Esecom S.A. (CUIT 30-70774909-8), una empresa periodística familiar independiente controlada al 100% por la familia Radonjic y socia de ADEPA. Fundado el 30 de junio de 1951 por Milan Stojadinović, es dirigido actualmente por Alejandro Radonjic.',
+    faq: [
+      {
+        question: '¿Quién es el dueño actual del diario El Economista de Argentina?',
+        answer: 'Pertenece al 100% a la familia Radonjic a través de la firma editora Esecom S.A. (CUIT 30-70774909-8, domicilio en Paraguay 776, CABA). Es una empresa periodística familiar independiente sin vínculos accionarios con conglomerados extraperiodísticos.'
+      },
+      {
+        question: '¿Tiene relación El Economista de Argentina con El Economista de España o México?',
+        answer: 'No. El Economista de Argentina (eleconomista.com.ar, editado por Esecom S.A.) es una publicación completamente independiente y sin ningún vínculo societario con los diarios homónimos de España (eleconomista.es) ni de México (eleconomista.com.mx).'
+      },
+      {
+        question: '¿Quién fundó El Economista en 1951 y cómo fue la sucesión directiva en 2026?',
+        answer: 'Fue fundado el 30 de junio de 1951 en Buenos Aires por el economista y ex primer ministro yugoslavo Milan Stojadinović. Lo sucedieron su yerno Dusan Radonjic (1961) y luego Juan "Boni" Radonjic (director desde 1987 y editor desde 2001). Tras el fallecimiento de Juan Radonjic el 12 de febrero de 2026, su hijo Alejandro Radonjic ejerce como Director Periodístico y Responsable.'
+      },
+      {
+        question: '¿Cómo se financia El Economista frente a los grandes conglomerados económicos?',
+        answer: 'Opera con una estructura ágil sostenida por suscripciones digitales (El Economista Digital, con acceso a archivo histórico), publicidad y branded content B2B enfocado en finanzas, agro y energía, newsletters especializados y acuerdos de distribución como Google News Showcase.'
+      },
+      {
+        question: '¿Cuál es la línea editorial y la calidad factual de El Economista en Politicheck?',
+        answer: 'Politicheck lo clasifica en Centro-Datos (ideología Centro) con Factualidad Muy Alta, destacándose por su tono técnico, seguimiento riguroso de indicadores de INDEC y BCRA y publicación plural de economistas y consultores.'
+      }
+    ],
+    content: {
+      leadHtml: `<p><strong>El Economista</strong> (<code>eleconomista.com.ar</code>) es editado y propiedad de <strong>Esecom S.A.</strong> (CUIT 30-70774909-8, RNPI Nº 66640933), una empresa periodística independiente controlada al <strong>100% por la familia Radonjic</strong>. En un segmento económico dominado por holdings multisectoriales —como <a href="/guias/quien-es-el-dueno-de-ambito-financiero" class="text-accent hover:underline font-medium">Ámbito Financiero</a> (Grupo Indalo), <a href="/guias/quien-es-el-dueno-de-grupo-america-el-cronista" class="text-accent hover:underline font-medium">El Cronista</a> (Grupo América) o <a href="/guias/quien-es-el-dueno-de-cronica-grupo-olmos" class="text-accent hover:underline font-medium">BAE Negocios</a> (Grupo Olmos)—, constituye una excepción de propiedad exclusivamente periodística y familiar.</p>`,
+      sections: [
+        {
+          id: 'origen-1951-y-familia-radonjic',
+          title: '1. 75 Años de Historia: De Milan Stojadinović a la Tercera Generación Radonjic',
+          bodyHtml: `<p>La trayectoria del medio atraviesa cuatro generaciones de conducción familiar sin cambios de control accionario:</p>
+          <ul class="list-disc pl-5 space-y-2 my-3 text-sm text-ink-muted">
+            <li><strong>30 de junio de 1951 — Fundación:</strong> Creado en Buenos Aires como semanario técnico por <strong>Milan Stojadinović</strong>, economista que había sido Ministro de Finanzas, Canciller y Primer Ministro del Reino de Yugoslavia.</li>
+            <li><strong>1961 — Continuidad con Dusan Radonjic:</strong> Al fallecer Stojadinović, su yerno Dusan Radonjic asumió la conducción y consolidó su prestigio entre analistas y empresarios.</li>
+            <li><strong>1987 / 2001 — Etapa de Juan "Boni" Radonjic:</strong> Economista, exdiputado nacional (UCR, 1983–1985) y exsecretario de Información Pública de Raúl Alfonsín, asumió la dirección en 1987 y la edición general en 2001. Bajo su liderazgo, en <strong>marzo de 2016</strong> el semanario dio el salto a <strong>diario de lunes a viernes</strong> y aceleró su transformación digital.</li>
+            <li><strong>Febrero–Junio de 2026 — Transición y 75.° aniversario:</strong> Tras el fallecimiento de Juan "Boni" Radonjic el <strong>12 de febrero de 2026</strong> a los 71 años (destacado institucionalmente por <strong>ADEPA</strong>, entidad de la cual el diario es socio), su hijo <strong>Alejandro Radonjic</strong> ejerce como Director Periodístico y Director Responsable en el año del 75.° aniversario de la publicación.</li>
+          </ul>`
+        },
+        {
+          id: 'modelo-negocio-b2b-y-suscripciones',
+          title: '2. Modelo de Negocio Multiplataforma y Posición frente a la Pauta',
+          bodyHtml: `<p>Al carecer de negocios paralelos en obra pública, salud o telecomunicaciones, la sustentabilidad de <em>Esecom S.A.</em> descansa en una estructura editorial enfocada y diversificación comercial B2B:</p>
+          <ul class="list-disc pl-5 space-y-2 my-3 text-sm text-ink-muted">
+            <li><strong>El Economista Digital:</strong> Planes de suscripción mensual y anual con acceso a la edición diaria digital y al archivo histórico del periódico, orientados a economistas, ejecutivos, PyMEs y decisores públicos.</li>
+            <li><strong>Publicidad B2B y Branded Content:</strong> Suplementos sectoriales, formatos digitales de alto impacto y contenidos patrocinados en banca, mercados de capitales, agroindustria, energía y tecnología.</li>
+            <li><strong>Distribución digital y pauta:</strong> Participa en <strong>Google News Showcase</strong> y newsletters especializados. No figura entre los grandes conglomerados receptores en el relevamiento de <strong>Chequeado</strong> (febrero de 2026) sobre la pauta bonaerense 2025.</li>
+          </ul>`
+        },
+        {
+          id: 'desambiguacion-y-encuadre-politicheck',
+          title: '3. Desambiguación Internacional y Perfil Editorial en Politicheck',
+          bodyHtml: `<p>Por rigor documental, conviene aclarar que <em>El Economista</em> de Argentina (<code>eleconomista.com.ar</code>) <strong>no guarda vínculo accionario ni editorial</strong> con <em>elEconomista.es</em> (España) ni con <em>El Economista</em> de México, con los cuales comparte únicamente el nombre histórico.</p>
+          <p>En el observatorio de Politicheck, <em>El Economista</em> se ubica en <strong>Centro-Datos</strong> (ideología <em>Centro</em>) con <strong>Factualidad Muy Alta</strong>. Su agenda combina el seguimiento técnico de estadísticas del INDEC, balances del BCRA, comercio exterior y acuerdos con organismos internacionales con columnas de economistas y politólogos de diversas corrientes. Podés contrastar su estructura con los demás diarios económicos del país en el <a href="/guias/mapa-de-medios-argentina" class="text-accent hover:underline font-medium">Mapa de Medios en Argentina</a>.</p>`
+        }
+      ]
+    }
   }
 ];
 
@@ -1551,6 +1755,8 @@ export const OUTLET_GUIDE_MATCHERS: OutletGuideMatcher[] = [
   { match: ['cronica', 'crónica', 'bae negocios'], slug: 'quien-es-el-dueno-de-cronica-grupo-olmos', label: 'Quién es el dueño de Crónica y BAE Negocios (Grupo Olmos)' },
   { match: ['derecha diario'], slug: 'quien-es-el-dueno-de-la-derecha-diario', label: 'Quién es el dueño de La Derecha Diario' },
   { match: ['eldiarioar', 'cenital'], slug: 'quien-financia-eldiarioar-y-cenital', label: 'Quién financia a elDiarioAR y Cenital' },
+  { match: ['izquierda diario'], slug: 'quien-es-el-dueno-de-la-izquierda-diario', label: 'Quién es el dueño de La Izquierda Diario (PTS)' },
+  { match: ['el economista', 'eleconomista'], slug: 'quien-es-el-dueno-de-el-economista', label: 'Quién es el dueño de El Economista (Familia Radonjic)' },
 ];
 
 export function matchGuidesForOutlets(outletNames: string[]): OutletGuideMatcher[] {

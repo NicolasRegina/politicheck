@@ -10,6 +10,11 @@ const WAVE2_SLUGS = [
   'quien-financia-eldiarioar-y-cenital',
 ] as const;
 
+const WAVE3_SLUGS = [
+  'quien-es-el-dueno-de-la-izquierda-diario',
+  'quien-es-el-dueno-de-el-economista',
+] as const;
+
 test('Ticket 001: las 3 nuevas guías de Ola 2 están publicadas con FAQ, fuentes y aparecen en el sitemap', () => {
   for (const slug of WAVE2_SLUGS) {
     const guide = GUIAS_ARTICLES.find((g) => g.slug === slug);
@@ -56,4 +61,51 @@ test('Ticket 001: matchGuidesForOutlets mapea los nuevos medios sin colisionar I
 
   const wave2Matches = matchGuidesForOutlets(['BAE Negocios', 'La Derecha Diario', 'Cenital']).map((g) => g.slug);
   assert.deepEqual(wave2Matches, [...WAVE2_SLUGS]);
+});
+
+test('Fase 2: las 2 guías de Ola 3 están publicadas, enlazadas en Pillar Page y cubren el 100% de los 15 medios nacionales', () => {
+  assert.equal(GUIAS_ARTICLES.length, 13, `Esperaba 13 guías totales, hay ${GUIAS_ARTICLES.length}`);
+
+  const pillar = GUIAS_ARTICLES.find((g) => g.slug === 'mapa-de-medios-argentina');
+  assert.ok(pillar);
+  const pillarHtml = pillar.content.sections.map((s) => s.bodyHtml).join('\n');
+
+  for (const slug of WAVE3_SLUGS) {
+    const guide = GUIAS_ARTICLES.find((g) => g.slug === slug);
+    assert.ok(guide, `Falta la guía ${slug}`);
+    assert.equal(guide.status, 'publicado');
+    assert.ok(guide.faq.length >= 4, `${slug} debe tener al menos 4 FAQs`);
+    assert.ok(guide.sources.length >= 3, `${slug} debe citar al menos 3 fuentes`);
+    assert.ok(guide.content.sections.length >= 3, `${slug} debe tener al menos 3 secciones`);
+    assert.equal(guide.canonicalUrl, `https://www.politicheck.com.ar/guias/${slug}`);
+    assert.match(pillarHtml, new RegExp(`/guias/${slug}`), `Pillar Page debe enlazar a /guias/${slug}`);
+  }
+
+  assert.match(OUTLETS_REGISTRY.izquierdadiario.ownership.group, /Nuevas Noticias/i);
+  assert.match(OUTLETS_REGISTRY.eleconomista.ownership.group, /Esecom S\.A\./i);
+
+  const xml = buildSitemapXml({
+    baseUrl: 'https://www.politicheck.com.ar',
+    today: '2026-12-03',
+    specials: [],
+    guides: GUIAS_ARTICLES,
+    politicians: [],
+    promises: [],
+    stories: [],
+  });
+
+  for (const slug of WAVE3_SLUGS) {
+    assert.match(xml, new RegExp(`/guias/${slug}</loc>`));
+  }
+
+  const nationalOutlets = Object.values(OUTLETS_REGISTRY).filter((o) => o.category === 'nacional');
+  assert.equal(nationalOutlets.length, 15);
+  for (const outlet of nationalOutlets) {
+    const matched = matchGuidesForOutlets([outlet.name]);
+    assert.equal(
+      matched.length,
+      1,
+      `El medio nacional "${outlet.name}" debe mapear exactamente 1 guía (obtuvo ${matched.length})`
+    );
+  }
 });

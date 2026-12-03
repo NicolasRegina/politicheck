@@ -374,12 +374,18 @@
 
 ---
 
-### 🔜 Roadmap Próximo (Fase 2)
-- [ ] **Guías SEO Fase 2 (100% de los 15 medios nacionales):**
-  - Publicar investigaciones monográficas de **La Izquierda Diario** y **El Economista**.
-- [ ] **Promesómetro 2027 Fase 2 (Presidenciables & Re-auditoría Cierre 2026):**
-  - Profundizar compromisos verificables de las principales figuras ejecutivas y potenciales postulantes presidenciales (Javier Milei, Axel Kicillof, Luis Caputo, Federico Sturzenegger, Maximiliano Pullaro, Martín Llaryora, Jorge Macri).
-  - Re-auditar y actualizar el estado y notas documentales de las 20 promesas originales (`prom-1` a `prom-20`) con datos de cierre 2026 (INDEC / Boletín Oficial).
+### ✅ Tarea 23: Expansión Cluster SEO `/guias` (100% Nacionales) & Promesómetro 2027 (Fase 2) — [COMPLETADA]
+- [x] **2 nuevas Guías SEO en `/guias` (total 13 guías publicadas — 100% de los 15 medios nacionales):**
+  - `/guias/quien-es-el-dueno-de-la-izquierda-diario` (*La Izquierda Diario* — *Nuevas Noticias Coop. de Trab. Ltda.* / PTS / Red Internacional CRP-CI).
+  - `/guias/quien-es-el-dueno-de-el-economista` (*El Economista* — *Esecom S.A.* / Familia Radonjic, 75 años y sucesión 2026).
+  - Enlazado bidireccional en Pillar Page (`/guias/mapa-de-medios-argentina`), `OUTLET_GUIDE_MATCHERS` (15/15 medios nacionales mapeados exactamente 1:1 sin colisiones) y propiedad actualizada en `src/utils/outlets.ts`.
+- [x] **Promesómetro 2027 ampliado a 40 promesas (+10 nuevas de presidenciables y ejecutivos) + Re-auditoría Cierre 2026:**
+  - Incorporadas 10 nuevas promesas verificadas con fuentes primarias para **Javier Milei** (2), **Axel Kicillof** (2), **Luis Caputo**, **Federico Sturzenegger**, **Maximiliano Pullaro**, **Martín Llaryora** y **Jorge Macri** (2).
+  - Re-auditadas `prom-1` a `prom-20` al cierre de 2026: 3 cambios de estado a `cumplida` (`prom-8`, `prom-18`, `prom-20`), actualización de cargos vigentes post-elecciones 2025 (**Bullrich**, **Schiaretti**, **Larreta**, **Santoro**) y actualización documental de pruebas/notas.
+
+---
+
+### 🔜 Roadmap Próximo
 - [ ] **Cierre post-CERA Especial España 29-N (después del 4 de diciembre de 2026):**
   - Actualizar resultados definitivos tras el escrutinio exterior CERA y archivar el especial desde `/admin` cuando corresponda.
 
