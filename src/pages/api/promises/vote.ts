@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { votePromise } from '../../../services/promises';
+import { isValidPromiseVotePayload } from '../../../utils/promiseVote';
 
 export const prerender = false;
 
@@ -23,13 +24,7 @@ export const POST: APIRoute = async ({ request }) => {
     const { promiseId, voteType } = body;
 
     // Strict sanitization & validation
-    if (
-      !promiseId ||
-      typeof promiseId !== 'string' ||
-      promiseId.length > 32 ||
-      !/^[a-zA-Z0-9_-]+$/.test(promiseId) ||
-      !['fulfilled', 'inProgress', 'broken'].includes(voteType)
-    ) {
+    if (!isValidPromiseVotePayload(promiseId, voteType)) {
       return new Response(
         JSON.stringify({
           success: false,

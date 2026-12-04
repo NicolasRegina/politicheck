@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { POLITICIANS_LIST } from '../src/data/politicians';
+import { isValidPromiseVotePayload } from '../src/utils/promiseVote';
 
 interface PromiseRecord {
   id: string;
@@ -95,6 +96,11 @@ test('Promesómetro 2027: promises.json tiene 40 promesas válidas, preserva pro
     }
     assert.ok(p.officialProof.trim().length > 5, `Falta officialProof en ${p.id}`);
     assert.match(p.sourceUrl, /^https?:\/\//, `sourceUrl inválido en ${p.id}`);
+    assert.equal(
+      isValidPromiseVotePayload(p.id, 'fulfilled'),
+      true,
+      `El ID "${p.id}" (${p.id.length} chars) no pasa la validación de /api/promises/vote`
+    );
   }
 
   for (let i = 1; i <= 20; i++) {
@@ -115,4 +121,13 @@ test('Promesómetro 2027: promises.json tiene 40 promesas válidas, preserva pro
   assert.match(byId.get('prom-11')?.role ?? '', /Diputado de la Nación/i);
   assert.match(byId.get('prom-15')?.role ?? '', /Legislador de la Ciudad/i);
   assert.match(byId.get('prom-16')?.role ?? '', /Legislador de la Ciudad/i);
+});
+
+test('isValidPromiseVotePayload rechaza IDs inválidos o excesivamente largos y voteTypes desconocidos', () => {
+  assert.equal(isValidPromiseVotePayload('massa-inflacion-3-por-ciento-abril-2023', 'broken'), true);
+  assert.equal(isValidPromiseVotePayload('kicillof-rigi-bonaerense-inversiones-estrategicas', 'fulfilled'), true);
+  assert.equal(isValidPromiseVotePayload('', 'fulfilled'), false);
+  assert.equal(isValidPromiseVotePayload('a'.repeat(101), 'fulfilled'), false);
+  assert.equal(isValidPromiseVotePayload('prom-1; DROP TABLE', 'fulfilled'), false);
+  assert.equal(isValidPromiseVotePayload('prom-1', 'invalid'), false);
 });
