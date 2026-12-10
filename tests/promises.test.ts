@@ -53,18 +53,27 @@ const WAVE3_IDS = [
   'jorge-macri-alivio-ingresos-brutos-caba',
 ];
 
-test('Promesómetro 2027: promises.json tiene 40 promesas válidas, preserva prom-1..prom-20 y cumple esquema', () => {
+const MILEI_DEC2026_IDS = [
+  'milei-reduccion-ministerios-planta-estado',
+  'milei-reforma-modernizacion-laboral',
+  'milei-baja-edad-imputabilidad-penal-juvenil',
+  'milei-fin-obra-publica-esquema-concesiones',
+  'milei-ficha-limpia-congreso-nacional',
+  'milei-eliminacion-definitiva-paso',
+];
+
+test('Promesómetro 2027: promises.json tiene 46 promesas válidas, preserva prom-1..prom-20 y cumple esquema', () => {
   const promises: PromiseRecord[] = JSON.parse(
     fs.readFileSync('src/data/promises.json', 'utf8')
   );
 
-  assert.equal(promises.length, 40, `Esperaba 40 promesas, hay ${promises.length}`);
+  assert.equal(promises.length, 46, `Esperaba 46 promesas, hay ${promises.length}`);
 
   const ids = new Set<string>();
   const byId = new Map<string, PromiseRecord>();
   const politicianNames = new Set(POLITICIANS_LIST.map((p) => p.name));
   const wave2Set = new Set(WAVE2_IDS);
-  const wave3Set = new Set(WAVE3_IDS);
+  const wave3Set = new Set([...WAVE3_IDS, ...MILEI_DEC2026_IDS]);
 
   for (const p of promises) {
     assert.ok(p.id && !ids.has(p.id), `ID inválido o duplicado: ${p.id}`);
@@ -107,12 +116,15 @@ test('Promesómetro 2027: promises.json tiene 40 promesas válidas, preserva pro
     assert.ok(ids.has(`prom-${i}`), `Se perdió la promesa previa prom-${i}`);
   }
 
-  for (const id of [...WAVE2_IDS, ...WAVE3_IDS]) {
+  for (const id of [...WAVE2_IDS, ...WAVE3_IDS, ...MILEI_DEC2026_IDS]) {
     assert.ok(ids.has(id), `Falta promesa esperada: ${id}`);
   }
 
-  // Re-auditoría Cierre 2026: cambios de estado, cargos y preservación de votos previos
+  // Re-auditoría Cierre 2026 (incluye Ley 27.833 BCRA del 09/12/2026)
   assert.deepEqual(byId.get('prom-2')?.votes, { fulfilled: 0, inProgress: 1, broken: 0 });
+  assert.equal(byId.get('prom-2')?.status, 'en_pausa');
+  assert.match(byId.get('prom-2')?.officialProof ?? '', /27\.833/);
+  assert.match(byId.get('prom-2')?.officialProof ?? '', /1446\/2026/);
   assert.equal(byId.get('prom-8')?.status, 'cumplida');
   assert.equal(byId.get('prom-18')?.status, 'cumplida');
   assert.equal(byId.get('prom-20')?.status, 'cumplida');
