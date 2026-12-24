@@ -385,6 +385,17 @@
 
 ---
 
+### ✅ Tarea 24: Nueva Vertical Editorial — Mapa de Streamings Políticos en Argentina (+9 Guías SEO en `/guias`) — [COMPLETADA]
+- [x] **Investigación verificada con fuentes primarias (`.scratch/streamings-ownership/`):**
+  - 9 dosieres (`00..08`) con estándar probatorio de 3 niveles (*Documentado*, *Reportado por prensa* con descargos y *Sin registro público verificable*), cruzando BORA, GCBA, ENACOM, SIBOM PBA, ARCA, *Chequeado*, *MOM/RSF* y prensa nacional.
+- [x] **9 nuevas Guías SEO/GEO en `src/data/guias_streamings.ts` (total 22 guías publicadas):**
+  - Pilar `/guias/mapa-de-streamings-politicos-argentina` (foto hero moderna `CC0` de OLGA En Vivo en `1200x675`, tabla maestra de 10 señales y cápsulas de **Cenital+** y **Futurock**).
+  - 8 monografías individuales con logos oficiales locales (`public/images/streamings/*.jpg`): **Carajo**, **Neura Media**, **Gelatina**, **Carnaval Stream**, **Blender**, **Olga**, **Luzu TV** y **El Destape**.
+- [x] **Plantillas `/guias` y `/guias/[slug]` + SEO/GEO (`public/llms.txt`):**
+  - Filtro **"Streamings políticos"**, doble tarjeta Hero pilar, logos oficiales en índice/pilar/monografías, interlinking bidireccional dinámico por `cluster` y `llms.txt` actualizado con las 22 guías.
+
+---
+
 ### 🔜 Roadmap Próximo
 - [ ] **Cierre post-CERA Especial España 29-N (después del 4 de diciembre de 2026):**
   - Actualizar resultados definitivos tras el escrutinio exterior CERA y archivar el especial desde `/admin` cuando corresponda.

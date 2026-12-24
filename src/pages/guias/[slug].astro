@@ -19,6 +19,39 @@ const { guia } = Astro.props;
 
 const pageUrl = `https://www.politicheck.com.ar/guias/${guia.slug}`;
 const viralShareText = `🗞️ "${guia.title}"\n\nRadiografía corporativa y auditoría de medios en Politicheck 👉`;
+const heroOgImage = guia.heroImageUrl;
+const resolvedSchemaImage = heroOgImage
+  ? (heroOgImage.startsWith('/') ? `https://www.politicheck.com.ar${heroOgImage}` : heroOgImage)
+  : 'https://www.politicheck.com.ar/images/social/twitter_banner.jpg';
+
+const isStreamingCluster = guia.cluster === 'streamings';
+const isStreamingPillar = guia.slug === 'mapa-de-streamings-politicos-argentina';
+const isMediosPillar = guia.slug === 'mapa-de-medios-argentina';
+const streamingMonographs = GUIAS_ARTICLES.filter(
+  (g) => g.cluster === 'streamings' && !g.isPillar && g.status === 'publicado'
+);
+
+const sourcesSummary = isStreamingCluster
+  ? 'Fuentes: BORA, ARCA, ENACOM, Chequeado'
+  : 'Fuentes: CNV, MOM, MBFC';
+
+const calloutHeading = isStreamingCluster
+  ? 'Contrastá los temas del día en tiempo real'
+  : 'Compará las noticias de hoy en tiempo real';
+const calloutBody = isStreamingCluster
+  ? 'Estos canales de streaming y multimedios nativos no integran la muestra de 31 redacciones monitoreadas por RSS en Politicheck ni cuentan con calificación externa en Media Bias/Fact Check (MBFC) o AllSides. Podés contrastar cómo cubren los temas del día los 31 medios auditados en nuestra Portada.'
+  : `En Politicheck podés auditar en este mismo instante cómo titula ${guia.outletName || 'este medio'} cada noticia relevante frente a más de 30 redacciones con una barra de espectro editorial tripartito en tiempo real.`;
+const calloutPrimaryHref = !isStreamingCluster && guia.outletName
+  ? `/?q=${encodeURIComponent(guia.outletName)}`
+  : '/';
+const calloutPrimaryLabel = !isStreamingCluster && guia.outletName
+  ? `Ver cobertura de ${guia.outletName} hoy`
+  : 'Ir a la Portada de Politicheck';
+const calloutSecondary = isStreamingCluster
+  ? (isStreamingPillar
+      ? { href: '/guias/mapa-de-medios-argentina', label: 'Explorar Mapa de 31 Medios' }
+      : { href: '/guias/mapa-de-streamings-politicos-argentina', label: 'Explorar Mapa de Streamings' })
+  : null;
 
 // Structured Data Schemas
 const articleSchema = {
@@ -27,7 +60,7 @@ const articleSchema = {
   "headline": guia.title,
   "description": guia.metaDescription,
   "inLanguage": "es-AR",
-  "image": guia.heroImageUrl || "https://www.politicheck.com.ar/images/icon-512.png",
+  "image": resolvedSchemaImage,
   "author": {
     "@type": "Organization",
     "name": guia.author,
@@ -65,7 +98,7 @@ const faqSchema = guia.faq.length > 0 ? {
   description={guia.metaDescription}
   canonicalUrl={pageUrl}
   ogType="article"
-  image={guia.heroImageUrl}
+  image={heroOgImage}
 >
   <!-- Structured Data JSON-LD Injections -->
   <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
@@ -76,10 +109,10 @@ const faqSchema = guia.faq.length > 0 ? {
   <article class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
     
     <!-- Top Breadcrumb & Navigation -->
-    <nav class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 text-xs font-mono">
+    <nav class="flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3 text-xs font-mono">
       <a 
         href="/guias" 
-        class="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-slate-950 dark:hover:text-white font-bold transition-colors"
+        class="inline-flex items-center gap-1.5 text-ink-secondary hover:text-ink font-semibold transition-colors"
       >
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -87,7 +120,7 @@ const faqSchema = guia.faq.length > 0 ? {
         <span>Volver a Cuadernos de Investigación</span>
       </a>
 
-      <div class="flex items-center gap-2 text-slate-400 dark:text-slate-500">
+      <div class="flex items-center gap-2 text-ink-muted">
         <span>{guia.kicker}</span>
         <span>•</span>
         <span>{guia.readTimeMinutes} min de lectura</span>
@@ -96,29 +129,40 @@ const faqSchema = guia.faq.length > 0 ? {
 
     <!-- Header & Article Volanta -->
     <header class="space-y-4">
-      <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-mono font-bold tracking-widest uppercase text-slate-800 dark:text-slate-200">
-        <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+      <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-surface-muted border border-rule text-[11px] font-mono font-semibold tracking-wider uppercase text-ink">
         <span>{guia.categoryLabel}</span>
       </div>
 
-      <h1 class="font-editorial text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 dark:text-white leading-[1.15] tracking-tight">
-        {guia.title}
-      </h1>
+      <div class="flex items-start gap-4">
+        {guia.logoUrl && (
+          <img 
+            src={guia.logoUrl} 
+            alt={`Logo oficial de ${guia.outletName || guia.title}`}
+            width="64"
+            height="64"
+            class="w-14 h-14 sm:w-16 sm:h-16 rounded-md border border-rule object-cover shrink-0 bg-surface mt-1"
+            loading="eager"
+          />
+        )}
+        <h1 class="font-editorial text-3xl sm:text-4xl md:text-5xl font-extrabold text-ink leading-[1.12] tracking-tight">
+          {guia.title}
+        </h1>
+      </div>
 
-      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed font-sans font-light">
+      <p class="text-base sm:text-lg text-ink-secondary leading-relaxed font-sans">
         {guia.subtitle}
       </p>
 
       <!-- Metadata Strip -->
-      <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-b border-slate-100 dark:border-slate-800/80 py-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+      <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-b border-rule py-3 text-xs font-mono text-ink-muted">
         <div class="flex items-center gap-2">
-          <span>Por: <strong class="text-slate-800 dark:text-slate-200">{guia.author}</strong></span>
+          <span>Por: <strong class="text-ink font-semibold">{guia.author}</strong></span>
           <span>•</span>
           <span>Publicado: {guia.publishedAt}</span>
         </div>
 
         <div class="flex items-center gap-1.5 text-[11px]">
-          <span>Fuentes: CNV, MOM, MBFC</span>
+          <span>{sourcesSummary}</span>
         </div>
       </div>
     </header>
@@ -174,16 +218,18 @@ const faqSchema = guia.faq.length > 0 ? {
     <!-- Hero Press Image with Authentic Caption -->
     {guia.heroImageUrl && (
       <figure class="space-y-2">
-        <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 max-h-[460px]">
+        <div class="overflow-hidden rounded-md border border-rule bg-surface-muted max-h-[460px]">
           <img 
             src={guia.heroImageUrl} 
             alt={guia.title}
+            width="1200"
+            height="675"
             class="w-full h-full object-cover object-center"
             loading="eager"
           />
         </div>
         {guia.imageCaption && (
-          <figcaption class="text-xs font-mono text-slate-500 dark:text-slate-400 pl-1">
+          <figcaption class="text-xs font-mono text-ink-muted pl-1">
             {guia.imageCaption}
           </figcaption>
         )}
@@ -192,7 +238,7 @@ const faqSchema = guia.faq.length > 0 ? {
 
     <!-- Lead Box (Google Featured Snippet Target) -->
     <div class="p-6 rounded-md bg-surface-muted border border-rule border-l-4 border-l-ink space-y-3">
-      <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-ink-muted">
+      <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted">
         Resumen Ejecutivo &amp; Respuesta Directa
       </div>
       <div set:html={guia.content.leadHtml} />
@@ -217,67 +263,120 @@ const faqSchema = guia.faq.length > 0 ? {
     )}
 
     <!-- Topic Cluster Bidirectional Interlinking Banner -->
-    {guia.slug !== 'mapa-de-medios-argentina' ? (
-      <div class="p-5 rounded-2xl border border-sky-200 dark:border-sky-900/60 bg-sky-50/50 dark:bg-sky-950/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-sans shadow-xs">
+    {isStreamingPillar ? (
+      <div class="border-y border-rule py-5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted">
+            Monografías de Streamings Políticos
+          </span>
+          <span class="text-[11px] font-mono text-ink-muted font-semibold">
+            {streamingMonographs.length} canales + 2 cápsulas
+          </span>
+        </div>
+        <p class="text-xs text-ink-secondary">
+          Explorá el expediente societario, socios, pauta pública verificada y vacíos documentales de cada canal:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1 font-sans text-xs">
+          {streamingMonographs.map((item) => (
+            <a href={`/guias/${item.slug}`} class="p-3 rounded-md border border-rule bg-surface hover:border-ink transition-colors flex items-center gap-2.5">
+              {item.logoUrl && (
+                <img src={item.logoUrl} alt={`Logo de ${item.outletName || item.title}`} width="32" height="32" class="w-8 h-8 rounded-md border border-rule object-cover shrink-0 bg-surface-muted" loading="lazy" />
+              )}
+              <div class="min-w-0">
+                <div class="font-bold text-ink truncate">{item.outletName || item.title} →</div>
+                {item.shortEntityLabel && (
+                  <div class="text-[11px] text-ink-muted truncate">{item.shortEntityLabel}</div>
+                )}
+              </div>
+            </a>
+          ))}
+        </div>
+        <div class="pt-2 flex flex-wrap gap-4 text-xs font-mono border-t border-rule">
+          <a href="/guias/quien-financia-eldiarioar-y-cenital" class="text-accent hover:underline">Ver guía de Cenital y elDiarioAR →</a>
+          <a href="/guias/mapa-de-medios-argentina" class="text-accent hover:underline">Ver Mapa de Medios Tradicionales (31 redacciones) →</a>
+        </div>
+      </div>
+    ) : isStreamingCluster ? (
+      <div class="p-5 rounded-md border border-rule bg-surface-muted flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-sans">
         <div class="space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-sky-500/20 text-sky-700 dark:text-sky-300 uppercase tracking-wider">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-surface border border-rule text-[10px] font-mono font-semibold text-ink-muted uppercase tracking-wider">
               Pilar Editorial
             </span>
-            <strong class="font-semibold text-slate-900 dark:text-white text-sm">Esta investigación forma parte del Mapa de Medios de Argentina</strong>
+            <strong class="font-semibold text-ink text-sm">Esta investigación forma parte del Mapa de Streamings Políticos en Argentina</strong>
           </div>
-          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p class="text-xs text-ink-secondary leading-relaxed">
+            Comparamos sociedades, socios, pauta pública verificada y vacíos documentales de los 10 principales canales del ecosistema digital argentino.
+          </p>
+        </div>
+        <a 
+          href="/guias/mapa-de-streamings-politicos-argentina" 
+          class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-ink hover:opacity-90 text-canvas font-mono text-xs font-semibold transition-opacity"
+        >
+          <span>Ver Mapa de Streamings →</span>
+        </a>
+      </div>
+    ) : !isMediosPillar ? (
+      <div class="p-5 rounded-md border border-rule bg-surface-muted flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-sans">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md bg-surface border border-rule text-[10px] font-mono font-semibold text-ink-muted uppercase tracking-wider">
+              Pilar Editorial
+            </span>
+            <strong class="font-semibold text-ink text-sm">Esta investigación forma parte del Mapa de Medios de Argentina</strong>
+          </div>
+          <p class="text-xs text-ink-secondary leading-relaxed">
             Analizamos la estructura accionaria, grupos económicos y auditoría de sesgo de las 31 redacciones monitoreadas en tiempo real.
           </p>
         </div>
         <a 
           href="/guias/mapa-de-medios-argentina" 
-          class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 dark:bg-white dark:hover:bg-slate-200 text-white dark:text-slate-950 font-mono text-xs font-bold transition shadow-xs"
+          class="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-ink hover:opacity-90 text-canvas font-mono text-xs font-semibold transition-opacity"
         >
           <span>Ver Mapa General →</span>
         </a>
       </div>
     ) : (
-      <div class="p-5 rounded-md border border-rule bg-surface-muted space-y-3">
+      <div class="border-y border-rule py-5 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted">
             Monografías Corporativas Detalladas
           </span>
-          <span class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
+          <span class="text-[11px] font-mono text-ink-muted font-semibold">
             Series Especiales
           </span>
         </div>
-        <p class="text-xs text-slate-600 dark:text-slate-400">
+        <p class="text-xs text-ink-secondary">
           Profundizá en la composición accionaria, historia empresarial y línea editorial de cada conglomerado:
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1 font-mono text-xs">
-          <a href="/guias/quien-es-el-dueno-de-clarin" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-sky-500 dark:hover:border-sky-500 transition group block">
-            <div class="font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">Grupo Clarín →</div>
-            <div class="text-[11px] text-slate-500 font-sans mt-0.5">Clarín, TN, Telecom, Radio Mitre</div>
+          <a href="/guias/quien-es-el-dueno-de-clarin" class="p-3.5 rounded-md border border-rule bg-surface hover:border-ink transition-colors group block">
+            <div class="font-semibold text-ink group-hover:text-accent">Grupo Clarín →</div>
+            <div class="text-[11px] text-ink-muted font-sans mt-0.5">Clarín, TN, Telecom, Radio Mitre</div>
           </a>
-          <a href="/guias/quien-es-el-dueno-de-la-nacion" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-sky-500 dark:hover:border-sky-500 transition group block">
-            <div class="font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">S.A. La Nación →</div>
-            <div class="text-[11px] text-slate-500 font-sans mt-0.5">La Nación, LN+, Familia Saguier</div>
+          <a href="/guias/quien-es-el-dueno-de-la-nacion" class="p-3.5 rounded-md border border-rule bg-surface hover:border-ink transition-colors group block">
+            <div class="font-semibold text-ink group-hover:text-accent">S.A. La Nación →</div>
+            <div class="text-[11px] text-ink-muted font-sans mt-0.5">La Nación, LN+, Familia Saguier</div>
           </a>
-          <a href="/guias/quien-es-el-dueno-de-infobae" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-sky-500 dark:hover:border-sky-500 transition group block">
-            <div class="font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">TXH / Infobae →</div>
-            <div class="text-[11px] text-slate-500 font-sans mt-0.5">Infobae Panregional, Daniel Hadad</div>
+          <a href="/guias/quien-es-el-dueno-de-infobae" class="p-3.5 rounded-md border border-rule bg-surface hover:border-ink transition-colors group block">
+            <div class="font-semibold text-ink group-hover:text-accent">TXH / Infobae →</div>
+            <div class="text-[11px] text-ink-muted font-sans mt-0.5">Infobae Panregional, Daniel Hadad</div>
           </a>
-          <a href="/guias/quien-es-el-dueno-de-ambito-financiero" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-sky-500 dark:hover:border-sky-500 transition group block">
-            <div class="font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">Grupo Indalo →</div>
-            <div class="text-[11px] text-slate-500 font-sans mt-0.5">Ámbito Financiero, C5N, Radio 10</div>
+          <a href="/guias/quien-es-el-dueno-de-ambito-financiero" class="p-3.5 rounded-md border border-rule bg-surface hover:border-ink transition-colors group block">
+            <div class="font-semibold text-ink group-hover:text-accent">Grupo Indalo →</div>
+            <div class="text-[11px] text-ink-muted font-sans mt-0.5">Ámbito Financiero, C5N, Radio 10</div>
           </a>
-          <a href="/guias/quien-es-el-dueno-de-grupo-america-el-cronista" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-sky-500 dark:hover:border-sky-500 transition group block">
-            <div class="font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">Grupo América →</div>
-            <div class="text-[11px] text-slate-500 font-sans mt-0.5">El Cronista, América TV, A24, Vila-Manzano</div>
+          <a href="/guias/quien-es-el-dueno-de-grupo-america-el-cronista" class="p-3.5 rounded-md border border-rule bg-surface hover:border-ink transition-colors group block">
+            <div class="font-semibold text-ink group-hover:text-accent">Grupo América →</div>
+            <div class="text-[11px] text-ink-muted font-sans mt-0.5">El Cronista, América TV, A24, Vila-Manzano</div>
           </a>
-          <a href="/guias/quien-es-el-dueno-de-pagina-12" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-sky-500 dark:hover:border-sky-500 transition group block">
-            <div class="font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">Grupo Octubre →</div>
-            <div class="text-[11px] text-slate-500 font-sans mt-0.5">Página 12, Canal 9, IP Noticias, SUTERH</div>
+          <a href="/guias/quien-es-el-dueno-de-pagina-12" class="p-3.5 rounded-md border border-rule bg-surface hover:border-ink transition-colors group block">
+            <div class="font-semibold text-ink group-hover:text-accent">Grupo Octubre →</div>
+            <div class="text-[11px] text-ink-muted font-sans mt-0.5">Página 12, Canal 9, IP Noticias, SUTERH</div>
           </a>
-          <a href="/guias/quien-es-el-dueno-de-editorial-perfil" class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-sky-500 dark:hover:border-sky-500 transition group block sm:col-span-2 lg:col-span-1">
-            <div class="font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400">Editorial Perfil →</div>
-            <div class="text-[11px] text-slate-500 font-sans mt-0.5">Diario Perfil, Revista Noticias, Net TV</div>
+          <a href="/guias/quien-es-el-dueno-de-editorial-perfil" class="p-3.5 rounded-md border border-rule bg-surface hover:border-ink transition-colors group block sm:col-span-2 lg:col-span-1">
+            <div class="font-semibold text-ink group-hover:text-accent">Editorial Perfil →</div>
+            <div class="text-[11px] text-ink-muted font-sans mt-0.5">Diario Perfil, Revista Noticias, Net TV</div>
           </a>
         </div>
       </div>
@@ -295,54 +394,62 @@ const faqSchema = guia.faq.length > 0 ? {
       ))}
     </div>
 
-    <!-- Live Contrast Civic Callout (Linked to live search for this outlet) -->
+    <!-- Live Contrast Civic Callout (Unified DRY) -->
     <div class="rounded-md border border-rule bg-surface p-6 sm:p-8 space-y-4">
-      <div class="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-accent">
+      <div class="flex items-center gap-2 text-xs font-mono font-semibold uppercase tracking-wider text-accent">
         <span class="w-2 h-2 rounded-full bg-accent"></span>
-        <span>Compará las noticias de hoy en tiempo real</span>
+        <span>{calloutHeading}</span>
       </div>
       <p class="text-sm text-ink-secondary leading-relaxed">
-        En Politicheck podés auditar en este mismo instante cómo titula {guia.outletName || 'este medio'} cada noticia relevante frente a más de 30 redacciones con una barra de espectro editorial tripartito en tiempo real.
+        {calloutBody}
       </p>
-      <div>
+      <div class="flex flex-wrap gap-3">
         <a 
-          href={guia.outletName ? `/?q=${encodeURIComponent(guia.outletName)}` : '/'} 
+          href={calloutPrimaryHref} 
           class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-ink hover:opacity-90 text-canvas font-sans text-xs font-semibold transition-opacity"
         >
-          <span>{guia.outletName ? `Ver cobertura de ${guia.outletName} hoy` : 'Ir a la Portada de Politicheck'}</span>
+          <span>{calloutPrimaryLabel}</span>
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
         </a>
+        {calloutSecondary && (
+          <a 
+            href={calloutSecondary.href} 
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-surface-muted border border-rule hover:border-ink text-ink font-sans text-xs font-semibold transition-colors"
+          >
+            <span>{calloutSecondary.label}</span>
+          </a>
+        )}
       </div>
     </div>
 
     <!-- FAQ Accordion Section (Minimalist UI) -->
     {guia.faq.length > 0 && (
-      <section class="space-y-6 pt-6 border-t border-slate-200 dark:border-slate-800">
+      <section class="space-y-6 pt-6 border-t border-rule">
         <div class="space-y-1">
-          <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-ink-muted font-semibold">
             Preguntas Frecuentes
           </div>
-          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-slate-950 dark:text-white">
+          <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-ink">
             {guia.faqTitle || `Dudas Habituales sobre ${guia.outletName || guia.title}`}
           </h3>
         </div>
 
-        <div class="divide-y divide-slate-200 dark:divide-slate-800" id="faq-accordion">
+        <div class="divide-y divide-rule" id="faq-accordion">
           {guia.faq.map((item, idx) => (
             <div class="py-4 space-y-2 faq-item">
               <button 
                 type="button" 
-                class="faq-toggle w-full flex items-center justify-between text-left gap-4 font-editorial text-lg font-bold text-slate-950 dark:text-white hover:text-blue-900 dark:hover:text-blue-300 transition-colors cursor-pointer"
+                class="faq-toggle w-full flex items-center justify-between text-left gap-4 font-editorial text-lg font-bold text-ink hover:text-accent transition-colors cursor-pointer"
                 aria-expanded={idx === 0 ? "true" : "false"}
               >
                 <span>{item.question}</span>
-                <span class="faq-icon font-mono text-lg font-light text-slate-400 shrink-0">
+                <span class="faq-icon font-mono text-lg font-light text-ink-muted shrink-0">
                   {idx === 0 ? "−" : "+"}
                 </span>
               </button>
-              <div class={`faq-answer text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-sans pt-1 ${idx === 0 ? "block" : "hidden"}`}>
+              <div class={`faq-answer text-sm text-ink-secondary leading-relaxed font-sans pt-1 ${idx === 0 ? "block" : "hidden"}`}>
                 <p>{item.answer}</p>
               </div>
             </div>
@@ -352,12 +459,27 @@ const faqSchema = guia.faq.length > 0 ? {
     )}
 
     <!-- Sources & Citations Footer Strip -->
-    <footer class="pt-6 border-t border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-500 dark:text-slate-400 space-y-2">
-      <div class="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">Fuentes consultadas y metodología:</div>
-      <ul class="list-disc pl-5 space-y-1">
-        {guia.sources.map((src) => (
-          <li>{src}</li>
-        ))}
+    <footer class="pt-6 border-t border-rule text-xs font-mono text-ink-muted space-y-2">
+      <div class="font-semibold uppercase tracking-wider text-ink">Fuentes consultadas y metodología:</div>
+      <ul class="list-disc pl-5 space-y-1 font-sans">
+        {guia.sourceLinks && guia.sourceLinks.length > 0 ? (
+          guia.sourceLinks.map((item) => (
+            <li>
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class="text-ink-secondary hover:text-accent underline underline-offset-2"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        ) : (
+          guia.sources.map((src) => (
+            <li>{src}</li>
+          ))
+        )}
       </ul>
       <p class="pt-2">
         Investigación elaborada conforme al Art. 10 de la Ley 11.723 de Propiedad Intelectual con fines educativos, cívicos y de auditoría pública.

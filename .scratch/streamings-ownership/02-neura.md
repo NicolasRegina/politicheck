@@ -1,0 +1,84 @@
+# Neura Media: Propiedad, Financiamiento y Perfil Editorial
+
+> Estado del dosier: Investigación Fase 2 (pendiente de revisión editorial) · Última verificación: 2026-12-24
+
+## Ficha Resumen
+- **Canal:** Neura (también referido comercialmente como *Neura Media*)
+- **Lanzamiento:** Agosto de 2022 (sin día exacto consensuado en fuentes públicas)
+- **Plataforma principal:** YouTube (`@NeuraMedia`), Twitch (`neuramedia`) y radio FM **89.7 MHz** (CABA)
+- **Figuras visibles / programación política:** Alejandro Fantino (*Fantino a las 2*), Agustín Rodríguez (*Multiverso Neura*), Claudio Zuchovicki, Santiago Bulat, Alan Zuchovicki, Esteban Wolf, Gustavo "Lacha" Lázzari (*Economía Real* / *Cuando Mis Hijos Tengan Mi Edad* / *El Inversor* / *Ideas en Acción*). Exfiguras destacadas: Sergio "Tronco" Figliuolo (dejó su ciclo en julio de 2024 y vendió sus acciones a fines de 2025 al asumir como diputado nacional) y Nicolás Promanzio (*Letra Chica*, dejó el ciclo en diciembre de 2025).
+- **Estado documental general:** Parcialmente documentado (los socios originales y la salida accionaria de Figliuolo fueron reportados ampliamente; no se recuperó edicto del BORA de una razón social exacta "Neura Media S.A." ni el registro marcario INPI; la licencia radial FM 89.7 corresponde a la firma *121 One To One de Publicidad S.A.*). Canal **activo** en digital y streaming a diciembre de 2026 (con reporte sectorial de interrupción temporal de su señal FM en un período, sin cierre ni cambio de nombre comercial documentado).
+
+## 1. Razón social y titularidad marcaria
+- **Razón social de la productora / canal:** En las búsquedas públicas realizadas sobre el Boletín Oficial de la República Argentina (BORA) **no se recuperaron edictos de constitución ni modificaciones de directorio** bajo la denominación exacta **"Neura Media S.A."** o **"Neura Media S.R.L."** vinculados a Alejandro Fantino, Agustín Rodríguez o Leonardo Torres.
+- **Titular legal de la frecuencia FM 89.7 MHz (CABA):** La licencia de radiodifusión sonora en **89.7 MHz** (anteriormente asociada a *FM Porteña*, sobre la que comenzó a emitirse *Neura* en septiembre de 2022) está registrada ante el **ENACOM** (Resolución 3897/2019) y en el **BORA** a nombre de **121 One To One de Publicidad S.A.**, CUIT **30-71038337-1**. Según edicto del Boletín Oficial (designación por Asamblea Ordinaria y Acta de Directorio), sus autoridades registradas son:
+  - **Presidente:** Alberto Martín Iribarne
+  - **Director suplente:** Liliana Beatriz Drago
+  - **Domicilio especial de autoridades:** J.M. Gutiérrez 3951, 5.° piso "D", CABA.
+  *(Aclaración: el vínculo jurídico/contractual exacto entre 121 One To One de Publicidad S.A. y los socios de Neura —arrendamiento de espacio, coproducción o convenio comercial— no figura publicado en fuentes abiertas).*
+- **Titularidad marcaria (INPI):** No se obtuvo en esta sesión el número de acta, clase ni titular registral exacto de las marcas **"Neura"** / **"Neura Media"** en la base pública del Instituto Nacional de la Propiedad Industrial (INPI).
+
+## 2. Socios formales y conducción
+- **Conformación fundacional (agosto de 2022):** Según reportaron *Clarín* (13/12/2025) y *Perfil* (15/12/2025), el proyecto fue fundado por cuatro socios en partes iguales (**25% cada uno**):
+  1. **Alejandro Fantino** (periodista y conductor principal)
+  2. **Sergio "Tronco" Figliuolo** (conductor y empresario)
+  3. **Agustín Rodríguez** (abogado y conductor de *Multiverso Neura*)
+  4. **Leonardo Torres** (productor)
+- **Modificación accionaria (fines de 2025):** Tras ser electo y asumir como **diputado nacional por La Libertad Avanza**, **Sergio "Tronco" Figliuolo** vendió su participación del **25%** debido a la incompatibilidad legal vigente en Argentina para que legisladores nacionales sean propietarios de medios de comunicación (*Clarín*, 13/12/2025; *Perfil*, 15/12/2025). Sus acciones fueron adquiridas por los otros tres socios originales (**Alejandro Fantino, Agustín Rodríguez y Leonardo Torres**), quienes pasaron a concentrar la totalidad reportada del proyecto. No se difundieron públicamente el monto de la operación ni la nueva proporción porcentual exacta entre los tres socios restantes.
+- **Conducción y grilla 2024–2026:**
+  - *Julio de 2024:* Tras la reproducción al aire de un audio repudiado de un oyente en el ciclo nocturno de **Sergio "Tronco" Figliuolo**, Fantino levantó definitivamente ese programa, aunque Figliuolo conservó entonces su 25% societario hasta su asunción legislativa en diciembre de 2025.
+  - *25 de julio de 2025:* Se registró un principio de incendio en los estudios de calle José Antonio Cabrera al 5500 (Palermo, CABA) durante la emisión en vivo de *Letra Chica* (conducido por Nicolás Promanzio), originado por un cortocircuito en un equipo de aire acondicionado; el canal retomó su programación temporalmente desde los estudios de *Carajo*.
+  - *Diciembre de 2025 – marzo de 2026:* **Nicolás Promanzio** anunció en vivo su salida de *Letra Chica* para incorporarse al Ministerio de Defensa; dejó ese rol en marzo de 2026 (*Corta*, 12/03/2026; *La Noticia Web*, 12/03/2026) y continuó vinculado a proyectos de análisis en *Carajo*.
+  - *Grilla 2026 (Podcast.com.ar):* *Fantino a las 2* (Alejandro Fantino, lunes a jueves 14 a 16 hs), *Multiverso Neura* (Agustín Rodríguez, lunes a jueves 20 hs), *Cuando Mis Hijos Tengan Mi Edad* (Claudio Zuchovicki), *El Inversor* (Santiago Bulat y Alan Zuchovicki), *Ideas en Acción* (Claudio Zuchovicki y Esteban Wolf), *Economía Real* (Gustavo "Lacha" Lázzari y Claudio Zuchovicki) y *ArgenDATA*.
+
+## 3. Capital, vínculos empresariales y nexos políticos
+### Hechos documentados
+- **Paso de un socio al Congreso Nacional:** Sergio "Tronco" Figliuolo, cofundador y titular del 25% hasta fines de 2025, asumió como diputado nacional por La Libertad Avanza tras las elecciones legislativas de octubre de 2025 y vendió su participación accionaria (*Perfil*, 15/12/2025; *Clarín*, 13/12/2025).
+- **Participación y salida de Fantino de *Carnaval Stream* (2025–2026):** Alejandro Fantino integró el programa *Cónclave* en el canal de streaming *Carnaval* (medio vinculado periodísticamente a Pablo Toviggino, tesorero de la AFA). En junio de 2026 (*Clarín*, 09/06/2026), Fantino abandonó *Cónclave* y *Carnaval* en medio de tensiones y polémicas editoriales.
+- **Declaración pública de Fantino sobre Pablo Toviggino:** En el marco del programa *Cónclave*, el propio Fantino reconoció amistad con **Pablo Toviggino** (tesorero de la Asociación del Fútbol Argentino) y afirmó que este lo **"ayudó"** a crear/poner en marcha *Neura* (*Clarín*, 13/12/2025; *Perfil*, 15/12/2025). No existe documentación registral pública que acredite participación accionaria formal de Toviggino en el canal.
+- **Costos operativos expuestos públicamente:** En marzo de 2024 (*C5N*, 29/03/2024), Alejandro Fantino mostró una factura de energía eléctrica de **$4 millones** correspondiente a la emisora y puso públicamente en duda su continuidad económica bajo esas tarifas. También se reportaron reclamos gremiales del SATSAID respecto al encuadramiento laboral del personal.
+- **Continuidad operativa:** El portal especializado *Amplitud Modulada* reportó una interrupción temporal de las emisiones de *FM Neura* en la frecuencia 89.7 MHz; no obstante, las plataformas digitales de *Neura Media* (YouTube y Twitch) y las grillas de streaming y radio online confirman que el canal **continúa activo** en 2026 sin registro de cierre ni cambio de nombre comercial.
+
+### Versiones e investigaciones periodísticas
+- **Red de medios vinculada a Pablo Toviggino (*Clarín*, 13/12/2025, 08/05/2026 y 09/06/2026, por Alejandro Alfie; *Perfil*, 15/12/2025):** Las notas de Alfie encuadran a *Neura* como un canal que Toviggino ayudó a crear (citando la admisión pública de Fantino en *Cónclave*), dentro de un entramado de portales y streamings vinculados al tesorero de la AFA junto con *Carnaval*, *Doble Amarilla* y *Data Clave*. *Alcance / aclaración:* En los registros públicos consultados no consta que Toviggino figure como accionista ni director formal de Neura; Fantino reconoció públicamente la "ayuda" y amistad sin detallar montos ni estructura financiera.
+- **Versiones sobre otros empresarios o funcionarios como supuestos "dueños ocultos":** En redes sociales y columnas políticas circularon en distintos momentos versiones que atribuían propiedad o financiamiento encubierto a grupos mediáticos tradicionales (Daniel Vila, José Luis Manzano, Claudio Belocopitt) o a referentes del Gobierno nacional (Javier Milei, Luis Caputo). No surgió ninguna evidencia registral ni investigación documental verificada en esta sesión que respalde esos señalamientos; la titularidad reportada permanece en Fantino, Rodríguez y Torres.
+
+### Datos sin registro público verificable
+- Razón social exacta, CUIT, acta constitutiva, libro de accionistas y balances de la sociedad operadora de **Neura Media** (y su eventual relación contractual o societaria con **121 One To One de Publicidad S.A.**, CUIT 30-71038337-1).
+- Distribución porcentual exacta entre **Alejandro Fantino**, **Agustín Rodríguez** y **Leonardo Torres** tras adquirir el 25% de Sergio "Tronco" Figliuolo a fines de 2025, así como el precio de la transacción.
+- Naturaleza precisa (financiera, logística o de contactos) de la "ayuda" de **Pablo Toviggino** reconocida públicamente por Fantino en los inicios de *Neura*.
+- Número de acta, clase, fecha y titular registral exacto de las marcas **"Neura"** / **"Neura Media"** en el **INPI**.
+- Eventuales pautas o contratos comerciales provenientes de empresas estatales o gobiernos provinciales/municipales que no figuren en registros abiertos.
+
+## 4. Modelo de monetización y pauta pública
+- **Fuentes comerciales y digitales:**
+  - **Publicidad comercial privada y contenidos corporativos:** sponsoreo de empresas, pauta tradicional radial/streaming y espacios o entrevistas temáticas orientadas al sector empresario, financiero y de negocios.
+  - **YouTube (`@NeuraMedia`) y Twitch (`neuramedia`):** distribución multiplataforma y monetización programática por publicidad digital (el peso de suscripciones/membresías pagas resulta complementario frente a la pauta comercial).
+  - **Radio FM 89.7 MHz:** soporte radial simultáneo (bajo la licencia de *121 One To One de Publicidad S.A.*).
+- **Pauta pública verificable:** En las búsquedas efectuadas en esta sesión **no se encontraron órdenes de publicidad oficiales ni relevamientos de Chequeado** que identifiquen montos específicos de pauta pública nacional, provincial o municipal adjudicados directamente a nombre de **Neura Media**.
+- **Contexto de opacidad en empresas públicas y provincias (*Chequeado*):**
+  - **YPF:** según *Chequeado* (29/06/2026, José Giménez), la petrolera estatal mantiene presupuestos publicitarios multimillonarios pero se niega sistemáticamente a desglosar en qué medios, plataformas y redes se distribuyen, alegando secreto comercial; el litigio impulsado junto a Poder Ciudadano fue elevado ante la Corte Suprema de Justicia de la Nación.
+  - **Banco Nación:** según *Chequeado* (07/04/2026, Manuel Tarricone), la entidad destinó $16.358 millones en 2024 y $30.411 millones en 2025 (+86% real acumulado en 2 años) y rechazó detallar los montos y beneficiarios actuales bajo secreto comercial.
+  - **Provincias y municipios:** relevamientos periodísticos y de *Chequeado* (ej. 05/12/2026 sobre la Provincia de Buenos Aires) advierten niveles persistentes de opacidad en las jurisdicciones subnacionales respecto de la pauta hacia formatos digitales y productoras. En consecuencia, no existe base documental pública suficiente para confirmar ni descartar pauta indirecta de esas jurisdicciones o empresas públicas hacia *Neura*.
+
+## 5. Perfil y encuadre político-editorial
+En términos descriptivos y sin asignación de valoración partidaria, *Neura* funciona como una señal multiplataforma (streaming + radio) centrada en **política, actualidad, economía, mercados financieros y negocios**. Su línea editorial combina entrevistas extensas a figuras políticas (incluyendo referentes del oficialismo nacional y funcionarios económicos) con un segmento económico de orientación pro-mercado y financiera (Zuchovicki, Bulat, Lázzari, entre otros). Desde la salida del aire de *Tronco* (2024) y la incorporación de ciclos especializados en 2025–2026, la grilla desplazó parte de su foco inicial hacia el análisis económico y de coyuntura, manteniendo en paralelo un perfil de debate político afín a buena parte de la agenda oficialista, aunque con episodios públicos de fricción o cruces puntuales con distintos actores políticos y mediáticos.
+
+*Nota metodológica:* **Neura Media no posee auditoría externa de Media Bias/Fact Check (MBFC) ni de AllSides.** Tampoco cuenta con ficha relevada en el Media Ownership Monitor (MOM / RSF) en las fuentes consultadas para esta etapa.
+
+## 6. Fuentes verificadas
+1. **Perfil** — *Alejandro Fantino aumentó su participación en Neura, canal que creó con ayuda de su "amigo" Pablo Toviggino* (15/12/2025). URL exacta: https://www.perfil.com/noticias/politica/alejandro-fantino-aumento-su-participacion-accionaria-en-neura-el-canal-creado-con-la-ayuda-de-pablo-toviggino.phtml
+2. **Clarín** — *Alejandro Fantino aumentó su participación en Neura, el canal que ayudó a crear Toviggino*, por Alejandro Alfie (13/12/2025). URL exacta: https://www.clarin.com/politica/alejandro-fantino-aumento-participacion-neura-canal-ayudo-crear-toviggino_0_I4xRfn6Mda.html
+3. **Clarín** — *Alejandro Fantino dejó Carnaval, el canal de Toviggino, en medio de fuertes polémicas*, por Alejandro Alfie (09/06/2026). URL exacta: https://www.clarin.com/politica/alejandro-fantino-dejo-carnaval-canal-toviggino-medio-fuertes-polemicas_0_OP6lDnjues.html
+4. **Clarín** — *Insólito: Pablo Toviggino ahora intentó recusar al juez que investiga corrupción en AFA usando una nota que publicó un portal de su red de medios*, por Alejandro Alfie (08/05/2026). URL exacta: https://www.clarin.com/politica/insolito-pablo-toviggino-ahora-intento-recusar-juez-investiga-corrupcion-afa-usando-nota-publico-portal-red-medios_0_CzjmuSmu5f.html
+5. **Boletín Oficial de la República Argentina (BORA)** — *Edicto societario de 121 One To One de Publicidad S.A. (CUIT 30-71038337-1)* (s/f). URL exacta: https://www.boletinoficial.gob.ar/pdf/linkQR/Snl3V0RKQ0wycjUreFpJZ1U0d1UwZz09
+6. **ENACOM** — *Resolución 3897/2019 (licencia FM 89.7 MHz — 121 One To One de Publicidad S.A.)* (2019). URL exacta: https://www.enacom.gob.ar/multimedia/normativas/2019/res3897.pdf
+7. **Amplitud Modulada** — *Interrumpe sus emisiones FM Neura* (s/f). URL exacta: https://amplitudmodulada.com.ar/index.php/noticia13991/
+8. **Logos TV** — *Porteña (89.7 MHz / referencia a 121 One To One de Publicidad S.A.)* (10/2020). URL exacta: https://www.logostv.com.ar/2020/10/portena.html?m=1
+9. **C5N** — *Tarifazos: a Alejandro Fantino le llegó una factura de luz de $4 millones y puso en duda la continuidad de Neura* (29/03/2024). URL exacta: https://www.c5n.com/ratingcero/tarifazos-alejandro-fantino-le-llego-una-factura-luz-4-millones-y-puso-duda-la-continuidad-neura-n152293
+10. **Corta** — *Un comunicador libertario cercano a Caputo dejó el Gobierno después de tres meses: las razones*, por Dan Kemper (12/03/2026). URL exacta: https://corta.com/politica/un-comunicador-libertario-cercano-caputo-dejo-gobierno-despues-tres-meses-razones-n26915
+11. **La Noticia Web** — *Interna libertaria en Defensa: apartaron a un tuitero cercano a Santiago Caputo*, por Iván Cerezuela (12/03/2026). URL exacta: https://www.lanoticiaweb.com.ar/interna-libertaria-en-defensa-apartaron-a-un-tuitero-cercano-a-santiago-caputo/
+12. **Chequeado** — *Chequeado va a la Corte Suprema para que YPF informe cómo y dónde distribuye la pauta publicitaria*, por José Giménez (29/06/2026). URL exacta: https://chequeado.com/investigaciones/chequeado-va-a-la-corte-suprema-para-que-ypf-informe-como-y-donde-distribuye-la-pauta-publicitaria/
+13. **Chequeado** — *Publicidad oficial en el gobierno de Milei: el Banco Nación aumentó un 86% la pauta en medios en 2 años*, por Manuel Tarricone (07/04/2026). URL exacta: https://chequeado.com/investigaciones/publicidad-oficial-en-el-gobierno-de-milei-el-banco-nacion-aumento-un-86-la-pauta-en-medios-en-2-anos/
+14. **Chequeado** — *La publicidad oficial del gobierno de Kicillof: Indalo recibió el 18% del total y El Destape duplicó su participación*, por Manuel Tarricone (05/12/2026). URL exacta: https://chequeado.com/investigaciones/la-publicidad-oficial-del-gobierno-de-kicillof-indalo-recibio-el-18-del-total-y-el-destape-duplico-su-participacion/
+15. **Podcast.com.ar** — *Ficha de Neura (fecha de lanzamiento y programación 2026)* (s/f). URL exacta: https://podcast.com.ar/podcast/neura/

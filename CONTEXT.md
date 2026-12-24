@@ -20,6 +20,10 @@ _Evitar_: Internacionales genéricas sin filtro, noticias del mundo sueltas.
 Cobertura monográfica y configurable (`/especial/:slug`) dedicada a una elección extranjera o hito geopolítico de alto impacto para Argentina (ej. Elecciones Generales de España 2026, Elecciones Presidenciales Brasil 2026). Combina ficha institucional verificada, eje bilateral con Argentina, Historias clusterizadas en vivo y cable de despachos; posee ciclo de vida (`activo` o `archivado`) gobernable desde el panel editorial sin hardcodear rutas nuevas por evento.
 _Evitar_: Banner hardcodeado, micrositio descartable.
 
+**Cuadernos de Investigación (`/guias`)**:
+Biblioteca editorial de propiedad y financiamiento mediático organizada en dos observatorios: el **Mapa de Medios** (las 31 redacciones nacionales e internacionales monitoreadas por RSS, con monografías dedicadas a los 15 medios nacionales) y el **Mapa de Streamings Políticos** (canales nativos digitales y brazos de streaming sin auditoría MBFC/AllSides). Las fichas de streaming aplican un estándar probatorio explícito de tres niveles: *Documentado*, *Reportado por prensa* (con descargos oficiales) y *Sin registro público verificable*.
+_Evitar_: Notas de opinión, rumores sin fuente.
+
 ---
 
 ## Lenguaje de Dominio

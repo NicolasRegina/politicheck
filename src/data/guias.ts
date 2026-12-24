@@ -1,9 +1,12 @@
+import { STREAMING_GUIAS_ARTICLES } from './guias_streamings';
+
 export interface GuiaFaqItem {
   question: string;
   answer: string;
 }
 
-export type GuiaCategory = 'propiedad' | 'lineas_editoriales' | 'metodologia' | 'financiamiento';
+export type GuiaCategory = 'propiedad' | 'lineas_editoriales' | 'metodologia' | 'financiamiento' | 'streamings';
+export type GuiaCluster = 'medios' | 'streamings';
 
 export interface GuiaArticle {
   slug: string;
@@ -11,6 +14,9 @@ export interface GuiaArticle {
   subtitle: string;
   kicker: string;
   category: GuiaCategory;
+  cluster?: GuiaCluster;
+  isPillar?: boolean;
+  shortEntityLabel?: string;
   categoryLabel: string;
   publishedAt: string;
   updatedAt: string;
@@ -22,9 +28,11 @@ export interface GuiaArticle {
   faqTitle?: string;
   excerpt: string;
   heroImageUrl?: string;
+  logoUrl?: string;
   imageCaption?: string;
   status: 'publicado' | 'proximamente';
   sources: string[];
+  sourceLinks?: Array<{ label: string; url: string }>;
   faq: GuiaFaqItem[];
   metaTitle: string;
   metaDescription: string;
@@ -47,6 +55,8 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     subtitle: 'Radiografía completa de los 31 medios monitoreados: conglomerados corporativos, medios sindicales, estatales e independientes por suscripción.',
     kicker: 'Pilar Central • Observatorio de Medios',
     category: 'metodologia',
+    cluster: 'medios',
+    isPillar: true,
     categoryLabel: 'Ecosistema de Medios',
     publishedAt: '12 de Octubre, 2026',
     updatedAt: '3 de Diciembre, 2026',
@@ -422,6 +432,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     subtitle: 'Radiografía societaria y periodística de Grupo Clarín S.A.: quiénes integran GC Dominio S.A., empresas controladas y cómo se audita su sesgo informativo.',
     kicker: 'Cuaderno 01 • Estructura de Medios',
     category: 'propiedad',
+    cluster: 'medios',
     categoryLabel: 'Propiedad & Grupos',
     publishedAt: '12 de Octubre, 2026',
     updatedAt: '12 de Octubre, 2026',
@@ -581,6 +592,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     subtitle: 'La historia societaria de S.A. La Nación: de los descendientes de Bartolomé Mitre al control de la familia Saguier (MNMS Holding), el canal LN+ y su perfil conservador institucional.',
     kicker: 'Cuaderno 02 • Estructura de Medios',
     category: 'propiedad',
+    cluster: 'medios',
     categoryLabel: 'Propiedad & Grupos',
     publishedAt: '12 de Octubre, 2026',
     updatedAt: '12 de Octubre, 2026',
@@ -736,6 +748,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     subtitle: 'Cómo se financia y gestiona el portal de noticias más leído del habla hispana: modelo de negocio, redacciones internacionales y línea de centro.',
     kicker: 'Cuaderno 03 • Estructura de Medios',
     category: 'propiedad',
+    cluster: 'medios',
     categoryLabel: 'Propiedad & Grupos',
     publishedAt: '12 de Octubre, 2026',
     updatedAt: '12 de Octubre, 2026',
@@ -874,6 +887,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     subtitle: 'Historia de la venta de Julio Ramos, la consolidación de Indalo Media, las causas judiciales y el rol del diario económico en el ecosistema de medios.',
     kicker: 'Monografía • Grupo Indalo',
     category: 'propiedad',
+    cluster: 'medios',
     categoryLabel: 'Propiedad & Grupos',
     publishedAt: '12 de Octubre, 2026',
     updatedAt: '12 de Octubre, 2026',
@@ -1026,6 +1040,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     subtitle: 'El surgimiento en Cuyo, la expansión nacional con América TV y A24, la entrada de Swiss Medical y la compra del decano económico El Cronista.',
     kicker: 'Monografía • Grupo América',
     category: 'propiedad',
+    cluster: 'medios',
     categoryLabel: 'Propiedad & Grupos',
     publishedAt: '12 de Octubre, 2026',
     updatedAt: '12 de Octubre, 2026',
@@ -1140,6 +1155,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     subtitle: 'El diario fundado en 1987 por Lanata y Tiffenberg, la adquisición sindical de 2016 y la creación de un holding multiplataforma con Canal 9 y AM 750.',
     kicker: 'Monografía • Grupo Octubre',
     category: 'propiedad',
+    cluster: 'medios',
     categoryLabel: 'Propiedad & Grupos',
     publishedAt: '12 de Octubre, 2026',
     updatedAt: '12 de Octubre, 2026',
@@ -1208,6 +1224,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     subtitle: 'La historia de la editorial fundada en 1976, la persecución dictatorial, el crimen de José Luis Cabezas y el modelo de diario analítico de fin de semana.',
     kicker: 'Monografía • Editorial Perfil',
     category: 'propiedad',
+    cluster: 'medios',
     categoryLabel: 'Propiedad & Grupos',
     publishedAt: '12 de Octubre, 2026',
     updatedAt: '12 de Octubre, 2026',
@@ -1276,6 +1293,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     subtitle: 'Radiografía del holding de los hermanos Raúl Darío y Alejandro Olmos: el vínculo histórico con la UOM, Grupo Basa, Crónica TV, BAE Negocios y su financiamiento.',
     kicker: 'Investigación de Propiedad • Grupo Olmos',
     category: 'propiedad',
+    cluster: 'medios',
     categoryLabel: 'Propiedad & Grupos',
     publishedAt: '2 de Diciembre, 2026',
     updatedAt: '2 de Diciembre, 2026',
@@ -1360,6 +1378,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     subtitle: 'Evolución societaria de Madero Media Group SRL (2020–2026): el rol de Juan Carreira en el Gobierno, la salida de Fernando Cerimedo en agosto de 2026, pauta subnacional y auditorías de factualidad.',
     kicker: 'Investigación de Propiedad • Medios Nativos Digitales',
     category: 'propiedad',
+    cluster: 'medios',
     categoryLabel: 'Propiedad & Grupos',
     publishedAt: '2 de Diciembre, 2026',
     updatedAt: '2 de Diciembre, 2026',
@@ -1441,6 +1460,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     subtitle: 'Estructura societaria de Prensa Digital S.A. y P35SUR S.R.L., membresías abiertas sin paywall, la expansión de Cenital en streaming (C+) y su diferencia con los grandes conglomerados.',
     kicker: 'Financiamiento y Modelos • Periodismo Independiente',
     category: 'financiamiento',
+    cluster: 'medios',
     categoryLabel: 'Financiamiento y Modelos',
     publishedAt: '2 de Diciembre, 2026',
     updatedAt: '2 de Diciembre, 2026',
@@ -1545,6 +1565,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     subtitle: 'Estructura legal de Nuevas Noticias Coop. de Trab. Ltda., impulso político del PTS (FIT-U), Red Internacional de Diarios de la CRP-CI y modelo sin pauta oficial.',
     kicker: 'Investigación de Propiedad • Prensa Partidaria',
     category: 'propiedad',
+    cluster: 'medios',
     categoryLabel: 'Propiedad & Grupos',
     publishedAt: '3 de Diciembre, 2026',
     updatedAt: '3 de Diciembre, 2026',
@@ -1656,6 +1677,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     subtitle: 'Propiedad 100% familiar e independiente fuera de los grandes conglomerados, la fundación en 1951 por Milan Stojadinović, la transición directiva de 2026 y su modelo B2B.',
     kicker: 'Investigación de Propiedad • Prensa Económica',
     category: 'propiedad',
+    cluster: 'medios',
     categoryLabel: 'Propiedad & Grupos',
     publishedAt: '3 de Diciembre, 2026',
     updatedAt: '3 de Diciembre, 2026',
@@ -1731,7 +1753,8 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
         }
       ]
     }
-  }
+  },
+  ...STREAMING_GUIAS_ARTICLES
 ];
 
 export function getGuiaBySlug(slug: string): GuiaArticle | undefined {

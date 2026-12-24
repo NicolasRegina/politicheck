@@ -17,6 +17,22 @@
 - [¿Quién es el Dueño de Grupo América y El Cronista?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-grupo-america-el-cronista): Daniel Vila, José Luis Manzano, Claudio Belocopitt y activos del grupo.
 - [¿Quién es el Dueño de Página/12 e IP Noticias?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-pagina-12): Víctor Santa María, SUTERH y Grupo Octubre.
 - [¿Quién es el Dueño de Editorial Perfil?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-editorial-perfil): Jorge Fontevecchia, Noticias y Diario Perfil.
+- [¿Quién es el Dueño de Crónica y BAE Negocios?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-cronica-grupo-olmos): Grupo Olmos, estructura societaria y línea editorial.
+- [¿Quién es el Dueño de La Derecha Diario?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-la-derecha-diario): Estructura societaria, titularidad y perfil editorial.
+- [¿Quién financia a elDiarioAR y Cenital?](https://www.politicheck.com.ar/guias/quien-financia-eldiarioar-y-cenital): Membresías, socios y financiamiento de nativos digitales independientes.
+- [¿Quién es el Dueño de La Izquierda Diario?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-la-izquierda-diario): Nuevas Noticias Coop. de Trab. Ltda., PTS (FIT-U) y red internacional CRP-CI.
+- [¿Quién es el Dueño de El Economista?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-el-economista): Esecom S.A., familia Radonjic y 75 años de prensa económica independiente.
+
+## Mapa de Streamings Políticos y Propiedad Digital (Argentina)
+- [Mapa de Streamings Políticos en Argentina](https://www.politicheck.com.ar/guias/mapa-de-streamings-politicos-argentina): Radiografía societaria, pauta pública verificada y encuadres de Carajo, Neura, Gelatina, Carnaval, Blender, Olga, Luzu TV, El Destape, Cenital+ y Futurock.
+- [¿Quién es el Dueño de Carajo?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-carajo): Carajo S.A., Cale Group Media S.A. (Augusto Marini), Daniel Parisini y vínculo societario con Blender.
+- [¿Quién es el Dueño de Neura Media?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-neura): Alejandro Fantino, Agustín Rodríguez y Leonardo Torres tras la venta del 25% de Figliuolo; licencia FM 89.7.
+- [¿Quién es el Dueño de Gelatina?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-gelatina): Una Offshore S.A. (CUIT 30-71618087-1), Pedro y Sergio Rosemblat, comunidad de socios y pauta.
+- [¿Quién es el Dueño de Carnaval Stream?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-carnaval-stream): Clase 79 Producciones S.R.L. (ex Buktus Sure S.R.L.), pauta bonaerense en YouTube y pausa de grilla en noviembre de 2026.
+- [¿Quién es el Dueño de Blender?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-blender): Blender Media S.A., Cale Group, pauta de la Defensoría del Pueblo PBA y giro editorial de 2026.
+- [¿Quién es el Dueño de Olga?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-olga): BSL S.A., hermanos Cella y Guemdjian, Migue Granados y contrataciones municipales en Mar del Plata.
+- [¿Quién es el Dueño de Luzu TV?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-luzu-tv): Luzu TV S.A., Nicolás Occhiato y Gabriela Rivero, alianza con Telefe 2025 y modelo comercial.
+- [¿Quién es el Dueño de El Destape?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-el-destape): Talar Producciones S.A., Producciones La Ñata S.A., familia Navarro y pauta bonaerense 2026.
 
 ## Sitemap
 - [Sitemap XML](https://www.politicheck.com.ar/sitemap.xml)
