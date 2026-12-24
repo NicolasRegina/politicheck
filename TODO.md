@@ -406,9 +406,15 @@
 
 ---
 
+### ✅ Tarea 26: Cierre Post-CERA Especial España 29-N — [COMPLETADA]
+- [x] **Resultados definitivos post-CERA y constitución de la XVI Legislatura (23/12/2026):**
+  - Actualizado `src/data/international_specials.ts` a estado `archived`: **PP 132** (32,53%), **PSOE 117** (28,87%, +1 por CERA en A Coruña), **Vox 52** (16,10%), **BNG 2**, participación definitiva **79,52%** y presidencia del Congreso (**Cayetana Álvarez de Toledo**, 186 votos).
+  - Banner ya desactivado desde `/admin`.
+
+---
+
 ### 🔜 Roadmap Próximo
-- [ ] **Cierre post-CERA Especial España 29-N (después del 4 de diciembre de 2026):**
-  - Actualizar resultados definitivos tras el escrutinio exterior CERA y archivar el especial desde `/admin` cuando corresponda.
+- [ ] **Salón Central de Debates Cívicos (`/debates`)** *(Roadmap Fase 2 de Tarea 10)*.
 
 
 
