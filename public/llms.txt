@@ -24,7 +24,7 @@
 - [¿Quién es el Dueño de El Economista?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-el-economista): Esecom S.A., familia Radonjic y 75 años de prensa económica independiente.
 
 ## Mapa de Streamings Políticos y Propiedad Digital (Argentina)
-- [Mapa de Streamings Políticos en Argentina](https://www.politicheck.com.ar/guias/mapa-de-streamings-politicos-argentina): Radiografía societaria, pauta pública verificada y encuadres de Carajo, Neura, Gelatina, Carnaval, Blender, Olga, Luzu TV, El Destape, Cenital+ y Futurock.
+- [Mapa de Streamings Políticos en Argentina](https://www.politicheck.com.ar/guias/mapa-de-streamings-politicos-argentina): Radiografía societaria, pauta pública verificada y encuadres de 14 señales (12 monografías + cápsulas de Cenital+ y Urbana Play).
 - [¿Quién es el Dueño de Carajo?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-carajo): Carajo S.A., Cale Group Media S.A. (Augusto Marini), Daniel Parisini y vínculo societario con Blender.
 - [¿Quién es el Dueño de Neura Media?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-neura): Alejandro Fantino, Agustín Rodríguez y Leonardo Torres tras la venta del 25% de Figliuolo; licencia FM 89.7.
 - [¿Quién es el Dueño de Gelatina?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-gelatina): Una Offshore S.A. (CUIT 30-71618087-1), Pedro y Sergio Rosemblat, comunidad de socios y pauta.
@@ -33,6 +33,10 @@
 - [¿Quién es el Dueño de Olga?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-olga): BSL S.A., hermanos Cella y Guemdjian, Migue Granados y contrataciones municipales en Mar del Plata.
 - [¿Quién es el Dueño de Luzu TV?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-luzu-tv): Luzu TV S.A., Nicolás Occhiato y Gabriela Rivero, alianza con Telefe 2025 y modelo comercial.
 - [¿Quién es el Dueño de El Destape?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-el-destape): Talar Producciones S.A., Producciones La Ñata S.A., familia Navarro y pauta bonaerense 2026.
+- [¿Quién es el Dueño de Futurock?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-futurock): Futurock Producciones S.R.L. (no cooperativa), radio nativa digital y 2.° receptor en YouTube PBA ($87,1M ene–sep 2026).
+- [¿Quién es el Dueño de Vorterix?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-vorterix): Vorterix S.A., Mario Pergolini (~85,15%), South Media/Indalo (14,85%), licencia Zirma S.A. y concurso preventivo 2026.
+- [¿Quién es el Dueño de Bondi Live?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-bondi-live): More Televisión S.A. (ex Mandarina Contenidos), compra del 100% por Grupo Octubre (oct. 2026) y salida de Ángel de Brito.
+- [¿Quién es el Dueño de La Casa Streaming?](https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-la-casa-streaming): Expansión S.A.S., Iván Sasovsky, Sebastián Mellino y Matías Novoa, comunicado oficial de agosto 2026 y recitales masivos.
 
 ## Sitemap
 - [Sitemap XML](https://www.politicheck.com.ar/sitemap.xml)

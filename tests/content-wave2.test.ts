@@ -113,7 +113,7 @@ test('Fase 2: las 2 guías de Ola 3 están publicadas, enlazadas en Pillar Page 
   }
 });
 
-test('Vertical Streamings Políticos: 1 guía pilar + 8 monografías publicadas con logos verificados, sourceLinks e inclusión en sitemap', () => {
+test('Vertical Streamings Políticos: 1 guía pilar + 12 monografías publicadas con logos verificados, sourceLinks e inclusión en sitemap', () => {
   const STREAMING_SLUGS = [
     'quien-es-el-dueno-de-carajo',
     'quien-es-el-dueno-de-neura',
@@ -123,12 +123,16 @@ test('Vertical Streamings Políticos: 1 guía pilar + 8 monografías publicadas 
     'quien-es-el-dueno-de-olga',
     'quien-es-el-dueno-de-luzu-tv',
     'quien-es-el-dueno-de-el-destape',
+    'quien-es-el-dueno-de-futurock',
+    'quien-es-el-dueno-de-vorterix',
+    'quien-es-el-dueno-de-bondi-live',
+    'quien-es-el-dueno-de-la-casa-streaming',
   ] as const;
 
-  assert.equal(GUIAS_ARTICLES.length, 22, `Esperaba 22 guías totales (13 medios + 9 streamings), hay ${GUIAS_ARTICLES.length}`);
+  assert.equal(GUIAS_ARTICLES.length, 26, `Esperaba 26 guías totales (13 medios + 13 streamings), hay ${GUIAS_ARTICLES.length}`);
   assert.equal(GUIAS_ARTICLES.filter((g) => g.cluster === 'medios').length, 13);
   const streamingGuides = GUIAS_ARTICLES.filter((g) => g.cluster === 'streamings');
-  assert.equal(streamingGuides.length, 9);
+  assert.equal(streamingGuides.length, 13);
 
   const pillar = GUIAS_ARTICLES.find((g) => g.slug === 'mapa-de-streamings-politicos-argentina');
   assert.ok(pillar, 'Falta la guía pilar mapa-de-streamings-politicos-argentina');
@@ -157,9 +161,11 @@ test('Vertical Streamings Políticos: 1 guía pilar + 8 monografías publicadas 
     assert.ok(fs.statSync(diskPath).size > 3000, `Logo demasiado pequeño/genérico: ${diskPath}`);
   }
 
-  const futurockPath = path.join(process.cwd(), 'public', 'images', 'streamings', 'futurock.jpg');
-  assert.ok(fs.existsSync(futurockPath), 'Falta public/images/streamings/futurock.jpg');
-  assert.ok(fs.statSync(futurockPath).size > 3000, 'futurock.jpg parece un avatar genérico');
+  for (const capsuleLogo of ['cenital.jpg', 'urbana-play.jpg']) {
+    const logoPath = path.join(process.cwd(), 'public', 'images', 'streamings', capsuleLogo);
+    assert.ok(fs.existsSync(logoPath), `Falta public/images/streamings/${capsuleLogo}`);
+    assert.ok(fs.statSync(logoPath).size > 3000, `${capsuleLogo} parece un avatar genérico`);
+  }
 
   const xml = buildSitemapXml({
     baseUrl: 'https://www.politicheck.com.ar',

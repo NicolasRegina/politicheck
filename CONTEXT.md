@@ -21,7 +21,7 @@ Cobertura monográfica y configurable (`/especial/:slug`) dedicada a una elecci�
 _Evitar_: Banner hardcodeado, micrositio descartable.
 
 **Cuadernos de Investigación (`/guias`)**:
-Biblioteca editorial de propiedad y financiamiento mediático organizada en dos observatorios: el **Mapa de Medios** (las 31 redacciones nacionales e internacionales monitoreadas por RSS, con monografías dedicadas a los 15 medios nacionales) y el **Mapa de Streamings Políticos** (canales nativos digitales y brazos de streaming sin auditoría MBFC/AllSides). Las fichas de streaming aplican un estándar probatorio explícito de tres niveles: *Documentado*, *Reportado por prensa* (con descargos oficiales) y *Sin registro público verificable*.
+Biblioteca editorial de propiedad y financiamiento mediático organizada en dos observatorios: el **Mapa de Medios** (las 31 redacciones nacionales e internacionales monitoreadas por RSS, con monografías dedicadas a los 15 medios nacionales) y el **Mapa de Streamings Políticos** (canales nativos digitales y señales de radio visual/streaming sin auditoría MBFC/AllSides). Dentro del Mapa de Streamings se distingue entre **Canal Nativo de Streaming** (nacido para emisión audiovisual en YouTube/Twitch) y **Radio Visual / Streaming de Radio** (radio FM/AM o multimedio digital con transmisión audiovisual diaria). Las fichas aplican un estándar probatorio explícito de tres niveles: *Documentado*, *Reportado por prensa* (con descargos oficiales) y *Sin registro público verificable*.
 _Evitar_: Notas de opinión, rumores sin fuente.
 
 ---

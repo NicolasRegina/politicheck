@@ -396,6 +396,16 @@
 
 ---
 
+### ✅ Tarea 25: Streamings Políticos Fase 2 (+4 Monografías, Cápsula Urbana Play y Fuente Única de Verdad) — [COMPLETADA]
+- [x] **Investigación verificada (`09..12.md` + cápsula Urbana Play):**
+  - 4 nuevos dosieres en `.scratch/streamings-ownership/` con URLs canónicas limpias y logos oficiales descargados y verificados visualmente (`vorterix.jpg`, `bondi-live.jpg`, `la-casa-streaming.jpg`, `urbana-play.jpg`).
+- [x] **Refactor a fuente única de verdad (`STREAMING_DIRECTORY`) + 4 nuevas monografías (total 26 guías publicadas):**
+  - Tabla Maestra y tarjetas de sección del Mapa Pilar generadas dinámicamente desde `STREAMING_DIRECTORY`.
+  - Nuevas rutas: `quien-es-el-dueno-de-futurock`, `quien-es-el-dueno-de-vorterix`, `quien-es-el-dueno-de-bondi-live` y `quien-es-el-dueno-de-la-casa-streaming`.
+  - Cápsula de **Urbana Play** añadida en el Pilar y enlace cruzado de **Cenital+** actualizado en `quien-financia-eldiarioar-y-cenital`.
+
+---
+
 ### 🔜 Roadmap Próximo
 - [ ] **Cierre post-CERA Especial España 29-N (después del 4 de diciembre de 2026):**
   - Actualizar resultados definitivos tras el escrutinio exterior CERA y archivar el especial desde `/admin` cuando corresponda.

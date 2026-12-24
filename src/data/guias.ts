@@ -1296,9 +1296,9 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     cluster: 'medios',
     categoryLabel: 'Propiedad & Grupos',
     publishedAt: '2 de Diciembre, 2026',
-    updatedAt: '2 de Diciembre, 2026',
+    updatedAt: '24 de Diciembre, 2026',
     isoPublishedAt: '2026-12-02T00:00:00Z',
-    isoUpdatedAt: '2026-12-02T00:00:00Z',
+    isoUpdatedAt: '2026-12-24T00:00:00Z',
     readTimeMinutes: 8,
     author: 'Equipo de Datos de Politicheck',
     outletName: 'Grupo Olmos (Crónica / BAE)',
@@ -1381,9 +1381,9 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     cluster: 'medios',
     categoryLabel: 'Propiedad & Grupos',
     publishedAt: '2 de Diciembre, 2026',
-    updatedAt: '2 de Diciembre, 2026',
+    updatedAt: '24 de Diciembre, 2026',
     isoPublishedAt: '2026-12-02T00:00:00Z',
-    isoUpdatedAt: '2026-12-02T00:00:00Z',
+    isoUpdatedAt: '2026-12-24T00:00:00Z',
     readTimeMinutes: 9,
     author: 'Equipo de Datos de Politicheck',
     outletName: 'La Derecha Diario',
@@ -1463,9 +1463,9 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     cluster: 'medios',
     categoryLabel: 'Financiamiento y Modelos',
     publishedAt: '2 de Diciembre, 2026',
-    updatedAt: '2 de Diciembre, 2026',
+    updatedAt: '24 de Diciembre, 2026',
     isoPublishedAt: '2026-12-02T00:00:00Z',
-    isoUpdatedAt: '2026-12-02T00:00:00Z',
+    isoUpdatedAt: '2026-12-24T00:00:00Z',
     readTimeMinutes: 9,
     author: 'Equipo de Datos de Politicheck',
     outletName: 'elDiarioAR y Cenital',
@@ -1476,7 +1476,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
       'elDiarioAR — Página de Transparencia "Quiénes somos" y comunicados societarios (2020–2026)',
       'Cenital — "Nuestro periodismo", "Mejores Amigos" y legales de P35SUR S.R.L.',
       'SembraMedia / FOPEA — Programas de sustentabilidad de medios nativos digitales',
-      'Chequeado (Febrero 2026) — Relevamiento de pauta oficial bonaerense 2025'
+      'Chequeado (Febrero 2026 y Diciembre 2026) — Relevamientos de pauta oficial bonaerense 2025 y ene–sep 2026 ($53,3M en YouTube PBA para P35SUR S.R.L.)'
     ],
     metaTitle: '¿Quién Financia a elDiarioAR y Cenital? Medios Independientes en Argentina',
     metaDescription: 'elDiarioAR (Prensa Digital S.A.) y Cenital (P35SUR S.R.L.) operan con membresías voluntarias y acceso abierto. Propiedad real a 2026, streaming C+ y comparativa.',
@@ -1501,7 +1501,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
       },
       {
         question: '¿Reciben pauta oficial los medios independientes por suscripción?',
-        answer: 'Su base principal son los socios y auspiciantes privados, pero pueden recibir pauta institucional subnacional: el relevamiento de Chequeado (febrero 2026) registró contrataciones de la Provincia de Buenos Aires a P35SUR S.R.L. / Cenital en el rubro de medios digitales y streaming.'
+        answer: 'Su base principal son los socios y auspiciantes privados, pero pueden recibir pauta institucional subnacional: según Chequeado (febrero y diciembre de 2026), P35SUR S.R.L. / Cenital ocupó el 5.° puesto en pauta bonaerense de YouTube entre enero y septiembre de 2026 con $53,3 millones.'
       }
     ],
     content: {
@@ -1521,7 +1521,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
           id: 'cenital-mejores-amigos-c-mas',
           title: '2. Cenital (P35SUR S.R.L.): Newsletters, "Mejores Amigos" y Streaming C+',
           bodyHtml: `<p>Fundado el <strong>7 de junio de 2019</strong> por un equipo encabezado por <strong>Iván Schargrodsky</strong>, Cenital opera bajo la sociedad <strong>P35SUR S.R.L.</strong> (CUIT 33-71631245-9) con un enfoque centrado en newsletters analíticos y periodismo explicativo.</p>
-          <p>Su columna vertebral financiera es la comunidad de aportantes <strong>"Mejores Amigos"</strong>, bajo la premisa de que quienes pueden aportar financian la lectura libre del resto. En <strong>mayo de 2024</strong> dio un salto audiovisual con el lanzamiento de <strong>C+</strong> en YouTube (<em>On The Record</em>, <em>540°</em> con María O'Donnell y Ernesto Tenembaum, <em>Falla de Mercado</em>), superando los 100.000 suscriptores y sumando sponsors comerciales. También participó en programas de sustentabilidad de <strong>SembraMedia</strong> y, según el informe de <strong>Chequeado</strong> (febrero 2026), recibió pauta digital subnacional de la Provincia de Buenos Aires en 2025. En Politicheck registra <strong>Centro-Datos</strong> y <strong>Factualidad Muy Alta</strong>.</p>`
+          <p>Su columna vertebral financiera es la comunidad de aportantes <strong>"Mejores Amigos"</strong>, bajo la premisa de que quienes pueden aportar financian la lectura libre del resto. En <strong>mayo de 2024</strong> dio un salto audiovisual con el lanzamiento de <strong>C+</strong> en YouTube (<em>On The Record</em>, <em>540°</em> con María O'Donnell y Ernesto Tenembaum, <em>Falla de Mercado</em>), superando los 100.000 suscriptores y sumando sponsors comerciales. Ese mismo año incorporó como socio minoritario al matemático y empresario <strong>Sebastián Ceria</strong>. También participó en programas de sustentabilidad de <strong>SembraMedia</strong> y, según <strong>Chequeado</strong> (febrero y diciembre de 2026), <em>P35SUR S.R.L.</em> ocupó el <strong>5.° puesto</strong> de pauta bonaerense en YouTube entre enero y septiembre de 2026 con <strong>$53,3 millones</strong> (ver cápsula de <em>Cenital+</em> en el <a href="/guias/mapa-de-streamings-politicos-argentina" class="text-accent hover:underline font-medium">Mapa de Streamings Políticos</a>). En Politicheck registra <strong>Centro-Datos</strong> y <strong>Factualidad Muy Alta</strong>.</p>`
         },
         {
           id: 'comparativa-modelos-ecosistema',
