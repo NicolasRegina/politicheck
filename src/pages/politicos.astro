@@ -7,7 +7,7 @@ import { getLastSyncTimestampAsync } from '../services/rss/sync';
 import { getPoliticianInitials, slugifyPolitician, type PoliticianSpaceGroup, type PoliticianScopeGroup } from '../data/politicians';
 
 export const prerender = false;
-Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=900');
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=3600');
 
 const [politicians, allPromises, sourceStories, lastSyncIso] = await Promise.all([
   getAllPoliticians(),

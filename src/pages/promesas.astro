@@ -5,7 +5,7 @@ import { getPromisesWithLiveVotes, getPromisesStats } from '../services/promises
 import { getLastSyncTimestampAsync } from '../services/rss/sync';
 
 export const prerender = false;
-Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=900');
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=3600');
 
 const [allPromises, lastSyncIso] = await Promise.all([
   getPromisesWithLiveVotes(),

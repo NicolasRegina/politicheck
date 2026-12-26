@@ -22,7 +22,6 @@ export const GET: APIRoute = async () => {
         timestamp: new Date().toISOString(),
         lastSyncTimestamp: lastSync,
         totalArticles: articles.length,
-        latestArticles: articles.slice(0, 20),
         storiesCount: stories.length,
         leadStoryId: stories[0]?.id,
         breakingAlert
@@ -31,7 +30,7 @@ export const GET: APIRoute = async () => {
         status: 200,
         headers: {
           'Content-Type': 'application/json',
-          'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=300'
+          'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600'
         }
       }
     );

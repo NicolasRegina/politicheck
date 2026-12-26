@@ -3,7 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import AgendaRadar from '../components/AgendaRadar.astro';
 import StoryCard from '../components/StoryCard.astro';
 import LiveFeedItem from '../components/LiveFeedItem.astro';
-import PromiseCard from '../components/PromiseCard.astro';
 import AdBanner from '../components/AdBanner.astro';
 import InternationalSpecialBanner from '../components/InternationalSpecialBanner.astro';
 import { getCachedArticlesAsync, getCachedForeignArticlesAsync, getLastSyncTimestampAsync } from '../services/rss/sync';
@@ -22,8 +21,8 @@ import { getActiveInternationalSpecialState } from '../services/internationalSpe
 
 export const prerender = false;
 
-// Edge Cache: cache 300s at CDN, serve stale up to 900s while revalidating
-Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=900');
+// Edge Cache: cache 1800s (30 min) at CDN, serve stale up to 3600s while revalidating
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=3600');
 
 // Parallelize all initial database and cache requests for maximum TTFB speed
 const [
@@ -595,132 +594,36 @@ const blindspotStories = storiesToDisplay
         </div>
       </div>
 
-      <!-- Promises Filter & Search Bar -->
-      <div class="space-y-3 bg-white dark:bg-slate-950/60 border border-slate-200/90 dark:border-slate-800/90 rounded-2xl p-4 shadow-xs">
-        <!-- Top row: Candidate filter buttons & search -->
-        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
-          <!-- Candidate Filter Pills -->
-          <div class="flex items-center gap-1.5 overflow-x-auto text-xs font-sans py-1 max-w-full" id="candidate-filters">
-            <button class="cand-filter-btn active px-3 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-950 font-bold transition-colors cursor-pointer shrink-0" data-candidate="all">
-              Todos ({allPromises.length})
-            </button>
-            {uniqueCandidates.map((candidateName) => {
-              const pol = getPolitician(candidateName);
-              const count = allPromises.filter(p => p.candidate === candidateName).length;
-              const dotColor = pol.partyColor?.border ? pol.partyColor.border.replace('border-', 'bg-') : 'bg-slate-500';
-              return (
-                <button 
-                  class="cand-filter-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-colors cursor-pointer shrink-0" 
-                  data-candidate={candidateName}
-                >
-                  <span class={`w-2 h-2 rounded-full ${dotColor} shrink-0`}></span>
-                  <span>{candidateName}</span>
-                  <span class="text-[10px] text-slate-400 font-mono">({count})</span>
-                </button>
-              );
-            })}
+      <!-- Compact Redirect Panel to Dedicated /promesas Page (saves ~757 KB per SSR render of /) -->
+      <div class="rounded-md border border-rule bg-surface p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <div class="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+            Sección dedicada • Auditoría ciudadana en vivo
           </div>
-
-          <!-- Promise Keyword Search -->
-          <div class="relative w-full md:w-72">
-            <input 
-              type="text" 
-              id="promise-search-input"
-              placeholder="Buscar promesa (ej. inflación, retenciones, coparticipación)..." 
-              class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-1.5 text-xs text-slate-900 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:border-slate-400 dark:focus:border-slate-500 shadow-2xs transition-colors font-sans"
-            />
-            <svg aria-hidden="true" class="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
+          <h4 class="font-editorial text-xl sm:text-2xl font-bold text-ink">
+            Explorá las {allPromises.length} promesas auditadas con filtros y votación en vivo
+          </h4>
+          <p class="text-xs sm:text-sm text-ink-secondary font-sans leading-relaxed">
+            Para mantener la portada liviana y rápida, el Promesómetro completo (filtros por dirigente y estado, buscador, pruebas documentales del Boletín Oficial e interacción de voto ciudadano) vive en su página dedicada.
+          </p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            {uniqueCandidates.slice(0, 8).map((candidateName) => (
+              <a
+                href={`/promesas?candidato=${encodeURIComponent(candidateName)}`}
+                class="px-2.5 py-1 rounded-md border border-rule bg-surface-muted text-xs font-sans text-ink-secondary hover:border-ink hover:text-ink transition-colors"
+              >
+                {candidateName}
+              </a>
+            ))}
           </div>
         </div>
-
-        <!-- Bottom row: Status filter chips with vivid colors -->
-        <div class="flex items-center gap-1.5 overflow-x-auto text-xs font-sans pt-1 border-t border-slate-100 dark:border-slate-800/60" id="status-filters">
-          <span class="text-slate-400 dark:text-slate-500 text-xs mr-1">Filtrar por estado:</span>
-          <button class="stat-filter-btn active px-2.5 py-1 rounded-md bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 font-bold transition-colors cursor-pointer" data-status="all">
-            Todos ({promisesStats.total})
-          </button>
-          <button class="stat-filter-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 transition-colors cursor-pointer" data-status="cumplida">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-            <span>Cumplidas ({promisesStats.fulfilled})</span>
-          </button>
-          <button class="stat-filter-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 text-amber-800 dark:text-amber-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 border border-amber-200 dark:border-amber-800 transition-colors cursor-pointer" data-status="en_progreso">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-500" aria-hidden="true"></span>
-            <span>En progreso ({promisesStats.inProgress})</span>
-          </button>
-          <button class="stat-filter-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 text-orange-800 dark:text-orange-300 hover:bg-orange-50 dark:hover:bg-orange-950/40 border border-orange-200 dark:border-orange-800 transition-colors cursor-pointer" data-status="en_pausa">
-            <span class="w-1.5 h-1.5 rounded-full bg-orange-500" aria-hidden="true"></span>
-            <span>En pausa ({promisesStats.paused})</span>
-          </button>
-          <button class="stat-filter-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 text-rose-800 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200 dark:border-rose-800 transition-colors cursor-pointer" data-status="incumplida">
-            <span class="w-1.5 h-1.5 rounded-full bg-rose-500" aria-hidden="true"></span>
-            <span>Incumplidas ({promisesStats.broken})</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Active Promises Filter Banner Indicator -->
-      <div id="promises-filter-banner" class="hidden items-center justify-between p-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-sans">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-slate-900 dark:bg-white motion-safe:animate-pulse" aria-hidden="true"></span>
-          <span>Filtro activo de promesas: <strong id="promises-filter-text"></strong></span>
-        </div>
-        <button id="clear-promises-filter-btn" class="text-xs font-bold text-slate-900 dark:text-white underline hover:no-underline cursor-pointer">
-          Restablecer todas las promesas
-        </button>
-      </div>
-
-      <!-- Promises Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="promises-container">
-        {allPromises.map((promise) => (
-          <PromiseCard promise={promise} />
-        ))}
-      </div>
-
-      <!-- Promises Pagination Toolbar (Paginado de a 4 promesas) -->
-      <div id="promises-pagination" class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-5 border-t border-slate-200 dark:border-slate-800 text-xs font-sans">
-        <div id="promises-pagination-label" class="text-slate-500 dark:text-slate-400 text-xs">
-          Mostrando 1-4 de {allPromises.length} promesas auditadas
-        </div>
-
-        <div class="flex items-center gap-1.5">
-          <button
-            type="button"
-            id="promises-prev-btn"
-            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-xs transition-colors cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
-            disabled
-          >
-            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
-            <span>Anterior</span>
-          </button>
-
-          <div id="promises-page-indicators" class="flex items-center gap-1 px-1">
-            <!-- Rendered by JS -->
-          </div>
-
-          <button
-            type="button"
-            id="promises-next-btn"
-            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium text-xs transition-colors cursor-pointer disabled:opacity-30 disabled:pointer-events-none"
-          >
-            <span>Siguiente</span>
-            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Empty state if no promise matches filter -->
-      <div id="promises-empty-state" class="hidden text-center py-12 px-4 rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/40 space-y-3">
-        <div class="flex justify-center text-slate-400" aria-hidden="true">
-          <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-        </div>
-        <h4 class="font-editorial text-lg font-bold text-slate-900 dark:text-slate-100">
-          No se encontraron promesas para el filtro seleccionado
-        </h4>
-        <p class="text-xs text-slate-500 dark:text-slate-400 font-sans max-w-md mx-auto">
-          Probá seleccionando otro dirigente o limpiando el término de búsqueda para ver los compromisos auditados.
-        </p>
+        <a
+          href="/promesas"
+          class="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-ink text-canvas font-mono text-xs font-semibold hover:opacity-90 transition-opacity"
+        >
+          <span>Abrir Promesómetro completo ({allPromises.length})</span>
+          <span aria-hidden="true">→</span>
+        </a>
       </div>
     </section>
   </div>

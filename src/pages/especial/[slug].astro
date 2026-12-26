@@ -30,10 +30,15 @@ if (!special) {
   return new Response('Especial internacional no encontrado', { status: 404 });
 }
 
-Astro.response.headers.set('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=600');
-
 const specialState = await getActiveInternationalSpecialState();
 const isCurrentlyActive = specialState.activeSpecial?.slug === special.slug;
+
+Astro.response.headers.set(
+  'Cache-Control',
+  isCurrentlyActive
+    ? 'public, s-maxage=300, stale-while-revalidate=900'
+    : 'public, s-maxage=86400, stale-while-revalidate=604800'
+);
 
 const [cloudClusters, liveArticles, foreignArticles, specialFeedArticles, lastSyncIso] =
   await Promise.all([

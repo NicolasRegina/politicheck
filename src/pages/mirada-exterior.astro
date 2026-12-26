@@ -9,7 +9,7 @@ import { getNewsClustersFromSupabase } from '../services/supabase';
 import { getActiveInternationalSpecialState } from '../services/internationalSpecials';
 
 export const prerender = false;
-Astro.response.headers.set('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=900');
+Astro.response.headers.set('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=3600');
 
 const [foreignArticles, cachedForeignClusters, cloudClusters, lastSyncIso, specialState] = await Promise.all([
   getCachedForeignArticlesAsync(),
