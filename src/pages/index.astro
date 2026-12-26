@@ -17,6 +17,7 @@ import { getPromisesWithLiveVotes, getPromisesStats } from '../services/promises
 import { getPolitician } from '../data/politicians';
 import { getOptimizedImageUrl } from '../utils/image';
 import { deduplicateStoryClusters } from '../utils/clusterDedup';
+import { getOutletMeta } from '../utils/outlets';
 import { getActiveInternationalSpecialState } from '../services/internationalSpecials';
 
 export const prerender = false;
@@ -169,6 +170,23 @@ const blindspotStories = storiesToDisplay
   })
   .slice(0, 2);
 
+// Instant 5-second contrast preview: 1 literal headline from each pole on the lead story
+const findPoleSample = (pole: 'oficialismo' | 'oposicion') => {
+  const articles = leadStory?.articles || [];
+  const matches = articles.filter(
+    (a) => Boolean(a?.outletId) && getOutletMeta(a.outletId).baselineLeaning === pole
+  );
+  return matches.find((a) => getOutletMeta(a.outletId).category === 'nacional') || matches[0];
+};
+const leadOfiSample = findPoleSample('oficialismo');
+const leadOpoSample = findPoleSample('oposicion');
+const contrastSamples = leadStory && leadOfiSample && leadOpoSample
+  ? [
+      { sample: leadOfiSample, label: 'Oficialismo' },
+      { sample: leadOpoSample, label: 'Oposición' },
+    ]
+  : [];
+
 ---
 
 <Layout 
@@ -179,8 +197,38 @@ const blindspotStories = storiesToDisplay
   stories={storiesToDisplay} 
   serverSyncIso={lastSyncIso}
 >
-  <!-- VIEW 1: Temas del Día (Agenda Radar + Blindspots + Lead story + live rail + secondary grid) -->
+  <!-- VIEW 1: Temas del Día (Compact Hero + Agenda Radar + Blindspots + Lead story + live rail + secondary grid) -->
   <div id="view-temas-del-dia" class="view-content space-y-8">
+    <!-- Compact Editorial Value-Prop Hero (5-Second Clarity Test, ADR-0008) -->
+    <section class="bg-surface border border-rule rounded-md px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5" aria-label="Qué es Politicheck">
+      <div class="space-y-1 max-w-3xl">
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
+          31 medios · Tiempo real · Sin bandera partidaria
+        </p>
+        <h2 class="font-editorial text-xl sm:text-2xl lg:text-[1.65rem] font-bold text-ink leading-[1.12] tracking-tight">
+          La misma noticia, contada por todos los lados.
+        </h2>
+        <p class="text-xs sm:text-sm text-ink-secondary font-sans leading-snug">
+          Comparamos cómo titulan 31 medios nacionales e internacionales (oficialismo, centro y oposición) —sin decirte qué pensar— y te mostramos quién es el dueño de cada uno.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0 font-sans text-xs">
+        <a
+          href="#grand-opening-header"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-ink text-canvas font-semibold hover:opacity-90 transition-opacity"
+        >
+          <span>Ver comparación del día</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a
+          href="/metodologia"
+          class="inline-flex items-center gap-1 px-3 py-2 rounded-md border border-rule bg-surface-muted text-ink-secondary hover:text-ink hover:border-ink transition-colors font-medium"
+        >
+          <span>¿Cómo funciona?</span>
+        </a>
+      </div>
+    </section>
+
     {/* Track B: Termómetro de Portada / Radar de Agenda del Día */}
     <AgendaRadar stories={storiesToDisplay} />
 
@@ -193,7 +241,7 @@ const blindspotStories = storiesToDisplay
               Puntos Ciegos del Día
             </span>
             <span class="text-xs font-sans text-ink-muted">
-              Historias cubiertas en ≥75% por un solo polo editorial
+              Temas que casi solo cubre un lado (≥75% de un mismo sector)
             </span>
           </div>
           <span class="font-mono text-[11px] text-ink-muted">
@@ -233,12 +281,33 @@ const blindspotStories = storiesToDisplay
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
       <!-- Left Column: The Grand Lead Story (Apertura de Portada) -->
       <div class="lg:col-span-8 space-y-4">
-        <div id="grand-opening-header" class="flex items-center justify-between text-xs font-sans text-slate-500 dark:text-slate-400 mb-1 border-b border-slate-200 dark:border-slate-800 pb-2">
+        <div id="grand-opening-header" class="scroll-mt-20 flex items-center justify-between text-xs font-sans text-ink-muted mb-1 border-b border-rule pb-2">
           <span class="flex items-center gap-2">
-            <span class="font-bold text-slate-900 dark:text-slate-100 text-xs">Gran apertura de tapa</span>
+            <span class="font-bold text-ink text-xs">Tema del día · Compará los titulares</span>
           </span>
-          <span class="hidden sm:inline">Contraste simultáneo de redacciones</span>
+          <span class="hidden sm:inline">Misma noticia en medios opuestos</span>
         </div>
+
+        {contrastSamples.length === 2 && (
+          <div class="bg-surface border border-rule rounded-md overflow-hidden" aria-label="Contraste directo de titulares">
+            <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-rule">
+              {contrastSamples.map(({ sample, label }) => (
+                <a
+                  href={`/historia/${leadStory.id}#comparativa`}
+                  class="p-3.5 hover:bg-surface-muted/60 transition-colors space-y-1 block"
+                >
+                  <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                    <span class="font-semibold text-ink">Así tituló {sample.outletName}</span>
+                    <span>{label}</span>
+                  </div>
+                  <p class="font-editorial text-sm font-semibold text-ink leading-snug line-clamp-2">
+                    “{sample.title}”
+                  </p>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
 
         <!-- Filter Status Banner (Shown when a category is selected) -->
         <div id="filter-status-banner" class="hidden p-3.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-sans text-slate-700 dark:text-slate-300 items-center justify-between">
@@ -305,7 +374,7 @@ const blindspotStories = storiesToDisplay
                 Último Momento
               </span>
             </div>
-          <span class="text-[11px] text-slate-500 dark:text-slate-400">Feeds oficiales RSS</span>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">En vivo de las redacciones</span>
         </div>
 
         <!-- Wire Items List -->
@@ -340,8 +409,8 @@ const blindspotStories = storiesToDisplay
         <h3 id="secondary-stories-heading" class="font-editorial text-xl sm:text-2xl font-bold text-slate-950 dark:text-white tracking-tight">
           Temas destacados en portada
         </h3>
-        <span class="text-xs font-sans text-slate-500 dark:text-slate-400">
-          Enfoques cruzados por redacción
+        <span class="text-xs font-sans text-ink-muted">
+          Misma noticia, distintos titulares
         </span>
       </div>
 
@@ -386,9 +455,9 @@ const blindspotStories = storiesToDisplay
     <section id="metodologia" class="deferred-section bg-surface border border-rule rounded-md p-5 sm:p-6 space-y-4">
       <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-3">
         <h2 class="font-editorial text-lg sm:text-xl font-bold text-ink">
-          Observatorio Electoral y Transparencia
+          Además en Politicheck
         </h2>
-        <span class="font-mono text-[11px] text-ink-muted">31 redacciones · RSS oficial</span>
+        <span class="font-mono text-[11px] text-ink-muted">Dueños · Promesas · Políticos · Metodología</span>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-sans leading-relaxed">
@@ -423,14 +492,19 @@ const blindspotStories = storiesToDisplay
 
         <div class="p-4 rounded-md bg-surface-muted/70 border border-rule flex flex-col justify-between gap-2">
           <div class="space-y-1">
-            <h3 class="font-bold text-ink text-xs">Metodología y Auditoría Tripartita</h3>
+            <h3 class="font-bold text-ink text-xs">Ficha de políticos y cómo lo medimos</h3>
             <p class="text-ink-secondary">
-              Fórmula matemática del espectro, calidad factual y acceso directo a los 31 feeds RSS públicos monitoreados.
+              Perfiles neutrales de dirigentes argentinos, cómo calculamos cada polo y acceso a las 31 fuentes públicas.
             </p>
           </div>
-          <a href="/metodologia" class="inline-flex items-center gap-1 font-semibold text-accent hover:underline pt-1">
-            <span>Ver metodología completa →</span>
-          </a>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1">
+            <a href="/politicos" class="inline-flex items-center gap-1 font-semibold text-accent hover:underline">
+              <span>Ficha de políticos →</span>
+            </a>
+            <a href="/metodologia" class="inline-flex items-center gap-1 font-semibold text-accent hover:underline">
+              <span>Cómo lo medimos →</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
