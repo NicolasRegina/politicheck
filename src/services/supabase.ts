@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { sanitizeStoryCluster } from '../utils/htmlEntities';
 import type { ChatChannel, ChatMessage, ForumComment, ForumAuthorRole } from '../types';
 import { MemoryTtlCache } from './cache.ts';
 import {
@@ -443,7 +444,7 @@ export async function getNewsClustersFromSupabase(
           .filter((t: number) => !isNaN(t) && t > 0);
         const accurateTimestamp = meta.timestamp || (articleTimes.length > 0 ? Math.max(...articleTimes) : new Date(row.updated_at).getTime());
 
-        return {
+        return sanitizeStoryCluster({
           id: row.id,
           isLeadStory: false,
           kicker: meta.kicker || (row.category === 'Internacional' ? 'MIRADA EXTERIOR' : 'EN COBERTURA'),
@@ -457,7 +458,7 @@ export async function getNewsClustersFromSupabase(
           spectrum: row.spectrum,
           articles: row.articles || [],
           aiComparisonNotice: meta.aiComparisonNotice || ''
-        };
+        });
       });
 
       // Rank stories by Editorial Score (Most relevant multi-outlet news of today first)
@@ -503,7 +504,7 @@ export async function getStoryClusterByIdFromSupabase(id: string): Promise<any |
     const firstArticleImg = Array.isArray(row.articles) && row.articles[0]?.imageUrl;
     const defaultImg = row.category === 'Economía' ? '/images/regalias.jpg' : row.category === 'Sociedad' ? '/images/universidad.jpg' : '/images/malvinas.jpg';
 
-    return {
+    return sanitizeStoryCluster({
       id: row.id,
       isLeadStory: meta.isLeadStory === true,
       kicker: meta.kicker || (row.category === 'Internacional' ? 'MIRADA EXTERIOR' : 'EN COBERTURA'),
@@ -516,7 +517,7 @@ export async function getStoryClusterByIdFromSupabase(id: string): Promise<any |
       spectrum: row.spectrum,
       articles: row.articles || [],
       aiComparisonNotice: meta.aiComparisonNotice || ''
-    };
+    });
   } catch (err: any) {
     console.error('[Supabase] Exception loading story cluster by ID:', err.message);
     return null;

@@ -18,6 +18,7 @@ import { getPolitician } from '../data/politicians';
 import { getOptimizedImageUrl } from '../utils/image';
 import { deduplicateStoryClusters } from '../utils/clusterDedup';
 import { getOutletMeta } from '../utils/outlets';
+import { cleanHtmlText } from '../utils/htmlEntities';
 import { getActiveInternationalSpecialState } from '../services/internationalSpecials';
 
 export const prerender = false;
@@ -301,7 +302,7 @@ const contrastSamples = leadStory && leadOfiSample && leadOpoSample
                     <span>{label}</span>
                   </div>
                   <p class="font-editorial text-sm font-semibold text-ink leading-snug line-clamp-2">
-                    “{sample.title}”
+                    “{cleanHtmlText(sample.title)}”
                   </p>
                 </a>
               ))}

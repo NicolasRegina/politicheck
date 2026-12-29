@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Article } from '../../types';
+import { sanitizeArticle } from '../../utils/htmlEntities';
 import { getStandardRssFeeds, getSpecialRssFeeds } from './sources';
 import { parseFeed } from './parser';
 import { isRelevantToArgentina } from './filters';
@@ -129,7 +130,7 @@ export function getCachedArticles(): Article[] {
     if (fs.existsSync(CACHE_FILE_PATH)) {
       const content = fs.readFileSync(CACHE_FILE_PATH, 'utf-8');
       const data: SyncResult = JSON.parse(content);
-      return data.articles || [];
+      return (data.articles || []).map(sanitizeArticle);
     }
   } catch (err) {
     console.warn('[RSS Sync] Could not read cache file, fallback to empty:', err);
@@ -142,7 +143,7 @@ export async function getCachedArticlesAsync(): Promise<Article[]> {
     const { getLiveArticlesFromSupabase } = await import('../supabase');
     const cloudFeed = await getLiveArticlesFromSupabase();
     if (cloudFeed && cloudFeed.articles.length > 0) {
-      return cloudFeed.articles;
+      return cloudFeed.articles.map(sanitizeArticle);
     }
   } catch (err) {
     console.warn('[RSS Sync] Cloud feed read error, fallback to local:', err);
@@ -154,7 +155,7 @@ export function getCachedForeignArticles(): Article[] {
   try {
     if (fs.existsSync(FOREIGN_CACHE_FILE_PATH)) {
       const content = fs.readFileSync(FOREIGN_CACHE_FILE_PATH, 'utf-8');
-      return JSON.parse(content) || [];
+      return ((JSON.parse(content) || []) as Article[]).map(sanitizeArticle);
     }
   } catch (err) {
     console.warn('[RSS Sync] Could not read foreign cache file, fallback to empty:', err);
@@ -167,7 +168,7 @@ export async function getCachedForeignArticlesAsync(): Promise<Article[]> {
     const { getLiveForeignArticlesFromSupabase } = await import('../supabase');
     const cloudForeign = await getLiveForeignArticlesFromSupabase();
     if (cloudForeign && cloudForeign.articles.length > 0) {
-      return cloudForeign.articles;
+      return cloudForeign.articles.map(sanitizeArticle);
     }
   } catch (err) {
     console.warn('[RSS Sync] Cloud foreign feed read error, fallback to local:', err);

@@ -2,6 +2,7 @@
 import type { Article } from '../types';
 import { getOutletMeta } from '../utils/outlets';
 import { getOptimizedImageUrl } from '../utils/image';
+import { cleanHtmlText } from '../utils/htmlEntities';
 
 interface Props {
   article: Article;
@@ -9,6 +10,8 @@ interface Props {
 
 const { article } = Astro.props;
 const outletMeta = getOutletMeta(article.outletId);
+const cleanTitle = cleanHtmlText(article.title);
+const cleanSnippet = cleanHtmlText(article.snippet);
 const optimizedThumbnailUrl = article.imageUrl ? getOptimizedImageUrl(article.imageUrl, 160, 65) : '';
 ---
 
@@ -24,7 +27,7 @@ const optimizedThumbnailUrl = article.imageUrl ? getOptimizedImageUrl(article.im
         <img 
           src={optimizedThumbnailUrl} 
           data-original-src={article.imageUrl}
-          alt={article.title}
+          alt={cleanTitle}
           loading="lazy"
           decoding="async"
           width="96"
@@ -55,12 +58,12 @@ const optimizedThumbnailUrl = article.imageUrl ? getOptimizedImageUrl(article.im
       </div>
 
       <h4 class="font-editorial text-sm sm:text-base font-bold text-slate-900 group-hover:text-black dark:text-slate-100 dark:group-hover:text-white leading-snug transition-colors line-clamp-2">
-        {article.title}
+        {cleanTitle}
       </h4>
 
-      {article.snippet && (
+      {cleanSnippet && (
         <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2 font-sans">
-          {article.snippet}
+          {cleanSnippet}
         </p>
       )}
     </div>

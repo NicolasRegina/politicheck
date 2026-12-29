@@ -1,6 +1,7 @@
 ---
 import type { Article } from '../types';
 import { getOutletMeta } from '../utils/outlets';
+import { cleanHtmlText } from '../utils/htmlEntities';
 
 interface Props {
   articles: Article[];
@@ -23,7 +24,12 @@ const FUNDING_LABELS: Record<string, string> = {
   independiente_suscripcion: 'Independiente',
 };
 
-const enrichedArticles = articles.map((art) => {
+const enrichedArticles = articles.map((rawArt) => {
+  const art = {
+    ...rawArt,
+    title: cleanHtmlText(rawArt.title),
+    snippet: cleanHtmlText(rawArt.snippet),
+  };
   const outlet = getOutletMeta(art.outletId);
   return {
     art,

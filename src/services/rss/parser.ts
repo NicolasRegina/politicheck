@@ -1,37 +1,7 @@
 import type { Article } from '../../types';
 import type { RssFeedConfig } from './sources';
 import { isValidNewsImageUrl } from '../../utils/image';
-
-// HTML Entity decoder helper
-function decodeHtmlEntities(str: string): string {
-  return str
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;/g, "'")
-    .replace(/&#039;/g, "'")
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&aacute;/g, 'á')
-    .replace(/&eacute;/g, 'é')
-    .replace(/&iacute;/g, 'í')
-    .replace(/&oacute;/g, 'ó')
-    .replace(/&uacute;/g, 'ú')
-    .replace(/&ntilde;/g, 'ñ')
-    .replace(/&Aacute;/g, 'Á')
-    .replace(/&Eacute;/g, 'É')
-    .replace(/&Iacute;/g, 'Í')
-    .replace(/&Oacute;/g, 'Ó')
-    .replace(/&Uacute;/g, 'Ú')
-    .replace(/&Ntilde;/g, 'Ñ');
-}
-
-// Clean string from CDATA and HTML tags
-function cleanText(raw: string): string {
-  if (!raw) return '';
-  const withoutCdata = raw.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/gi, '$1');
-  const withoutTags = withoutCdata.replace(/<[^>]+>/g, ' ');
-  return decodeHtmlEntities(withoutTags).replace(/\s+/g, ' ').trim();
-}
+import { cleanHtmlText } from '../../utils/htmlEntities';
 
 // Format pubDate into clean news format (e.g. "21:25 hs" or "Hace 15 min")
 function formatPubDate(rawDate: string): string {
@@ -92,7 +62,8 @@ function extractImageUrl(itemXml: string): string | undefined {
   }
 
   const validRaw = candidates.find((u) => isValidNewsImageUrl(u));
-  return validRaw ? optimizeMediaImageUrl(validRaw, 800) : undefined;
+  const decodedRaw = validRaw ? validRaw.replace(/&amp;/g, '&').trim() : undefined;
+  return decodedRaw ? optimizeMediaImageUrl(decodedRaw, 800) : undefined;
 }
 
 // Filter out non-civic/non-political content (sports fixtures, entertainment gossip, horoscopes, or foreign non-Argentine local hubs)
@@ -196,10 +167,10 @@ export async function parseFeed(config: RssFeedConfig, timeoutMs = 8000): Promis
       const descMatch = itemXml.match(/<description>([\s\S]*?)<\/description>/i);
       const pubDateMatch = itemXml.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || itemXml.match(/<dc:date>([\s\S]*?)<\/dc:date>/i);
 
-      const title = cleanText(titleMatch ? titleMatch[1] : '');
-      const rawLink = cleanText(linkMatch ? linkMatch[1] : '');
-      const snippet = cleanText(descMatch ? descMatch[1] : '').slice(0, 200);
-      const pubDate = cleanText(pubDateMatch ? pubDateMatch[1] : '');
+      const title = cleanHtmlText(titleMatch ? titleMatch[1] : '');
+      const rawLink = cleanHtmlText(linkMatch ? linkMatch[1] : '');
+      const snippet = cleanHtmlText(descMatch ? descMatch[1] : '').slice(0, 200);
+      const pubDate = cleanHtmlText(pubDateMatch ? pubDateMatch[1] : '');
       const imageUrl = extractImageUrl(itemXml);
 
       let articleTimestamp = 0;
