@@ -77,14 +77,14 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
       'Comscore MMX',
       'Comisión Nacional de Valores (CNV)'
     ],
-    metaTitle: 'Mapa de Medios en Argentina: Grupos Económicos, Dueños y Sesgo',
-    metaDescription: 'Radiografía completa del ecosistema de medios en Argentina: Grupo Clarín, La Nación, Infobae, Indalo, Octubre, medios independientes, financiamiento y sesgo editorial.',
+    metaTitle: 'Mapa de Medios Argentina: Dueños de 31 Redacciones',
+    metaDescription: 'Dueños reales, sociedades y sesgo de Clarín, La Nación, Infobae, C5N, América TV, Página 12 y 25 medios más en Argentina. Datos verificados.',
     canonicalUrl: 'https://www.politicheck.com.ar/guias/mapa-de-medios-argentina',
     targetSnippet: 'El ecosistema de medios en Argentina se articula en torno a conglomerados privados concentrados (Clarín, La Nación, Infobae, Indalo, América), el sector sindical-partidario (Octubre), los medios públicos estatales y una creciente red de nativos digitales independientes financiados por membresías y suscripciones (Cenital, elDiarioAR).',
     faq: [
       {
         question: '¿Cuáles son los principales grupos de medios en Argentina?',
-        answer: 'Los principales conglomerados privados son Grupo Clarín (Clarín, TN, Mitre), Grupo La Nación (La Nación, LN+), TXH Medios (Infobae), Grupo Indalo (C5N, Ámbito), Grupo América (América TV, A24, La Red) y Editorial Perfil (Perfil, Noticias, Net TV). En el sector sindical destaca Grupo Octubre (Página 12, Canal 9).'
+        answer: 'Los principales conglomerados privados son Grupo Clarín (Clarín, TN, Mitre), Grupo La Nación (La Nación, LN+), THX Medios (Infobae), Grupo Indalo (C5N, Ámbito), Grupo América (América TV, A24, La Red) y Editorial Perfil (Perfil, Noticias, Net TV). En el sector sindical destaca Grupo Octubre (Página 12, Canal 9).'
       },
       {
         question: '¿Cómo impactó la eliminación de la pauta publicitaria oficial en 2024?',
@@ -153,7 +153,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
             <!-- Infobae -->
             <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0C101A] space-y-2">
               <div class="flex items-center justify-between">
-                <span class="font-bold text-sm text-slate-900 dark:text-white">3. TXH Medios / Infobae</span>
+                <span class="font-bold text-sm text-slate-900 dark:text-white">3. THX Medios / Infobae</span>
                 <a href="/guias/quien-es-el-dueno-de-infobae" class="text-xs font-mono font-semibold text-sky-600 dark:text-sky-400 hover:underline">Ver investigación monográfica →</a>
               </div>
               <p class="text-slate-600 dark:text-slate-400"><strong>Controlante:</strong> Daniel Hadad.</p>
@@ -306,7 +306,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
                 </tr>
                 <tr>
                   <td class="p-3 font-bold text-slate-900 dark:text-white">Infobae</td>
-                  <td class="p-3">TXH Medios (Hadad)</td>
+                  <td class="p-3">THX Medios (Hadad)</td>
                   <td class="p-3">Corporativo</td>
                   <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-mono bg-blue-500/10 text-blue-600 dark:text-blue-400">Centro-Derecha</span></td>
                   <td class="p-3">Alta</td>
@@ -452,8 +452,8 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
       'Media Ownership Monitor (MOM / Reporteros Sin Fronteras)',
       'AllSides & Media Bias/Fact Check (MBFC)'
     ],
-    metaTitle: '¿Quién es el Dueño de Clarín y TN? Accionistas y Grupo Clarín',
-    metaDescription: 'Héctor Magnetto, Aranda, Pagliaro y los herederos Noble controlan Grupo Clarín (TN, El Trece). Accionistas reales, estructura y sesgo editorial.',
+    metaTitle: 'Dueño de Clarín y TN: Grupo Clarín S.A. y GC Dominio',
+    metaDescription: 'Clarín, TN y El Trece pertenecen a Grupo Clarín S.A., controlado por GC Dominio S.A. (70,99% votos: Magnetto, Noble, Aranda y Pagliaro).',
     canonicalUrl: 'https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-clarin',
     targetSnippet: 'El diario Clarín pertenece al Grupo Clarín S.A. Su control accionario mayoritario está en manos de Héctor Magnetto, José Antonio Aranda, Lucio Pagliaro y los herederos de Ernestina Herrera de Noble mediante la sociedad GC Dominio S.A. (70,99% de derechos de voto).',
     faq: [
@@ -611,8 +611,8 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
       'Media Ownership Monitor (MOM / Reporteros Sin Fronteras)',
       'AllSides & Media Bias/Fact Check (MBFC)'
     ],
-    metaTitle: '¿Quién es el Dueño de La Nación y LN+? Familia Saguier y Accionistas',
-    metaDescription: 'La familia Saguier (MNMS Holding) controla Diario La Nación y La Nación Más (LN+). Accionistas, vínculo con Mitre y su línea editorial en Argentina.',
+    metaTitle: 'Dueño de La Nación y LN+: Familia Saguier y S.A.',
+    metaDescription: 'S.A. La Nación y LN+ están bajo control de la familia Saguier (MNMS Holding). Historia societaria, vínculo con Mitre y línea editorial.',
     canonicalUrl: 'https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-la-nacion',
     targetSnippet: 'El diario La Nación y la señal LN+ pertenecen a S.A. La Nación, controlada mayoritariamente por la familia Saguier (a través de MNMS Holding), descendientes de Josefina Mitre, junto a inversores privados del ámbito financiero.',
     faq: [
@@ -768,14 +768,14 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
       'Media Ownership Monitor (MOM / Reporteros Sin Fronteras)',
       'AllSides & Media Bias/Fact Check (MBFC)'
     ],
-    metaTitle: '¿Quién es el Dueño de Infobae? Daniel Hadad y Sesgo Editorial',
-    metaDescription: 'Daniel Hadad es el dueño de Infobae. Conocé a quién pertenece, cómo se financia sin muro de pago y si su línea editorial es de centro, derecha o izquierda.',
+    metaTitle: 'Infobae: Dueño (Daniel Hadad) y Sesgo Auditado',
+    metaDescription: 'Infobae pertenece 100% a Daniel Hadad (THX Medios). Desglose de su sesgo en política local vs. exterior, auditoría factual y financiamiento.',
     canonicalUrl: 'https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-infobae',
     targetSnippet: 'El portal Infobae pertenece en su totalidad al periodista y empresario Daniel Hadad, quien lo fundó en 2002. Opera como un medio nativo digital sin rotativas de papel, con redacciones activas en Argentina, México, Colombia, España, Perú y Estados Unidos.',
     faq: [
       {
         question: '¿Quién es el dueño del portal Infobae?',
-        answer: 'Infobae pertenece en su totalidad al periodista y empresario argentino Daniel Hadad a través de las sociedades Infobae América y TXH Medios, ejerciendo la presidencia ejecutiva y la conducción editorial.'
+        answer: 'Infobae pertenece en su totalidad al periodista y empresario argentino Daniel Hadad a través de las sociedades Infobae América y THX Medios, ejerciendo la presidencia ejecutiva y la conducción editorial.'
       },
       {
         question: '¿Infobae es de derecha o de izquierda?',
@@ -800,7 +800,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
     ],
     content: {
       leadHtml: `<p class="text-base sm:text-lg leading-relaxed text-slate-800 dark:text-slate-200">
-        <strong>¿Quién es el dueño de Infobae?</strong> El portal de noticias Infobae pertenece en su totalidad al periodista y empresario argentino <strong>Daniel Hadad</strong>, quien lo fundó en el año 2002. A diferencia de conglomerados tradicionales como Grupo Clarín o S.A. La Nación, Infobae nació como un medio <strong>100% nativo digital</strong>, sin edición impresa en papel. Hadad conserva el control accionario absoluto y la presidencia ejecutiva del grupo matriz (Infobae América / TXH Medios), con redacciones periodísticas propias en <strong>Argentina, México, Colombia, España, Perú y Estados Unidos (Miami)</strong>.
+        <strong>¿Quién es el dueño de Infobae?</strong> El portal de noticias Infobae pertenece en su totalidad al periodista y empresario argentino <strong>Daniel Hadad</strong>, quien lo fundó en el año 2002. A diferencia de conglomerados tradicionales como Grupo Clarín o S.A. La Nación, Infobae nació como un medio <strong>100% nativo digital</strong>, sin edición impresa en papel. Hadad conserva el control accionario absoluto y la presidencia ejecutiva del grupo matriz (Infobae América / THX Medios), con redacciones periodísticas propias en <strong>Argentina, México, Colombia, España, Perú y Estados Unidos (Miami)</strong>.
       </p>
       <p class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
         Su modelo representa el caso más exitoso de internacionalización de un medio digital nacido en el Cono Sur: un portal de acceso libre que compite de igual a igual en métricas de tráfico global frente a gigantes centenarios.
@@ -837,7 +837,7 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
                   <td class="p-3">Buenos Aires / Miami</td>
                 </tr>
                 <tr>
-                  <td class="p-3 font-semibold">Infobae América / TXH Medios</td>
+                  <td class="p-3 font-semibold">Infobae América / THX Medios</td>
                   <td class="p-3">Holding paraguas regional</td>
                   <td class="p-3 font-mono">100% filial</td>
                   <td class="p-3">Delaware (EE.UU.) y CABA</td>
@@ -907,8 +907,8 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
       'Fallo del Tribunal Oral Federal N° 3 (Causa Oil Combustibles)',
       'Comscore MMX Multi-Platform'
     ],
-    metaTitle: '¿Quién es el Dueño de C5N y Ámbito Financiero? Grupo Indalo',
-    metaDescription: 'Cristóbal López y Fabián De Sousa (Grupo Indalo) controlan C5N y Ámbito Financiero. Historia, causas judiciales, accionistas y línea editorial.',
+    metaTitle: 'Dueño de C5N y Ámbito: Grupo Indalo (López y De Sousa)',
+    metaDescription: 'C5N y Ámbito Financiero (Editorial Amfin S.A.) integran el Grupo Indalo de Cristóbal López y Fabián De Sousa. Accionistas, causas y sesgo.',
     canonicalUrl: 'https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-ambito-financiero',
     targetSnippet: 'Ámbito Financiero y C5N pertenecen al Grupo Indalo, conglomerado empresarial controlado por Cristóbal López y Fabián De Sousa a través de South Media Investments y Editorial Amfin S.A.',
     faq: [
@@ -1060,8 +1060,8 @@ export const GUIAS_ARTICLES: GuiaArticle[] = [
       'Inspección General de Justicia (IGJ)',
       'Balances Corporativos de El Cronista Comercial S.A.'
     ],
-    metaTitle: '¿Quién es el Dueño de América TV, A24 y El Cronista? Grupo América',
-    metaDescription: 'Daniel Vila, José Luis Manzano y Claudio Belocopitt son los dueños de América TV, A24, Radio La Red y El Cronista. Composición accionaria y sesgo.',
+    metaTitle: 'Dueño de América TV y A24: Grupo América y El Cronista',
+    metaDescription: 'América TV, A24, La Red y El Cronista Comercial S.A. pertenecen al Grupo América (Daniel Vila, José Luis Manzano y Claudio Belocopitt).',
     canonicalUrl: 'https://www.politicheck.com.ar/guias/quien-es-el-dueno-de-grupo-america-el-cronista',
     targetSnippet: 'Grupo América es controlado por Daniel Vila y José Luis Manzano, junto a Claudio Belocopitt (Swiss Medical, 40% en TV). Opera América TV, A24, Radio La Red y El Cronista Comercial.',
     faq: [

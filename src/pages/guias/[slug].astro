@@ -94,7 +94,7 @@ const faqSchema = guia.faq.length > 0 ? {
 ---
 
 <Layout 
-  title={`${guia.title} • Politicheck`}
+  title={guia.metaTitle || `${guia.title} • Politicheck`}
   description={guia.metaDescription}
   canonicalUrl={pageUrl}
   ogType="article"
@@ -243,6 +243,17 @@ const faqSchema = guia.faq.length > 0 ? {
       </div>
       <div set:html={guia.content.leadHtml} />
     </div>
+
+    <!-- Mobile Clarity Bridge (85.7% of organic Search clicks land in /guias/*) -->
+    <a
+      href="/"
+      class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-md border border-rule bg-surface hover:border-ink transition-colors text-xs font-sans"
+    >
+      <span class="text-ink-secondary">
+        <strong class="text-ink font-semibold">¿Llegaste por Google?</strong> En Politicheck también comparamos cómo titulan hoy 31 medios la misma noticia.
+      </span>
+      <span class="font-mono font-semibold text-accent shrink-0">Comparar noticias →</span>
+    </a>
 
     <!-- Collapsible Table of Contents (TOC) -->
     {guia.content.sections.length > 2 && (

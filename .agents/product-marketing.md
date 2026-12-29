@@ -1,8 +1,8 @@
 # Product Marketing Context — Politicheck
 
-**Document version:** v2  
-**Last updated:** 2026-12-26  
-**Estado:** Borrador v2 ajustado con criterio de producto del fundador + feedback cualitativo de 1 usuario externo (audio 2026-12-25). **Las hipótesis de audiencia deben validarse con ≥ 5–10 usuarios sin contexto previo.**
+**Document version:** v3  
+**Last updated:** 2026-12-28  
+**Estado:** v3 actualizado con evidencia real de Google Search Console (21–27 dic. 2026, n=161 clics / 7.561 impresiones).
 
 ---
 
@@ -118,10 +118,13 @@ En Argentina, ante un mismo hecho (ej. una marcha de jubilados, una medida econ�
 
 | Date | Learning | Evidence | Applies to | Status |
 | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-28 | El 85,7% de los clics orgánicos (138/161) entran por `/guias/*` y el 80,7% desde móviles (`/` tuvo 0 clics / 36 imp): la claridad de 5 segundos debe vivir también en `/guias/[slug]` y `/politico/[slug]`. | Export GSC 7 días (21–27 dic. 2026, 161 clics / 7.561 imp). | SEO, `/guias/[slug]`, `/politico/[slug]` | `active` |
+| 2026-12-28 | Títulos con respuesta directa + razón social rinden mucho mejor en CTR: Gelatina logró 9,62% (107 clics, pos. 2,8) frente a 0,59% en Mapa de Medios (3.208 imp, pos. 4–6). | Export GSC 7 días (21–27 dic. 2026). | `src/data/guias.ts` (`metaTitle`/`metaDescription`) | `active` |
 | 2026-12-26 | Un usuario externo con buena predisposición no entiende de un vistazo qué resuelve la portada y necesita explicación verbal. | Audio de feedback cualitativo (2026-12-25, n=1). | Portada (`/`), pitch, onboarding | `watch` |
 
 ---
 
 ## Changelog
+- v3 (2026-12-28) — Incorporados aprendizajes reales de GSC (7 días, 21–27 dic. 2026: 161 clics, 85,7% vía `/guias/*`, 80,7% móvil) y estrategia de CTR + puente editorial en páginas satélite.
 - v2 (2026-12-26) — Ampliado `Target Audience` para incluir al lector politizado/partidario que monitorea cómo encuadra la vereda opuesta (anti-persona acotada al militante dogmático cerrado).
 - v1 (2026-12-26) — Borrador inicial auto-generado desde `CONTEXT.md`, portada en vivo y feedback de audio (2026-12-25). Pendiente de validación con ≥ 5–10 usuarios sin contexto previo.
