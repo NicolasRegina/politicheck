@@ -198,8 +198,8 @@ const contrastSamples = leadStory && leadOfiSample && leadOpoSample
   stories={storiesToDisplay} 
   serverSyncIso={lastSyncIso}
 >
-  <!-- VIEW 1: Temas del Día (Compact Hero + Agenda Radar + Blindspots + Lead story + live rail + secondary grid) -->
-  <div id="view-temas-del-dia" class="view-content space-y-8">
+  <!-- VIEW 1: Temas del Día (Compact Hero + Agenda Radar + Lead story/contrast + Live rail + Blindspots + Secondary grid) -->
+  <div id="view-temas-del-dia" class="view-content space-y-5 sm:space-y-6">
     <!-- Compact Editorial Value-Prop Hero (5-Second Clarity Test, ADR-0008) -->
     <section class="bg-surface border border-rule rounded-md px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5" aria-label="Qué es Politicheck">
       <div class="space-y-1 max-w-3xl">
@@ -233,7 +233,130 @@ const contrastSamples = leadStory && leadOfiSample && leadOpoSample
     {/* Track B: Termómetro de Portada / Radar de Agenda del Día */}
     <AgendaRadar stories={storiesToDisplay} />
 
-    {/* Feature #1 (ADR-0008): Puntos Ciegos del Día */}
+    <!-- SECTION 1: Grand Apertura & Wire Rail (8 cols / 4 cols) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: The Grand Lead Story (Apertura de Portada) -->
+      <div class="lg:col-span-8 space-y-4">
+        <div id="grand-opening-header" class="scroll-mt-20 flex items-center justify-between text-xs font-sans text-ink-muted mb-1 border-b border-rule pb-2">
+          <span class="flex items-center gap-2">
+            <span class="font-bold text-ink text-xs">Tema del día · Compará los titulares</span>
+          </span>
+          <span class="hidden sm:inline">Misma noticia en medios opuestos</span>
+        </div>
+
+        {contrastSamples.length === 2 && (
+          <div class="bg-surface border border-rule rounded-md overflow-hidden" aria-label="Contraste directo de titulares">
+            <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-rule">
+              {contrastSamples.map(({ sample, label }) => (
+                <a
+                  href={`/historia/${leadStory.id}#comparativa`}
+                  class="p-3.5 hover:bg-surface-muted/60 transition-colors space-y-1 block"
+                >
+                  <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
+                    <span class="font-semibold text-ink">Así tituló {sample.outletName}</span>
+                    <span>{label}</span>
+                  </div>
+                  <p class="font-editorial text-sm font-semibold text-ink leading-snug line-clamp-2">
+                    “{cleanHtmlText(sample.title)}”
+                  </p>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <!-- Filter Status Banner (Shown when a category is selected) -->
+        <div id="filter-status-banner" class="hidden p-3.5 rounded-md bg-surface-muted border border-rule text-xs font-sans text-ink-secondary items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span>Filtro por sección: <strong id="filter-status-text" class="text-ink font-bold"></strong></span>
+          </div>
+          <button type="button" id="clear-filter-btn" class="text-ink-muted hover:text-ink underline underline-offset-2 cursor-pointer">
+            Ver todas las secciones
+          </button>
+        </div>
+
+        <!-- News Search Feedback Banner -->
+        <div id="news-search-banner" class="hidden p-3.5 rounded-md bg-surface-muted border border-rule text-xs font-sans text-ink-secondary items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-accent motion-safe:animate-pulse" aria-hidden="true"></span>
+            <span id="news-search-text"></span>
+          </div>
+          <button type="button" id="clear-search-btn" class="text-ink-muted hover:text-ink underline underline-offset-2 cursor-pointer font-bold">
+            Limpiar búsqueda
+          </button>
+        </div>
+
+        <!-- News Empty State -->
+        <div id="news-empty-state" class="hidden p-8 text-center rounded-md bg-surface border border-dashed border-rule space-y-3">
+          <p class="font-editorial text-lg font-bold text-ink">
+            No se encontraron noticias que coincidan con tu búsqueda.
+          </p>
+          <p class="text-xs font-sans text-ink-muted max-w-md mx-auto">
+            Probá buscando términos clave como "dólar", "inflación", "Milei", "Kicillof", "justicia" o "universidad".
+          </p>
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-2">
+            <button 
+              type="button" 
+              id="reset-search-btn"
+              class="px-3.5 py-1.5 rounded-md bg-ink text-canvas font-sans text-xs font-semibold transition-opacity cursor-pointer hover:opacity-90"
+            >
+              Ver todas las noticias
+            </button>
+          </div>
+        </div>
+
+        <div id="lead-story-slot" class="w-full">
+          {leadStory ? (
+            <div id="grand-opening-card-wrapper" class="story-item" data-category={leadStory.category} data-text={`${leadStory.neutralHeadline} ${leadStory.summary} ${leadStory.articles.map((a: any) => a.title + ' ' + a.outletName).join(' ')}`}>
+              <StoryCard story={leadStory} />
+            </div>
+          ) : (
+            <div class="p-8 text-center rounded-md bg-surface border border-dashed border-rule text-xs font-sans text-ink-muted">
+              Sincronizando flujo de noticias oficiales...
+            </div>
+          )}
+        </div>
+      </div>
+
+      <!-- Right Column: Noticias de Último Momento (The Live Wire Rail) -->
+      <aside class="lg:col-span-4 space-y-4 bg-surface-muted/60 border border-rule rounded-md p-4 sm:p-5">
+        <div class="flex items-center justify-between text-xs font-sans border-b border-rule pb-3">
+            <div class="flex items-center gap-2">
+              <span class="relative flex h-2 w-2" aria-hidden="true">
+                <span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-60"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+              </span>
+              <span class="font-bold text-ink text-xs">
+                Último Momento
+              </span>
+            </div>
+          <span class="text-[11px] text-ink-muted">En vivo de las redacciones</span>
+        </div>
+
+        <!-- Wire Items List -->
+        <div class="space-y-3" id="wire-rail-list">
+          {liveRailArticles.map((article) => (
+            <div class="live-item" data-text={`${article.title} ${article.snippet} ${article.outletName}`}>
+              <LiveFeedItem article={article} />
+            </div>
+          ))}
+        </div>
+
+        <!-- Link to view full wire -->
+        <div class="pt-2 text-center">
+          <button 
+            type="button" 
+            onclick="document.querySelector('[data-tab=ultimo-momento]')?.click()"
+            class="w-full py-2 px-3 rounded-md bg-surface hover:border-ink border border-rule text-xs font-sans text-ink font-semibold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+          >
+            <span>Ver todas las noticias en vivo</span>
+            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    {/* Feature #1 (ADR-0008): Puntos Ciegos del Día (moved below lead story for cleaner above-the-fold) */}
     {blindspotStories.length > 0 && (
       <section class="bg-surface border border-rule rounded-md p-4 sm:p-5 space-y-3.5" aria-label="Puntos Ciegos del Día">
         <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2.5 border-b border-rule">
@@ -278,136 +401,13 @@ const contrastSamples = leadStory && leadOfiSample && leadOpoSample
       </section>
     )}
 
-    <!-- SECTION 1: Grand Apertura & Wire Rail (8 cols / 4 cols) -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-      <!-- Left Column: The Grand Lead Story (Apertura de Portada) -->
-      <div class="lg:col-span-8 space-y-4">
-        <div id="grand-opening-header" class="scroll-mt-20 flex items-center justify-between text-xs font-sans text-ink-muted mb-1 border-b border-rule pb-2">
-          <span class="flex items-center gap-2">
-            <span class="font-bold text-ink text-xs">Tema del día · Compará los titulares</span>
-          </span>
-          <span class="hidden sm:inline">Misma noticia en medios opuestos</span>
-        </div>
-
-        {contrastSamples.length === 2 && (
-          <div class="bg-surface border border-rule rounded-md overflow-hidden" aria-label="Contraste directo de titulares">
-            <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-rule">
-              {contrastSamples.map(({ sample, label }) => (
-                <a
-                  href={`/historia/${leadStory.id}#comparativa`}
-                  class="p-3.5 hover:bg-surface-muted/60 transition-colors space-y-1 block"
-                >
-                  <div class="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-wider text-ink-muted">
-                    <span class="font-semibold text-ink">Así tituló {sample.outletName}</span>
-                    <span>{label}</span>
-                  </div>
-                  <p class="font-editorial text-sm font-semibold text-ink leading-snug line-clamp-2">
-                    “{cleanHtmlText(sample.title)}”
-                  </p>
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <!-- Filter Status Banner (Shown when a category is selected) -->
-        <div id="filter-status-banner" class="hidden p-3.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-sans text-slate-700 dark:text-slate-300 items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span>Filtro por sección: <strong id="filter-status-text" class="text-slate-950 dark:text-white font-bold"></strong></span>
-          </div>
-          <button type="button" id="clear-filter-btn" class="text-slate-500 hover:text-slate-900 dark:hover:text-white underline underline-offset-2 cursor-pointer">
-            Ver todas las secciones
-          </button>
-        </div>
-
-        <!-- News Search Feedback Banner -->
-        <div id="news-search-banner" class="hidden p-3.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-sans text-slate-700 dark:text-slate-300 items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 motion-safe:animate-pulse" aria-hidden="true"></span>
-            <span id="news-search-text"></span>
-          </div>
-          <button type="button" id="clear-search-btn" class="text-slate-500 hover:text-slate-900 dark:hover:text-white underline underline-offset-2 cursor-pointer font-bold">
-            Limpiar búsqueda
-          </button>
-        </div>
-
-        <!-- News Empty State -->
-        <div id="news-empty-state" class="hidden p-8 text-center rounded-2xl bg-white dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-800 space-y-3">
-          <p class="font-editorial text-lg font-bold text-slate-950 dark:text-white">
-            No se encontraron noticias que coincidan con tu búsqueda.
-          </p>
-          <p class="text-xs font-sans text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-            Probá buscando términos clave como "dólar", "inflación", "Milei", "Kicillof", "justicia" o "universidad".
-          </p>
-          <div class="pt-2 flex flex-wrap items-center justify-center gap-2">
-            <button 
-              type="button" 
-              id="reset-search-btn"
-              class="px-3.5 py-1.5 rounded-lg bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-sans text-xs font-bold transition-opacity cursor-pointer hover:opacity-90"
-            >
-              Ver todas las noticias
-            </button>
-          </div>
-        </div>
-
-        <div id="lead-story-slot" class="w-full">
-          {leadStory ? (
-            <div id="grand-opening-card-wrapper" class="story-item" data-category={leadStory.category} data-text={`${leadStory.neutralHeadline} ${leadStory.summary} ${leadStory.articles.map((a: any) => a.title + ' ' + a.outletName).join(' ')}`}>
-              <StoryCard story={leadStory} />
-            </div>
-          ) : (
-            <div class="p-8 text-center rounded-2xl bg-white dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-800 text-xs font-sans text-slate-500">
-              Sincronizando flujo de noticias oficiales...
-            </div>
-          )}
-        </div>
-      </div>
-
-      <!-- Right Column: Noticias de Último Momento (The Live Wire Rail) -->
-      <aside class="lg:col-span-4 space-y-4 bg-slate-50/70 dark:bg-rail-dark border border-slate-200 dark:border-slate-800/80 rounded-2xl p-4 sm:p-5">
-        <div class="flex items-center justify-between text-xs font-sans border-b border-slate-200 dark:border-slate-800 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="relative flex h-2 w-2" aria-hidden="true">
-                <span class="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600 dark:bg-emerald-500"></span>
-              </span>
-              <span class="font-bold text-ink text-xs">
-                Último Momento
-              </span>
-            </div>
-          <span class="text-[11px] text-slate-500 dark:text-slate-400">En vivo de las redacciones</span>
-        </div>
-
-        <!-- Wire Items List -->
-        <div class="space-y-3" id="wire-rail-list">
-          {liveRailArticles.map((article) => (
-            <div class="live-item" data-text={`${article.title} ${article.snippet} ${article.outletName}`}>
-              <LiveFeedItem article={article} />
-            </div>
-          ))}
-        </div>
-
-        <!-- Link to view full wire -->
-        <div class="pt-2 text-center">
-          <button 
-            type="button" 
-            onclick="document.querySelector('[data-tab=ultimo-momento]')?.click()"
-            class="w-full py-2 px-3 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-900 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-xs font-sans text-slate-700 dark:text-slate-300 font-semibold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
-          >
-            <span>Ver todas las noticias en vivo</span>
-            <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-          </button>
-        </div>
-      </aside>
-    </section>
-
     <!-- Civic Sponsor Banner Placement (Rendered conditionally if active) -->
     <AdBanner banner={activeBanner} />
 
     <!-- SECTION 2: Segundas Aperturas (3-Column Bento Grid) -->
-    <section id="secondary-stories-section" class="space-y-4 pt-4 border-t-2 border-slate-900 dark:border-slate-100">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
-        <h3 id="secondary-stories-heading" class="font-editorial text-xl sm:text-2xl font-bold text-slate-950 dark:text-white tracking-tight">
+    <section id="secondary-stories-section" class="space-y-4 pt-4 border-t-2 border-rule-strong">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-rule pb-2">
+        <h3 id="secondary-stories-heading" class="font-editorial text-xl sm:text-2xl font-bold text-ink tracking-tight">
           Temas destacados en portada
         </h3>
         <span class="text-xs font-sans text-ink-muted">
@@ -901,7 +901,7 @@ const contrastSamples = leadStory && leadOfiSample && leadOpoSample
 
       if (grandOpeningHeader) grandOpeningHeader.style.display = '';
       if (secondarySection) secondarySection.style.display = '';
-      if (secondaryHeading) secondaryHeading.textContent = 'Temas Destacados en Portada';
+      if (secondaryHeading) secondaryHeading.textContent = 'Temas destacados en portada';
       if (filterBanner) {
         filterBanner.classList.add('hidden');
         filterBanner.classList.remove('flex');

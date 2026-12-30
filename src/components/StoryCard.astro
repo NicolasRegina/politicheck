@@ -41,17 +41,17 @@ const displayTimestamp = (story.updatedAt && story.updatedAt !== 'Reciente')
 >
   <div class="space-y-3.5 flex-1 flex flex-col">
     <!-- Kicker / Volanta & Meta -->
-    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-rule">
-      <div class="flex items-center gap-2">
-        <span class="font-sans text-[11px] font-bold uppercase tracking-wider text-accent">
+    <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 pb-2.5 border-b border-rule min-w-0">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="font-sans text-[11px] font-bold uppercase tracking-wider text-accent truncate">
           {story.kicker || story.category}
         </span>
-        <span class="text-rule-strong/30" aria-hidden="true">·</span>
-        <span class="font-mono text-[11px] text-ink-muted">{displayTimestamp}</span>
+        <span class="text-rule-strong/30 shrink-0" aria-hidden="true">·</span>
+        <span class="font-mono text-[11px] text-ink-muted whitespace-nowrap shrink-0">{displayTimestamp}</span>
       </div>
 
-      <span class="font-mono text-[11px] text-ink-muted">
-        {story.articles.length} medios comparados
+      <span class="font-mono text-[11px] text-ink-muted whitespace-nowrap shrink-0">
+        {story.articles.length} medios
       </span>
     </div>
 
