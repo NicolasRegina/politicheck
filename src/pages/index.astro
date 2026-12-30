@@ -14,7 +14,6 @@ import {
 } from '../services/ai/clustering';
 import { getNewsClustersFromSupabase, getActiveCivicBanner } from '../services/supabase';
 import { getPromisesWithLiveVotes, getPromisesStats } from '../services/promises';
-import { getPolitician } from '../data/politicians';
 import { getOptimizedImageUrl } from '../utils/image';
 import { deduplicateStoryClusters } from '../utils/clusterDedup';
 import { getOutletMeta } from '../utils/outlets';
@@ -424,15 +423,15 @@ const contrastSamples = leadStory && leadOfiSample && leadOpoSample
       </div>
 
       <!-- Historical Stories Pagination Toolbar -->
-      <div id="stories-pagination" class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200 dark:border-slate-800 text-xs font-mono">
-        <div class="text-slate-500 dark:text-slate-400 font-sans" id="pagination-info">
-          Mostrando <span id="pagination-range" class="font-bold text-slate-800 dark:text-slate-200 font-mono">1-{Math.min(6, secondaryStories.length)}</span> de <span id="pagination-total" class="font-bold text-slate-800 dark:text-slate-200 font-mono">{secondaryStories.length}</span> historias
+      <div id="stories-pagination" class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-rule text-xs font-mono">
+        <div class="text-ink-muted font-sans" id="pagination-info">
+          Mostrando <span id="pagination-range" class="font-semibold text-ink font-mono">1-{Math.min(6, secondaryStories.length)}</span> de <span id="pagination-total" class="font-semibold text-ink font-mono">{secondaryStories.length}</span> historias
         </div>
         <div class="flex items-center gap-2 font-sans" id="pagination-controls">
           <button 
             type="button" 
             id="pagination-prev-btn" 
-            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-rule bg-surface text-ink-secondary hover:border-ink hover:text-ink disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
             disabled
           >
             <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" /></svg>
@@ -442,7 +441,7 @@ const contrastSamples = leadStory && leadOfiSample && leadOpoSample
           <button 
             type="button" 
             id="pagination-next-btn" 
-            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md border border-rule bg-surface text-ink-secondary hover:border-ink hover:text-ink disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
           >
             <span>Siguiente</span>
             <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
@@ -523,7 +522,7 @@ const contrastSamples = leadStory && leadOfiSample && leadOpoSample
           Último Momento: Flujo Cronológico de Noticias
         </h2>
       </div>
-      <span class="text-xs font-sans text-slate-500 dark:text-slate-400">Sincronización en tiempo real</span>
+      <span class="text-xs font-sans text-ink-muted">Sincronización en tiempo real</span>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="live-feed-full-list">
@@ -630,41 +629,41 @@ const contrastSamples = leadStory && leadOfiSample && leadOpoSample
     <!-- SECTION 3: Monitor de Promesas Electorales 2027 -->
     <section id="monitor-promesas" class="space-y-6">
       <!-- Section Header & Metrics Dashboard Bento -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-slate-200 dark:border-slate-800 pb-5">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-rule pb-5">
         <div class="space-y-2 max-w-2xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-900 dark:text-indigo-200 text-xs font-sans font-bold shadow-2xs">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 motion-safe:animate-pulse" aria-hidden="true"></span>
-            <span>Promesómetro cívico electoral, auditoría documental</span>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-surface-muted border border-rule text-ink text-[11px] font-mono font-semibold uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+            <span>Promesómetro cívico · Auditoría documental</span>
           </div>
-          <h3 class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-950 dark:text-white tracking-tight">
+          <h3 class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight">
             Monitor de Promesas de Campaña 2027
           </h3>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-sans leading-relaxed">
+          <p class="text-xs sm:text-sm text-ink-secondary font-sans leading-relaxed">
             Auditoría rigurosa y no partidaria de los compromisos asumidos por los principales dirigentes políticos. Cotejamos las declaraciones textuales contra resoluciones oficiales, leyes sancionadas y el termómetro de percepción ciudadana en tiempo real.
           </p>
         </div>
 
         <!-- Metrics Dashboard Bar -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-center shrink-0">
-          <div class="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3 shadow-2xs">
-            <div class="text-xs font-sans font-bold text-slate-500 dark:text-slate-400">Auditadas</div>
-            <div class="text-xl font-bold text-slate-900 dark:text-white">{promisesStats.total}</div>
-            <div class="text-[10px] font-sans text-slate-400">100% cita oficial</div>
+          <div class="bg-surface border border-rule rounded-md p-3">
+            <div class="text-xs font-sans font-semibold text-ink-muted">Auditadas</div>
+            <div class="text-xl font-semibold text-ink">{promisesStats.total}</div>
+            <div class="text-[10px] font-sans text-ink-muted">100% cita oficial</div>
           </div>
-          <div class="bg-white dark:bg-slate-900/80 border border-emerald-200 dark:border-emerald-900/60 rounded-xl p-3 shadow-2xs">
-            <div class="text-xs font-sans font-bold text-emerald-700 dark:text-emerald-400">Cumplidas</div>
-            <div class="text-xl font-bold text-emerald-600 dark:text-emerald-400">{promisesStats.fulfilledPct}%</div>
-            <div class="text-[10px] font-sans text-slate-400">{promisesStats.fulfilled} de {promisesStats.total}</div>
+          <div class="bg-surface border border-rule rounded-md p-3">
+            <div class="text-xs font-sans font-semibold text-ink-muted">Cumplidas</div>
+            <div class="text-xl font-semibold text-ink">{promisesStats.fulfilledPct}%</div>
+            <div class="text-[10px] font-sans text-ink-muted">{promisesStats.fulfilled} de {promisesStats.total}</div>
           </div>
-          <div class="bg-white dark:bg-slate-900/80 border border-amber-200 dark:border-amber-900/60 rounded-xl p-3 shadow-2xs">
-            <div class="text-xs font-sans font-bold text-amber-700 dark:text-amber-400">En progreso</div>
-            <div class="text-xl font-bold text-amber-600 dark:text-amber-400">{promisesStats.inProgressPct}%</div>
-            <div class="text-[10px] font-sans text-slate-400">{promisesStats.inProgress} activas</div>
+          <div class="bg-surface border border-rule rounded-md p-3">
+            <div class="text-xs font-sans font-semibold text-ink-muted">En progreso</div>
+            <div class="text-xl font-semibold text-ink">{promisesStats.inProgressPct}%</div>
+            <div class="text-[10px] font-sans text-ink-muted">{promisesStats.inProgress} activas</div>
           </div>
-          <div class="bg-white dark:bg-slate-900/80 border border-sky-200 dark:border-sky-900/60 rounded-xl p-3 shadow-2xs">
-            <div class="text-xs font-sans font-bold text-sky-700 dark:text-sky-400">Votos cívicos</div>
-            <div class="text-xl font-bold text-sky-600 dark:text-sky-400" id="total-citizen-votes-count">{promisesStats.totalCitizenVotes.toLocaleString('es-AR')}</div>
-            <div class="text-[10px] font-sans text-slate-400">participación viva</div>
+          <div class="bg-surface border border-rule rounded-md p-3">
+            <div class="text-xs font-sans font-semibold text-ink-muted">Votos cívicos</div>
+            <div class="text-xl font-semibold text-accent" id="total-citizen-votes-count">{promisesStats.totalCitizenVotes.toLocaleString('es-AR')}</div>
+            <div class="text-[10px] font-sans text-ink-muted">participación viva</div>
           </div>
         </div>
       </div>
@@ -825,8 +824,8 @@ const contrastSamples = leadStory && leadOfiSample && leadOpoSample
         pBtn.type = 'button';
         pBtn.textContent = String(p);
         pBtn.className = (p === currentNewsPage)
-          ? 'px-2.5 py-1 rounded-md bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold transition-all cursor-pointer text-xs'
-          : 'px-2.5 py-1 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer text-xs';
+          ? 'px-2.5 py-1 rounded-md bg-ink text-canvas font-semibold transition-colors cursor-pointer text-xs'
+          : 'px-2.5 py-1 rounded-md bg-surface border border-rule text-ink-secondary hover:border-ink hover:text-ink transition-colors cursor-pointer text-xs';
         pBtn.addEventListener('click', () => {
           currentNewsPage = p;
           updateNewsLayout(false);
@@ -1063,9 +1062,6 @@ const contrastSamples = leadStory && leadOfiSample && leadOpoSample
 
       // If user is on Promesas 2027, filter promises in place without hijacking tab
       if (promesasView && !promesasView.classList.contains('hidden')) {
-        promiseSearchQuery = q.toLowerCase();
-        if (promiseSearchInput) promiseSearchInput.value = q;
-        applyPromisesFilters(true);
         return;
       }
 
@@ -1122,373 +1118,6 @@ const contrastSamples = leadStory && leadOfiSample && leadOpoSample
       (window as any).politicheckFilterCategory(secParam);
     }
   }
-
-  // --- Client-side Campaign Promises Filtering & 4-Item Pagination ---
-  let activeCandidate = 'all';
-  let activeStatus = 'all';
-  let promiseSearchQuery = '';
-  let currentPromisesPage = 1;
-  const PROMISES_PER_PAGE = 4;
-
-  const candFilterButtons = document.querySelectorAll<HTMLButtonElement>('.cand-filter-btn');
-  const statFilterButtons = document.querySelectorAll<HTMLButtonElement>('.stat-filter-btn');
-  const promiseCards = Array.from(document.querySelectorAll<HTMLElement>('.promise-card'));
-  const promiseSearchInput = document.getElementById('promise-search-input') as HTMLInputElement | null;
-  const promisesFilterBanner = document.getElementById('promises-filter-banner');
-  const promisesFilterText = document.getElementById('promises-filter-text');
-  const clearPromisesFilterBtn = document.getElementById('clear-promises-filter-btn');
-  const promisesEmptyState = document.getElementById('promises-empty-state');
-  const promisesPagination = document.getElementById('promises-pagination');
-  const promisesPaginationLabel = document.getElementById('promises-pagination-label');
-  const promisesPrevBtn = document.getElementById('promises-prev-btn') as HTMLButtonElement | null;
-  const promisesNextBtn = document.getElementById('promises-next-btn') as HTMLButtonElement | null;
-  const promisesPageIndicators = document.getElementById('promises-page-indicators');
-
-  function applyPromisesFilters(resetPage = false) {
-    if (resetPage) {
-      currentPromisesPage = 1;
-    }
-
-    const normQuery = normalizeStr(promiseSearchQuery);
-
-    // 1. Identify all cards matching filters
-    const matchingCards = promiseCards.filter(card => {
-      const cand = card.getAttribute('data-candidate') || '';
-      const stat = card.getAttribute('data-status') || '';
-      const text = normalizeStr(card.textContent || '');
-
-      const matchesCand = activeCandidate === 'all' || cand === activeCandidate;
-      const matchesStat = activeStatus === 'all' || stat === activeStatus;
-      const matchesSearch = !normQuery || text.includes(normQuery);
-
-      return matchesCand && matchesStat && matchesSearch;
-    });
-
-    const totalMatching = matchingCards.length;
-    const totalPages = Math.max(1, Math.ceil(totalMatching / PROMISES_PER_PAGE));
-
-    // Clamp page
-    if (currentPromisesPage > totalPages) currentPromisesPage = totalPages;
-    if (currentPromisesPage < 1) currentPromisesPage = 1;
-
-    const startIndex = (currentPromisesPage - 1) * PROMISES_PER_PAGE;
-    const endIndex = Math.min(startIndex + PROMISES_PER_PAGE, totalMatching);
-
-    // 2. Hide all cards, then show only the 4 cards on the active page
-    promiseCards.forEach(card => {
-      card.style.display = 'none';
-    });
-
-    matchingCards.slice(startIndex, endIndex).forEach(card => {
-      card.style.display = '';
-    });
-
-    // 3. Update filter indicator banner
-    if (promisesFilterBanner && promisesFilterText) {
-      if (activeCandidate === 'all' && activeStatus === 'all' && !promiseSearchQuery) {
-        promisesFilterBanner.classList.add('hidden');
-        promisesFilterBanner.classList.remove('flex');
-      } else {
-        promisesFilterBanner.classList.remove('hidden');
-        promisesFilterBanner.classList.add('flex');
-        const filterDescriptions = [];
-        if (activeCandidate !== 'all') filterDescriptions.push(`Dirigente: ${activeCandidate}`);
-        if (activeStatus !== 'all') filterDescriptions.push(`Estado: ${activeStatus}`);
-        if (promiseSearchQuery) filterDescriptions.push(`Búsqueda: "${promiseSearchQuery}"`);
-        promisesFilterText.textContent = `${filterDescriptions.join(' • ')} (${totalMatching} promesas encontradas)`;
-      }
-    }
-
-    // 4. Update empty state vs pagination visibility
-    if (totalMatching === 0) {
-      if (promisesEmptyState) promisesEmptyState.classList.remove('hidden');
-      if (promisesPagination) promisesPagination.classList.add('hidden');
-    } else {
-      if (promisesEmptyState) promisesEmptyState.classList.add('hidden');
-      if (promisesPagination) {
-        promisesPagination.classList.remove('hidden');
-
-        // Update range label
-        if (promisesPaginationLabel) {
-          promisesPaginationLabel.textContent = `Mostrando ${startIndex + 1}-${endIndex} de ${totalMatching} promesas auditadas`;
-        }
-
-        // Update Prev & Next buttons
-        if (promisesPrevBtn) {
-          promisesPrevBtn.disabled = currentPromisesPage <= 1;
-        }
-        if (promisesNextBtn) {
-          promisesNextBtn.disabled = currentPromisesPage >= totalPages;
-        }
-
-        // Render page numeric indicators
-        if (promisesPageIndicators) {
-          promisesPageIndicators.replaceChildren();
-          if (totalPages > 1) {
-            for (let p = 1; p <= totalPages; p++) {
-              const pageBtn = document.createElement('button');
-              pageBtn.type = 'button';
-              pageBtn.textContent = p.toString();
-              const isActive = p === currentPromisesPage;
-              pageBtn.className = isActive
-                ? 'w-7 h-7 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-bold text-xs flex items-center justify-center transition-colors'
-                : 'w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs flex items-center justify-center transition-colors cursor-pointer';
-              pageBtn.addEventListener('click', () => {
-                currentPromisesPage = p;
-                applyPromisesFilters(false);
-                document.getElementById('monitor-promesas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              });
-              promisesPageIndicators.appendChild(pageBtn);
-            }
-          }
-        }
-      }
-    }
-  }
-
-  // Connect Prev & Next Buttons
-  if (promisesPrevBtn) {
-    promisesPrevBtn.addEventListener('click', () => {
-      if (currentPromisesPage > 1) {
-        currentPromisesPage--;
-        applyPromisesFilters(false);
-        document.getElementById('monitor-promesas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  }
-
-  if (promisesNextBtn) {
-    promisesNextBtn.addEventListener('click', () => {
-      const normQuery = normalizeStr(promiseSearchQuery);
-      const matchingCount = promiseCards.filter(card => {
-        const cand = card.getAttribute('data-candidate') || '';
-        const stat = card.getAttribute('data-status') || '';
-        const text = normalizeStr(card.textContent || '');
-        return (activeCandidate === 'all' || cand === activeCandidate) &&
-               (activeStatus === 'all' || stat === activeStatus) &&
-               (!normQuery || text.includes(normQuery));
-      }).length;
-      const totalPages = Math.ceil(matchingCount / PROMISES_PER_PAGE);
-
-      if (currentPromisesPage < totalPages) {
-        currentPromisesPage++;
-        applyPromisesFilters(false);
-        document.getElementById('monitor-promesas')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
-  }
-
-  // Candidate buttons
-  candFilterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      candFilterButtons.forEach(b => {
-        b.classList.remove('bg-slate-900', 'dark:bg-slate-100', 'text-white', 'dark:text-slate-950', 'font-bold');
-        b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300');
-      });
-      btn.classList.add('bg-slate-900', 'dark:bg-slate-100', 'text-white', 'dark:text-slate-950', 'font-bold');
-      btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-300');
-
-      activeCandidate = btn.getAttribute('data-candidate') || 'all';
-      applyPromisesFilters(true);
-    });
-  });
-
-  // Status buttons (preserve semantic colors — Fix #12)
-  statFilterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      statFilterButtons.forEach(b => {
-        b.classList.remove('ring-2', 'ring-ink', 'font-bold', 'opacity-100');
-        b.classList.add('opacity-75');
-      });
-      btn.classList.add('ring-2', 'ring-ink', 'font-bold', 'opacity-100');
-      btn.classList.remove('opacity-75');
-
-      activeStatus = btn.getAttribute('data-status') || 'all';
-      applyPromisesFilters(true);
-    });
-  });
-
-  // Search input
-  if (promiseSearchInput) {
-    promiseSearchInput.addEventListener('input', () => {
-      promiseSearchQuery = promiseSearchInput.value.toLowerCase().trim();
-      applyPromisesFilters(true);
-    });
-  }
-
-  // Clear filters button
-  if (clearPromisesFilterBtn) {
-    clearPromisesFilterBtn.addEventListener('click', () => {
-      const allCand = document.querySelector<HTMLButtonElement>('.cand-filter-btn[data-candidate="all"]');
-      const allStat = document.querySelector<HTMLButtonElement>('.stat-filter-btn[data-status="all"]');
-      if (allCand) allCand.click();
-      if (allStat) allStat.click();
-      if (promiseSearchInput) {
-        promiseSearchInput.value = '';
-        promiseSearchQuery = '';
-      }
-      applyPromisesFilters(true);
-    });
-  }
-
-  // Initial execution: display exactly 4 promises on page 1
-  applyPromisesFilters(true);
-
-  // --- Citizen Voting Interaction (Unbiased: Results hidden until user votes) ---
-  const citizenWidgets = document.querySelectorAll<HTMLElement>('.citizen-audit-widget');
-
-  function renderCardPercentages(widget: HTMLElement, votes: { fulfilled: number; inProgress: number; broken: number }, activeVote?: string) {
-    const total = (votes.fulfilled || 0) + (votes.inProgress || 0) + (votes.broken || 0);
-    const fPct = total > 0 ? Math.round((votes.fulfilled / total) * 100) : 0;
-    const ipPct = total > 0 ? Math.round((votes.inProgress / total) * 100) : 0;
-    const bPct = total > 0 ? Math.round((votes.broken / total) * 100) : 0;
-
-    // Show percentages inside buttons
-    const countFulfilled = widget.querySelector<HTMLElement>('.count-fulfilled');
-    const countInProgress = widget.querySelector<HTMLElement>('.count-in-progress');
-    const countBroken = widget.querySelector<HTMLElement>('.count-broken');
-
-    if (countFulfilled) {
-      countFulfilled.textContent = `(${fPct}%)`;
-      countFulfilled.classList.remove('hidden');
-    }
-    if (countInProgress) {
-      countInProgress.textContent = `(${ipPct}%)`;
-      countInProgress.classList.remove('hidden');
-    }
-    if (countBroken) {
-      countBroken.textContent = `(${bPct}%)`;
-      countBroken.classList.remove('hidden');
-    }
-
-    // Hide placeholder and reveal colorful bars
-    const placeholder = widget.querySelector<HTMLElement>('.bar-placeholder');
-    if (placeholder) placeholder.style.opacity = '0';
-
-    const barF = widget.querySelector<HTMLElement>('.bar-fulfilled');
-    const barIP = widget.querySelector<HTMLElement>('.bar-in-progress');
-    const barB = widget.querySelector<HTMLElement>('.bar-broken');
-    if (barF) {
-      barF.style.width = `${fPct}%`;
-      barF.style.opacity = '1';
-    }
-    if (barIP) {
-      barIP.style.width = `${ipPct}%`;
-      barIP.style.opacity = '1';
-    }
-    if (barB) {
-      barB.style.width = `${bPct}%`;
-      barB.style.opacity = '1';
-    }
-
-    // Update labels
-    const title = widget.querySelector<HTMLElement>('.widget-title');
-    const sub = widget.querySelector<HTMLElement>('.widget-sub');
-    if (title) title.textContent = 'Tendencia Ciudadana';
-    if (sub) {
-      sub.textContent = total > 100 ? `${total} votos registrados` : 'Votación comunitaria activa';
-    }
-
-    // Highlight user selection
-    if (activeVote) {
-      const btns = widget.querySelectorAll<HTMLButtonElement>('.vote-btn');
-      btns.forEach(b => {
-        b.classList.remove('ring-2', 'ring-slate-900', 'dark:ring-white', 'font-bold');
-        if (b.getAttribute('data-vote-type') === activeVote) {
-          b.classList.add('ring-2', 'ring-slate-900', 'dark:ring-white', 'font-bold');
-        }
-      });
-    }
-  }
-
-  // Check saved votes on load
-  citizenWidgets.forEach(widget => {
-    const promiseId = widget.getAttribute('data-promise-id');
-    if (!promiseId) return;
-
-    const savedVote = localStorage.getItem(`politicheck_vote_${promiseId}`);
-    if (savedVote) {
-      try {
-        const rawVotes = widget.getAttribute('data-votes');
-        const votes = rawVotes ? JSON.parse(rawVotes) : { fulfilled: 0, inProgress: 0, broken: 0 };
-        renderCardPercentages(widget, votes, savedVote);
-      } catch (e) {
-        // fallback
-      }
-    }
-  });
-
-  // Handle vote button clicks
-  const voteButtons = document.querySelectorAll<HTMLButtonElement>('.vote-btn');
-  voteButtons.forEach(btn => {
-    btn.addEventListener('click', async () => {
-      const promiseId = btn.getAttribute('data-promise-id');
-      const voteType = btn.getAttribute('data-vote-type') as 'fulfilled' | 'inProgress' | 'broken';
-      if (!promiseId || !voteType) return;
-
-      const widget = btn.closest<HTMLElement>('.citizen-audit-widget');
-      if (!widget) return;
-
-      const previousVote = localStorage.getItem(`politicheck_vote_${promiseId}`);
-      if (previousVote === voteType) return;
-
-      // Optimistic highlight
-      const btns = widget.querySelectorAll<HTMLButtonElement>('.vote-btn');
-      btns.forEach(b => b.classList.remove('ring-2', 'ring-slate-900', 'dark:ring-white', 'font-bold'));
-      btn.classList.add('ring-2', 'ring-slate-900', 'dark:ring-white', 'font-bold');
-
-      try {
-        const res = await fetch('/api/promises/vote', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ promiseId, voteType })
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          if (data.success && data.promise && data.promise.votes) {
-            localStorage.setItem(`politicheck_vote_${promiseId}`, voteType);
-            widget.setAttribute('data-votes', JSON.stringify(data.promise.votes));
-            renderCardPercentages(widget, data.promise.votes, voteType);
-
-            // Viral Loop: Post-vote invitation toast (Aha moment)
-            const cand = widget.closest('.promise-card')?.getAttribute('data-candidate') || 'este dirigente';
-            const shareUrl = `${window.location.origin}/promesa/${promiseId}`;
-            const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`🗳️ Acabo de auditar el cumplimiento de campaña de ${cand} en Politicheck. ¿Vos qué opinás? Votá acá: ${shareUrl}`)}`;
-            const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(`🗳️ Audité las promesas de campaña de ${cand} en @politicheck_ok. Sumá tu voto ciudadano sin sesgo:`)}&url=${encodeURIComponent(shareUrl)}`;
-
-            if (typeof (window as any).showPoliticheckToast === 'function') {
-              (window as any).showPoliticheckToast(
-                'Tu voto ciudadano fue registrado',
-                `Sumá más voces a la auditoría de ${cand}:`,
-                'check',
-                [
-                  { label: 'WhatsApp', url: waUrl, bg: 'bg-emerald-600 text-white' },
-                  { label: 'X / Twitter', url: xUrl, bg: 'bg-black text-white dark:bg-slate-800' }
-                ]
-              );
-            }
-          }
-        }
-      } catch (err) {
-        console.error('Error recording vote:', err);
-      }
-    });
-  });
-
-  // --- Viral Share Buttons Event Listeners (.share-story-btn handled natively by StoryCard.astro — Fix #5) ---
-  document.querySelectorAll<HTMLElement>('.share-promise-btn').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const candidate = btn.getAttribute('data-candidate') || 'Dirigente';
-      const text = btn.getAttribute('data-text') || '';
-      const promiseId = btn.getAttribute('data-id');
-      const url = btn.getAttribute('data-url') || (promiseId ? `${window.location.origin}/promesa/${promiseId}` : `${window.location.origin}#monitor-promesas`);
-      if (typeof (window as any).sharePoliticheckContent === 'function') {
-        (window as any).sharePoliticheckContent(`Compromiso de ${candidate}`, text, url, 'Auditoría Ciudadana');
-      }
-    });
-  });
 
   // --- Dynamic Live News Auto-Refresh (Polite Notification, Zero Intrusive Reloads) ---
   if (window.location.pathname === '/' || window.location.pathname === '' || window.location.pathname.endsWith('/index.html')) {
@@ -1554,7 +1183,7 @@ const contrastSamples = leadStory && leadOfiSample && leadOpoSample
         alertEl.innerHTML = `
           <span class="w-2 h-2 rounded-full bg-accent"></span>
           <span>Noticias nuevas disponibles</span>
-          <span class="ml-1 px-2 py-0.5 rounded bg-accent text-white text-[10px] font-bold">Actualizar</span>
+          <span class="ml-1 px-2 py-0.5 rounded bg-accent text-canvas text-[10px] font-semibold">Actualizar</span>
         `;
         
         alertEl.addEventListener('click', () => {
