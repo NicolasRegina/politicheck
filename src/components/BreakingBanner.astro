@@ -14,16 +14,17 @@ const { alert = null } = Astro.props;
   data-alert-id={alert?.id || ''}
   aria-label="Alerta de último momento"
 >
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-xs">
     <!-- Urgent Pill & Outlets & Headline -->
-    <div class="flex items-center gap-2.5 flex-1 min-w-0">
+    <div class="flex items-start sm:items-center gap-2 sm:gap-2.5 flex-1 min-w-0">
       <!-- Pulsing Badge -->
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-rose-600 text-white font-sans text-[11px] font-bold shadow-xs shrink-0">
-        <span class="relative flex h-2 w-2">
+      <div class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md bg-rose-600 text-white font-sans text-[10px] sm:text-[11px] font-bold shadow-xs shrink-0 mt-0.5 sm:mt-0">
+        <span class="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+          <span class="relative inline-flex rounded-full h-1.5 w-1.5 sm:h-2 sm:w-2 bg-white"></span>
         </span>
-        <span>Último momento</span>
+        <span class="sm:hidden uppercase tracking-wider">Vivo</span>
+        <span class="hidden sm:inline">Último momento</span>
       </div>
 
       <!-- Outlets reporting (Desktop) -->
@@ -41,21 +42,32 @@ const { alert = null } = Astro.props;
       <a 
         id="breaking-headline-link"
         href={alert?.url || '#'} 
-        class="font-editorial text-sm sm:text-base font-bold text-white hover:text-rose-200 transition-colors truncate flex-1 underline underline-offset-2 decoration-rose-400/80"
+        class="font-editorial text-xs sm:text-base font-bold text-white hover:text-rose-200 transition-colors line-clamp-2 sm:line-clamp-1 flex-1 underline underline-offset-2 decoration-rose-400/80 leading-snug"
         title="Ver cobertura comparada"
       >
         <span id="breaking-headline-text">{alert ? alert.headline : ''}</span>
       </a>
+
+      <!-- Mobile Dismiss -->
+      <button 
+        type="button" 
+        class="sm:hidden w-6 h-6 rounded-md hover:bg-rose-800/60 flex items-center justify-center text-rose-300 hover:text-white transition-colors cursor-pointer text-xs shrink-0"
+        onclick="document.getElementById('dismiss-breaking-banner-btn')?.click()"
+        aria-label="Cerrar alerta"
+      >
+        ✕
+      </button>
     </div>
 
     <!-- Action & Dismiss Buttons -->
-    <div class="flex items-center gap-2 shrink-0">
+    <div class="flex items-center gap-2 shrink-0 pl-12 sm:pl-0">
       <a 
         id="breaking-action-btn"
         href={alert?.url || '#'} 
-        class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-white text-rose-950 hover:bg-rose-100 font-sans text-[11px] font-bold transition-colors shadow-xs shrink-0"
+        class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-md bg-white text-rose-950 hover:bg-rose-100 font-sans text-[11px] font-bold transition-colors shadow-xs shrink-0"
       >
-        <span>Ver contraste en vivo</span>
+        <span class="sm:hidden">Ver contraste</span>
+        <span class="hidden sm:inline">Ver contraste en vivo</span>
         <svg aria-hidden="true" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
         </svg>
@@ -64,7 +76,7 @@ const { alert = null } = Astro.props;
       <button 
         type="button" 
         id="dismiss-breaking-banner-btn"
-        class="w-6 h-6 rounded-md hover:bg-rose-800/60 flex items-center justify-center text-rose-300 hover:text-white transition-colors cursor-pointer text-xs"
+        class="hidden sm:flex w-6 h-6 rounded-md hover:bg-rose-800/60 items-center justify-center text-rose-300 hover:text-white transition-colors cursor-pointer text-xs"
         title="Ocultar alerta"
         aria-label="Cerrar alerta"
       >

@@ -3,8 +3,8 @@
 import BrandLogo from './BrandLogo.astro';
 ---
 
-<!-- Floating Chat Launcher Trigger Button (Hidden on /historia/* & /guias/* — Fix #11) -->
-<div class="fixed bottom-20 md:bottom-5 right-4 md:right-5 z-40" id="live-chat-launcher-container">
+<!-- Floating Chat Launcher Trigger Button (Desktop only; mobile uses 'Más' menu to avoid covering content) -->
+<div class="hidden md:block fixed bottom-5 right-5 z-40" id="live-chat-launcher-container">
   <button 
     type="button" 
     id="open-live-chat-btn" 

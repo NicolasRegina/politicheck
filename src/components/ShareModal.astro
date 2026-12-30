@@ -75,9 +75,8 @@
         <canvas id="share-card-canvas" width="1080" height="1080" class="hidden" aria-hidden="true"></canvas>
         <img
           id="share-card-preview-img"
-          src=""
           alt="Vista previa de la placa gráfica"
-          class="w-full h-full object-contain"
+          class="hidden w-full h-full object-contain"
         />
         <div id="share-card-loading" class="absolute inset-0 flex items-center justify-center bg-[#121210]/85 text-[#A3A098] text-xs font-mono gap-2">
           <span class="w-4 h-4 border-2 border-current border-t-transparent rounded-full motion-safe:animate-spin" aria-hidden="true"></span>
@@ -961,6 +960,7 @@
       if (!ctx) return;
 
       // 1. Background: ADR-0008 Carbón Cálido editorial canvas
+      if (previewImg) previewImg.classList.add('hidden');
       ctx.fillStyle = '#121210';
       ctx.fillRect(0, 0, width, height);
 
@@ -984,7 +984,10 @@
             URL.revokeObjectURL(currentPreviewUrl);
           }
           currentPreviewUrl = URL.createObjectURL(blob);
-          if (previewImg) previewImg.src = currentPreviewUrl;
+          if (previewImg) {
+            previewImg.src = currentPreviewUrl;
+            previewImg.classList.remove('hidden');
+          }
         }
         if (cardLoading) cardLoading.classList.add('hidden');
       }, 'image/png');

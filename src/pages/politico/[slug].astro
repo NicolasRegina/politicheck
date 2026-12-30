@@ -117,12 +117,12 @@ const personJsonLd = politician
         <span class="font-mono font-semibold text-accent shrink-0">Comparar noticias →</span>
       </a>
 
-      <!-- EDITORIAL HERO: Rectangular Portrait + Identity + Key Metrics -->
-      <header class="bg-surface border border-rule rounded-md p-5 sm:p-7">
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+      <!-- EDITORIAL HERO: Single accessible <h1> with compact mobile layout -->
+      <header class="bg-surface border border-rule rounded-md p-4 sm:p-7">
+        <div class="grid grid-cols-[5rem_1fr] sm:grid-cols-[6rem_1fr] md:grid-cols-12 gap-x-3.5 gap-y-4 md:gap-x-6 items-start">
           <!-- Portrait Column -->
-          <div class="md:col-span-4 lg:col-span-3 space-y-2">
-            <div class="relative aspect-[4/5] w-full max-w-[240px] mx-auto md:mx-0 rounded-md overflow-hidden border border-rule bg-surface-muted">
+          <div class="md:col-span-4 lg:col-span-3 md:row-span-2 space-y-2">
+            <div class="relative aspect-[4/5] w-20 sm:w-24 md:w-full md:max-w-[240px] rounded-md overflow-hidden border border-rule bg-surface-muted">
               {politician.avatar ? (
                 <img
                   src={politician.avatar}
@@ -135,38 +135,40 @@ const personJsonLd = politician
                 />
               ) : null}
               <div
-                class={`w-full h-full font-mono text-4xl font-bold items-center justify-center ${politician.partyColor.badgeBg} ${politician.avatar ? 'hidden' : 'flex'}`}
+                class={`w-full h-full font-mono text-2xl md:text-4xl font-bold items-center justify-center ${politician.partyColor.badgeBg} ${politician.avatar ? 'hidden' : 'flex'}`}
               >
                 {getPoliticianInitials(politician.name)}
               </div>
             </div>
             {politician.avatarCredit && (
-              <p class="text-[10px] font-mono text-ink-muted text-center md:text-left">
+              <p class="hidden md:block text-[10px] font-mono text-ink-muted text-left">
                 Foto: {politician.avatarCredit}
               </p>
             )}
           </div>
 
-          <!-- Bio & Headline Column -->
-          <div class="md:col-span-8 lg:col-span-9 space-y-5">
-            <div class="space-y-2.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class={`inline-flex px-2.5 py-0.5 rounded border text-xs font-sans font-bold ${politician.partyColor.badgeBg}`}>
-                  {politician.coalition}
-                </span>
-                <span class="px-2 py-0.5 rounded bg-surface-muted border border-rule text-[11px] font-mono text-ink-secondary">
-                  {politician.district}
-                </span>
-              </div>
-
-              <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-ink leading-[1.08] tracking-tight">
-                {politician.name}
-              </h1>
-
-              <p class="text-sm sm:text-base font-sans font-semibold text-accent">
-                {politician.role}
-              </p>
+          <!-- Single Accessible Heading Block -->
+          <div class="md:col-span-8 lg:col-span-9 space-y-1.5 md:space-y-2.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 md:gap-2">
+              <span class={`inline-flex px-2 py-0.5 md:px-2.5 rounded border text-[10px] md:text-xs font-sans font-bold ${politician.partyColor.badgeBg}`}>
+                {politician.coalition}
+              </span>
+              <span class="px-2 py-0.5 rounded bg-surface-muted border border-rule text-[10px] md:text-[11px] font-mono text-ink-secondary">
+                {politician.district}
+              </span>
             </div>
+
+            <h1 class="font-editorial text-2xl sm:text-3xl md:text-5xl font-bold text-ink leading-[1.08] tracking-tight">
+              {politician.name}
+            </h1>
+
+            <p class="text-xs sm:text-sm md:text-base font-sans font-semibold text-accent leading-snug">
+              {politician.role}
+            </p>
+          </div>
+
+          <!-- Bio & KPIs Column -->
+          <div class="col-span-2 md:col-span-8 lg:col-span-9 space-y-4 md:space-y-5">
 
             <!-- 1. Neutral Biographical Summary -->
             {politician.summary && (
@@ -191,7 +193,9 @@ const personJsonLd = politician
               </div>
               <div class="p-3 rounded-md bg-surface-muted/70 border border-rule">
                 <div class="font-mono text-xl font-bold text-ink">{promiseStats.total}</div>
-                <div class="text-[11px] font-sans text-ink-muted">Promesas auditadas</div>
+                <div class="text-[11px] font-sans text-ink-muted">
+                  {promiseStats.total === 1 ? 'Promesa auditada' : 'Promesas auditadas'}
+                </div>
               </div>
             </div>
           </div>

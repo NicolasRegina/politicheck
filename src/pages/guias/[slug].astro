@@ -127,24 +127,35 @@ const faqSchema = guia.faq.length > 0 ? {
       </div>
     </nav>
 
+    <!-- Mobile Clarity Bridge (placed above the fold for organic Search visitors) -->
+    <a
+      href="/"
+      class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-md border border-rule bg-surface hover:border-ink transition-colors text-xs font-sans"
+    >
+      <span class="text-ink-secondary">
+        <strong class="text-ink font-semibold">¿Llegaste por Google?</strong> Compará cómo titulan hoy 31 medios la misma noticia.
+      </span>
+      <span class="font-mono font-semibold text-accent shrink-0">Comparar noticias →</span>
+    </a>
+
     <!-- Header & Article Volanta -->
     <header class="space-y-4">
       <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-surface-muted border border-rule text-[11px] font-mono font-semibold tracking-wider uppercase text-ink">
         <span>{guia.categoryLabel}</span>
       </div>
 
-      <div class="flex items-start gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-start gap-3 sm:gap-4">
         {guia.logoUrl && (
           <img 
             src={guia.logoUrl} 
             alt={`Logo oficial de ${guia.outletName || guia.title}`}
             width="64"
             height="64"
-            class="w-14 h-14 sm:w-16 sm:h-16 rounded-md border border-rule object-cover shrink-0 bg-surface mt-1"
+            class="w-12 h-12 sm:w-16 sm:h-16 rounded-md border border-rule object-cover shrink-0 bg-surface sm:mt-1"
             loading="eager"
           />
         )}
-        <h1 class="font-editorial text-3xl sm:text-4xl md:text-5xl font-extrabold text-ink leading-[1.12] tracking-tight">
+        <h1 class="font-editorial text-2xl sm:text-4xl md:text-5xl font-extrabold text-ink leading-[1.12] tracking-tight">
           {guia.title}
         </h1>
       </div>
@@ -237,23 +248,12 @@ const faqSchema = guia.faq.length > 0 ? {
     )}
 
     <!-- Lead Box (Google Featured Snippet Target) -->
-    <div class="p-6 rounded-md bg-surface-muted border border-rule border-l-4 border-l-ink space-y-3">
+    <div class="p-4 sm:p-6 rounded-md bg-surface-muted border border-rule border-l-4 border-l-ink space-y-3">
       <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-ink-muted">
         Resumen Ejecutivo &amp; Respuesta Directa
       </div>
       <div set:html={guia.content.leadHtml} />
     </div>
-
-    <!-- Mobile Clarity Bridge (85.7% of organic Search clicks land in /guias/*) -->
-    <a
-      href="/"
-      class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-md border border-rule bg-surface hover:border-ink transition-colors text-xs font-sans"
-    >
-      <span class="text-ink-secondary">
-        <strong class="text-ink font-semibold">¿Llegaste por Google?</strong> En Politicheck también comparamos cómo titulan hoy 31 medios la misma noticia.
-      </span>
-      <span class="font-mono font-semibold text-accent shrink-0">Comparar noticias →</span>
-    </a>
 
     <!-- Collapsible Table of Contents (TOC) -->
     {guia.content.sections.length > 2 && (
@@ -261,7 +261,7 @@ const faqSchema = guia.faq.length > 0 ? {
         <summary class="font-bold uppercase tracking-wider text-ink-muted cursor-pointer select-none">
           Índice de esta investigación ({guia.content.sections.length} secciones)
         </summary>
-        <ol class="mt-3 space-y-1.5 list-decimal list-inside text-ink-secondary">
+        <ul class="mt-3 space-y-1.5 list-none text-ink-secondary">
           {guia.content.sections.map((sec) => (
             <li>
               <a href={`#${sec.id}`} class="hover:text-accent hover:underline underline-offset-2">
@@ -269,7 +269,7 @@ const faqSchema = guia.faq.length > 0 ? {
               </a>
             </li>
           ))}
-        </ol>
+        </ul>
       </details>
     )}
 
